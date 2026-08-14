@@ -1,0 +1,97 @@
+syntax = "proto3";
+package proto;
+option go_package = "testservice/proto";
+option java_package = "com.zhihu.testservice.proto";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/duration.proto";
+
+// const string __VERSION__ = '0.0.6'
+
+service taskController {
+    rpc ExecuteTask(taskRequest) returns (stream taskEvent);
+}
+
+message taskRequest {
+    string task_id = 1;
+    string branch = 2;
+    string app = 3;
+    taskConfig config = 4;
+    repeated useCase cases = 5;
+}
+
+message taskEvent {
+    oneof content {
+        TaskStatus task_status = 1;
+        caseResult case_result = 2;
+        LogEntry log_entry = 3;
+    }
+}
+
+message taskConfig {
+    int32 parallel = 2;
+    map<string, string> env_vars = 3;
+}
+
+message TaskStatus {
+    string task_id = 1;
+    TaskPhase phase = 2;
+    google.protobuf.Timestamp update_time = 3;
+    string message = 4;
+}
+
+message caseResult {
+    string case_id = 1;
+    string case_name = 2;
+    CaseStatus status = 3;
+    google.protobuf.Duration duration = 4;
+    string response = 6;
+    string ctxLog = 7;
+}
+
+message LogEntry {
+    google.protobuf.Timestamp timestamp = 1;
+    LogLevel level = 2;
+    string message = 3;
+    string source = 4;
+}
+
+message useCase {
+    string name = 1;
+    string case_id = 2;
+    string request = 3;
+    int64  version = 4;
+}
+
+
+enum TaskPhase {
+    UNKNOWN = 0;
+    INITIALIZING = 1;
+    CLONING = 2;
+    BUILDING = 3;
+    STARTING_SERVICE = 4;
+    RUNNING_CASES = 5;
+    COMPLETED = 6;
+    PREPARING_BUILDING_ENV = 7;
+    INITIALIZING_Failed = 8;
+    CLONING_Failed = 9;
+    BUILDING_Failed = 10;
+    STARTING_SERVICE_Failed = 11;
+    RUNNING_CASES_Failed = 12;
+    FAINAL_Failed = 13;
+    PREPARING_BUILDING_ENV_Failed = 14;
+}
+
+enum CaseStatus {
+    PENDING = 0;
+    RUNNING = 1;
+    PASSED = 2;
+    FAILED = 3;
+}
+
+enum LogLevel {
+    DEBUG = 0;
+    INFO = 1;
+    WARNING = 2;
+    ERROR = 3;
+}

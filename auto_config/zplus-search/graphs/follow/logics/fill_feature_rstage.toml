@@ -1,0 +1,8 @@
+stage = "fill_feature_rstage"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.FillFeature"
+  name = "behaviors_feature"
+  [logics.config]
+  [logics.depend]
+  [logics.control]

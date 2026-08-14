@@ -1,0 +1,44 @@
+stage = "fill"
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/fill/launch.FillLaunch"
+  name = "fillLaunch"
+  [logics.config]
+    brandLaunchShakeKV = "brandLaunchShakeKV"
+    launchShakeKV = "launchShakeKV"
+    rpc_service = "adRay"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/fill/response.Fill"
+  name = "fillLogic"
+  [logics.config]
+    "recommend_strategy_member_domain.exps" = "rm_ad_change"
+    redis_bingo = "bingo"
+  [logics.depend]
+    preLogic = ["fillThirdSDK"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/fill/tail.Tail"
+  name = "tail"
+  [logics.config]
+    ad_adx_kafka = "adAdxKafka"
+    ad_bid_kafka = "adBid"
+    ad_engine_kafka = "adEngine"
+    ad_real_req_kafka = "adRealReq"
+    http = "httpClient"
+  [logics.depend]
+    preLogic = ["fillLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/fill/sdk.FillThirdSDK"
+  name = "fillThirdSDK"
+  [logics.config]
+    adx_dsp_kv = "adxDspKV"
+    "recommend_bu_client_domain.exps" = "ci_m_ad"
+  [logics.depend]
+    preLogic = ["fillLaunch"]
+  [logics.control]

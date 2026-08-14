@@ -1,0 +1,18 @@
+target: "127.0.0.1:7070"
+
+timeout: 1m
+
+request:
+  sessionID: "1234567890"
+  context:
+    adZoneID: 33
+    platform: 2
+    query:
+      rawQuery: "Hello world"
+      keywords: ["hello", "world"]
+  user:
+    userID: 23696368
+    clientID: AFBjNs4XDA9LBUtsWR4L7y7vGJRqU9GkkeI=
+  ads:
+    - adId: 3113623
+      creativeID: 3051856

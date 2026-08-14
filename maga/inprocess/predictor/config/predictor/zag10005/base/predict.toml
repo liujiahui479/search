@@ -1,0 +1,27 @@
+stage = "predict"
+
+# ecpc模型
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/maga/predict.PredictLogic"
+name = "predict_model_score"
+config = {pageSize = "128", predictService = "effect-ad-ocpm-neg2", modelName = "mmoe_league_v1", target = '{"ctr":"pCTR","cvr":"pCVR"}' }
+[logics.depend]
+input = ["GenFeature"]
+output = ["predict_model_score"]
+
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/getbf.GetBF"
+name = "getBF"
+config = { redis = "effect-pid", dataType="unify" }
+[logics.depend]
+input = ["GenFeature"]
+output = ["getBF"]
+
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/empty.Empty"
+name = "predict_empty"
+[logics.depend]
+input = ["predict_model_score", "getBF"]
+output = ["predict_end"]

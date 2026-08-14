@@ -1,0 +1,25 @@
+stage = "fill"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/renderfield.Logic"
+  name = "renderFieldLogic"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/fill.Logic"
+  name = "fillLogic"
+  [logics.config]
+    industryTagKV = "industrytagKV"
+  [logics.depend]
+    preLogic = ["renderFieldLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/fill/realfill.Logic"
+  name = "realFillLogic"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["fillLogic"]
+  [logics.control]

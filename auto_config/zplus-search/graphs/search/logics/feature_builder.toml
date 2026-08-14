@@ -1,0 +1,8 @@
+stage = "feature_builder"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/predict.FeatureBuilder"
+  name = "featureBuilder"
+  [logics.config]
+  [logics.depend]
+  [logics.control]

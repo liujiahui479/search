@@ -1,0 +1,9 @@
+stage = "billing"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/billing.FirstPriceAuction"
+  name = "first-price-bid"
+  [logics.config]
+    zoneKV = "zoneKV"
+  [logics.depend]
+  [logics.control]

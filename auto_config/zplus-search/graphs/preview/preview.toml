@@ -1,0 +1,14 @@
+baseDir = "logics"
+iterativeDir = ""
+
+[graph]
+  business = "preview"
+  name = "preview"
+  version = "1"
+
+[[stages]]
+  name = "recall"
+
+[[stages]]
+  name = "fill"
+  preStages = ["recall"]

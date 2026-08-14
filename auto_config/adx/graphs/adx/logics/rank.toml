@@ -1,0 +1,17 @@
+stage = "rank"
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/rank/bidsort.BidSort"
+  name = "bidSort"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/rank/bidding.Bidding"
+  name = "bidding"
+  [logics.config]
+    bid_loss_cache_kv = "bidLossCacheKV"
+  [logics.depend]
+    preLogic = ["bidSort"]
+  [logics.control]

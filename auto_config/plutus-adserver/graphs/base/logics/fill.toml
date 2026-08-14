@@ -1,0 +1,110 @@
+stage = "fill"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/fill/response.FillResponseLogic"
+  name = "fillResponseLogic"
+  [logics.config]
+    "ad_algorithm_member.exps" = "ve_style_test"
+    callbackURL = "https://sugar.zhihu.com/plutus_adreaper_callback?si=__SESSIONID__&os=__OS__&zid=__ADZONE__&zaid=__ZAD__&zcid=__ZCREATIVE__&cid=__CREATIVE__&event=__EVENTTYPE__&value=__EVENTVALUE__&score=__EVENTSCORE__&ts=__TIMESTAMP__&cts=__TS__&mh=__MEMBERHASHID__&adv=__ADVERTISER__"
+    ctrAdjRuleKV = "ctrAdjRuleKV"
+    deliverFrequencyKV = "deliverFrequencyKV"
+    deliverXTrackURL = "http://proxy-ad-track-plutus.pek01.rack.zhihu.com:10000/ad-track/plutus_log?"
+    gainKV = "gainKV"
+    parametersURL = "https://sugar.zhihu.com/plutus_adreaper_callback?cid=%d&ccid=%d&adid=%d&zoneid=%d&adsource=effect&sid=%s"
+    rightSlideConfigKV = "rightSlideConfigKV"
+    tokenKV = "tokenKV"
+    trackBaseURL = "https://sugar.zhihu.com/plutus_adreaper?"
+  [logics.depend]
+    preLogic = ["fillInteractionText", "FillLaunchActionStyleLogic", "fillClickNum", "fillWatchNum"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/fill/bidlog.FillBidLogLogic"
+  name = "fillBidLogLogic"
+  [logics.config]
+    kafkaProducer = "bidLogKafka"
+    logPercent = "10"
+  [logics.depend]
+    preLogic = ["fillResponseLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/fill/requestlog.FillRequestLogLogic"
+  name = "fillRequestLogLogic"
+  [logics.config]
+    kafkaProducer = "requestLogKafka"
+  [logics.depend]
+    preLogic = ["fillResponseLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/interactiontext.InteractionTextGenerator"
+  name = "fillInteractionText"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["mergeSplitLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/fill/launchstyle.FillLaunchStyleLogic"
+  name = "FillLaunchActionStyleLogic"
+  [logics.config]
+    launchShakeKV = "launchShakeKV"
+  [logics.depend]
+    preLogic = ["mergeSplitLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/common/filter/emptyfilter.EmptyFilter"
+  name = "mergeSplitLogic"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/dumpfeature.DumpFeatureLogic"
+  name = "quickappFeatureLog"
+  [logics.config]
+    dump_number = "10"
+    expire_seconds = "600"
+    handler_name = "leaguefeaturehandler"
+    redisClient = "effectLeagueFe"
+  [logics.depend]
+    preLogic = ["fillResponseLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/dumpfeature.DumpFeature"
+  name = "predictorDumpFeature"
+  [logics.config]
+    redisClient = "effectNewData"
+  [logics.depend]
+    preLogic = ["fillResponseLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/fill/trackdata.TrackDataLogic"
+  name = "trackDataLogic"
+  [logics.config]
+    deliver_log = "deliverlog"
+  [logics.depend]
+    preLogic = ["fillResponseLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/fill/clicknum.FillClickNumLogic"
+  name = "fillClickNum"
+  [logics.config]
+    creativeClickKV = "creativeClickCacheKV"
+  [logics.depend]
+    preLogic = ["mergeSplitLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/fill/watchnum.FillWatchNumLogic"
+  name = "fillWatchNum"
+  [logics.config]
+    creativeActionKV = "creativeActionCacheKV"
+  [logics.depend]
+    preLogic = ["mergeSplitLogic"]
+  [logics.control]

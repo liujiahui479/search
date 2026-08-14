@@ -1,0 +1,60 @@
+syntax = "proto2";
+
+package tanx;
+
+// RTA账号
+message Account {
+	optional string id = 1; // RTA账号ID
+}
+
+message RtaRequest {
+	optional string version = 1;  // 版本1.0
+  optional string id = 2;  // 请求ID，全局唯一，字母、数字、下划线组合
+  optional string pid = 3;  // 广告位ID，由Tanx运营线下提供
+  
+  /* RTA策略 与 RTA账号 选其一即可 */
+  // RTA策略列表
+  repeated string rta_ids = 4;
+  // RTA账号列表
+  repeated Account accounts = 5;
+
+	// 设备信息
+	message Device {
+  	optional string ip = 1;  // 客户端IP地址
+    optional string user_agent = 2;
+    // 终端系统类型
+    enum OsType {
+      OS_UNKNOWN = 0;  // 未知
+      OS_PC = 1;  // PC
+      OS_IOS = 2;  // IOS
+      OS_ANDROID = 3;  // 安卓
+    }
+    optional OsType os_type = 3;
+
+    // 以下设备号优先使用明文，其次使用md5密文
+    optional string idfa = 4;  // IDFA明文原值(大写)
+    optional string idfa_md5 = 5;  // IDFA明文原值(大写)md5加密，32位md5值小写
+    optional string imei = 6;  // imei明文小写
+    optional string imei_md5 = 7;  // imei明文小写后md5加密，32位md5值小写
+    optional string oaid = 8;  // OAID明文原始值，切勿转换大小写
+    optional string oaid_md5 = 9;  // OAID明文原始值md5加密，32位md5值小写
+		// 地理位置信息
+    message Geo {
+      optional string latitude = 1;  // 维度
+      optional string longitude = 2;  // 经度
+    }
+    optional Geo geo = 12;
+  }
+  optional Device device = 6;
+}
+
+message RtaResponse {
+	optional string id = 1;  // 请求ID，全局唯一，与请求对应
+  optional int32 status = 2 [ default = 0 ]; // 响应返回码：0-正常、其他表示异常
+  optional string msg = 3;  // status非0时回填具体错误信息
+  /* 仅返回 RTA策略 与 RTA账号 其中之一 */
+  // RTA策略列表
+  repeated string rta_ids = 4;
+  // RTA账号列表
+  repeated Account accounts = 5;
+}

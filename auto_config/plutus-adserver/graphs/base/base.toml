@@ -1,0 +1,66 @@
+baseDir = "logics"
+iterativeDir = ""
+
+[graph]
+  business = "base"
+  name = "base"
+  version = "1.15"
+
+[[stages]]
+  name = "prepare"
+
+[[stages]]
+  name = "targetPox"
+  preStages = ["prepare"]
+
+[[stages]]
+  name = "targetMox"
+  preStages = ["targetPox"]
+
+[[stages]]
+  name = "recall"
+  preStages = ["targetPox"]
+
+[[stages]]
+  name = "filter"
+  preStages = ["recall", "targetMox"]
+
+[[stages]]
+  name = "prebottomfill"
+  preStages = ["recall", "targetMox"]
+
+[[stages]]
+  name = "rank"
+  preStages = ["filter", "predeliver"]
+
+[[stages]]
+  name = "prefill"
+  preStages = ["filter"]
+
+[[stages]]
+  name = "mix"
+  preStages = ["rank", "prefill"]
+
+[[stages]]
+  name = "fill"
+  preStages = ["reduce"]
+
+[[stages]]
+  name = "tail"
+  preStages = ["fill"]
+
+[[stages]]
+  name = "reduce"
+  preStages = ["mix", "prebottomfill", "retention"]
+
+[[stages]]
+  name = "deliver"
+  preStages = ["reduce"]
+
+[[stages]]
+  name = "predeliver"
+  preStages = ["recall", "targetMox"]
+
+[[stages]]
+  name = "retention"
+  preStages = ["targetMox"]

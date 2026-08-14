@@ -1,0 +1,15 @@
+[[strategys]]
+  name = "ContentLevelFilter-8"
+  [strategys.ab]
+    domain = "global_through_domain"
+    expParam = "c_adflow=8"
+
+  [[strategys.logics]]
+    stage = "filter"
+    class = "ad-engine/tower/maga/zplus/filter/contentfilter.ContentLevelFilter"
+    name = "ContentLevelFilter"
+    [strategys.logics.config]
+      filterLevels = "[\"1\"]"
+      tracing_name = "content_level"
+    [strategys.logics.depend]
+      preLogic = ["pluginRelationv2Filter"]

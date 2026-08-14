@@ -1,0 +1,597 @@
+# 声明 Redis 资源
+#redis 配置为资源发现，name和app均为云平台上申请的资源名称与资源所属app
+redis:
+  - name: effect-new-data
+    driver: v8
+    options:
+      app: ad-ctr2
+      name: effect-new-data
+      readTimeout: 100ms
+      writeTimeout: 500ms
+
+  - name: effect-league-fe
+    driver: v8
+    options:
+      app: zpredictor-ad
+      name: effect-league-fe
+      readTimeout: 100ms
+      writeTimeout: 500ms
+
+  - name: effect-pid
+    driver: v8
+    options:
+      app: cmst
+      name: effect-pid
+
+  - name: ad-ef-item-stat
+    driver: v8
+    options:
+      app: zplus-zrecall
+      name: ad-ef-item-stat
+
+  - name: cat-zv-v2
+    driver: v8
+    options:
+      app: zplus-ranking
+      name: cat-zv-v2
+
+  - name: seq-ad-realtime
+    driver: v8
+    options:
+      name: seq-ad-realtime
+      app: ad-relevance-3090
+      readTimeout: 30ms
+      writeTimeout: 30ms
+
+  - name: seq-activate
+    driver: v8
+    options:
+      name: seq-activate
+      app: ad-relevance-3090
+      readTimeout: 30ms
+      writeTimeout: 30ms
+
+  - name: adctr2-datastore
+    driver: v8
+    options:
+      name: adctr2-datastore
+      app: ad-ctr2
+      readTimeout: 30ms
+      writeTimeout: 30ms
+
+  - name: zplus-user-data
+    driver: v8
+    options:
+      name: zplus-user-data
+      app: ad-alg
+      readTimeout: 30ms
+      writeTimeout: 30ms
+
+  - name: creative-text
+    driver: v8
+    options:
+      name: creative-text
+      app: ad-ctr2
+      readTimeout: 30ms
+      writeTimeout: 30ms
+
+  - name: cost-ratio
+    driver: v8
+    options:
+      name: cost-ratio
+      app: ad-relevance-3090
+      readTimeout: 30ms
+      writeTimeout: 30ms
+
+  - name: user-applist
+    driver: v8
+    options:
+      name: user-applist
+      app: ad-ctr2
+      readTimeout: 30ms
+      writeTimeout: 30ms
+
+  - name: ctcvr-pcoc
+    driver: v8
+    options:
+      name: ctcvr-pcoc
+      app: ad-ctr2
+      readTimeout: 30ms
+      writeTimeout: 30ms
+
+  - name: souke
+    driver: v8
+    options:
+      name: souke
+      app: ad-ctr2
+      readTimeout: 30ms
+      writeTimeout: 30ms
+
+  - name: user-history-statistic-infos
+    driver: v8
+    options:
+      name: user-history-statistic-infos
+      app: ad-ctr2
+      readTimeout: 30ms
+      writeTimeout: 30ms
+
+  - name: user-product-conv
+    driver: v8
+    options:
+      name: user-product-conv
+      app: ad-ctr2
+      readTimeout: 30ms
+      writeTimeout: 30ms
+
+
+  - name: topicTriggerRedis
+    driver: v8
+    options:
+      name: title-translate-keyword
+      app: ad-nlp
+      readTimeout: 30ms
+      writeTimeout: 30ms
+
+  - name: creativeMetaRedis
+    driver: v8
+    options:
+      name: creative-meta
+      app: ad-ctr2
+      readTimeout: 30ms
+      writeTimeout: 30ms
+
+  - name: effect-ad-stat
+    driver: v8
+    options:
+      name: effect
+      app: ad-stats
+      readTimeout: 50ms
+      writeTimeout: 50ms
+
+  - name: ocpm-statistic-member
+    driver: v8
+    options:
+      name: ocpm-statistic-member
+      app: ad-ctr2
+      readTimeout: 30ms
+      writeTimeout: 30ms
+
+  - name: user-interest
+    driver: v8
+    options:
+      name: user-interest
+      app: ad-ctr2
+      readTimeout: 30ms
+      writeTimeout: 30ms
+
+  - name: ocpmStatisticAdPdInRedis
+    driver: v8
+    options:
+      name: ocpm-statistic-ad-pd
+      app: ad-ctr2
+      readTimeout: 30ms
+      writeTimeout: 30ms
+
+  - name: ocpmStatisticCreativeRedis
+    driver: v8
+    options:
+      name: ocpm-statistic-creative
+      app: ad-ctr2
+      readTimeout: 30ms
+      writeTimeout: 30ms
+
+  - name: ctcvrPcocRedis
+    driver: v8
+    options:
+      name: ctcvr-pcoc
+      app: ad-ctr2
+      readTimeout: 30ms
+      writeTimeout: 30ms
+
+  - name: topicTriggerRedis
+    driver: v8
+    options:
+      name: title-translate-keyword
+      app: ad-nlp
+      readTimeout: 30ms
+      writeTimeout: 30ms
+
+  - name: ocpcAdActionsRedis
+    driver: v8
+    options:
+      name: ocpc-adactions
+      app: ad-ctr2
+      readTimeout: 30ms
+      writeTimeout: 30ms
+
+  - name: peRedis
+    driver: v8
+    options:
+      name: effect
+      app: ad-stats
+      readTimeout: 50ms
+      writeTimeout: 50ms
+
+  - name: nsw
+    driver: v8
+    options:
+      name: nsw
+      app: ad-relevance-3090
+
+  - name: rel-new
+    driver: v8
+    options:
+      name: rel-new
+      app: ad-relevance-3090
+
+  - name: cat-zv
+    driver: v8
+    options:
+      name: cat-zv
+      app: ad-relevance-3090
+
+  - name: next-item2item
+    driver: v8
+    options:
+      name: next-item2item
+      app: zplus-zrecall
+
+  - name: allRedis
+    driver: v8
+    options:
+      name: algor
+      app: ad-stats
+      readTimeout: 30ms
+      writeTimeout: 30ms
+
+  - name: userProfileFeatureRedis
+    driver: v8
+    options:
+      name: user-profile-features
+      app: ad-ctr2
+      readTimeout: 30ms
+      writeTimeout: 30ms
+
+  - name: userStatisticFeatRedis
+    driver: v8
+    options:
+      name: user-history-statistic-infos
+      app: ad-ctr2
+      readTimeout: 30ms
+      writeTimeout: 30ms
+
+  - name: adActionStatisticsRedis
+    driver: v8
+    options:
+      name: plutus
+      app: ad-stats
+      readTimeout: 30ms
+      writeTimeout: 30ms
+
+  - name: ocpcAdActionsRedis
+    driver: v8
+    options:
+      name: ocpc-adactions
+      app: ad-ctr2
+      readTimeout: 30ms
+      writeTimeout: 30ms
+
+featureService:
+  - name: featureService
+    driver: grpc
+    options:
+      rpc:
+        service: UserFeatureService
+        target: zfeature-grpc-service-deliver
+        timeout: 80ms
+
+followService:
+  - name: followService
+    driver: thrift
+    options:
+      rpc:
+        service: FollowService
+        target: topic-go-service
+        timeout: 100ms
+
+videoService:
+  - name: videoService
+    driver: thrift
+    options:
+      rpc:
+        service: VideoBoardService
+        target: video-board-service
+        timeout: 100ms
+
+qaService:
+  - name: videoService
+    driver: thrift
+    options:
+      rpc:
+        service: 
+        target: qa-go-rpc
+        timeout: 100ms
+
+userCoreService:
+  - name: userCoreService
+    driver: grpc
+    options:
+      rpc:
+        target: user-core-grpc
+        timeout: 100ms
+
+tagService:
+  - name: tagService
+    driver: grpc
+    options:
+      rpc:
+        target: tag-core-grpc-service
+        timeout: 50ms
+
+contentTagBatchKV:
+  - name: contentTagRPCKV
+    driver: service
+    options:
+      tagService: tagService
+      sceneCode: business_zplus
+      appGroupCode: commercial_zleague_cp
+
+  - name: contentTagBatchCacheKV
+    driver: cache
+    options:
+      source: contentTagRPCKV
+      cache:
+        policy: lfu
+        capacity: 65536 # 2^16
+        ttl: 1h
+        smooth: true
+
+predictService:
+  - name: zpredictor-ad-ocpm-8-rpc
+    driver: grpc
+    options:
+      rpc:
+        target: zpredictor-ad-ocpm-8-rpc
+        timeout: 40ms
+
+  - name: zpredictor-ad-ctr-cvr-105-grpc
+    driver: grpc
+    options:
+      rpc:
+        target: zpredictor-ad-ctr-cvr-105-grpc
+        timeout: 60ms
+
+  - name: zpredictor-ad-ctr-cvr-8-grpc
+    driver: grpc
+    options:
+      rpc:
+        target: zpredictor-ad-ctr-cvr-8-grpc
+        timeout: 40ms
+
+  - name: zpredictor-ad-ocpm-sample
+    driver: grpc
+    options:
+      rpc:
+        target: zpredictor-ad-ocpm-sample
+        timeout: 80ms
+
+  - name: effect-ad-ocpm-neg
+    driver: grpc
+    options:
+      rpc:
+        target: effect-ad-ocpm-neg
+        timeout: 80ms
+
+
+  - name: effect-ad-ocpm-neg2
+    driver: grpc
+    options:
+      rpc:
+        target: effect-ad-ocpm-neg2
+        timeout: 80ms
+
+  - name: effect-ad-ocpm-fea
+    driver: grpc
+    options:
+      rpc:
+        target: effect-ad-ocpm-fea
+        timeout: 80ms
+
+  - name: effect-ad-ocpm-fea2
+    driver: grpc
+    options:
+      rpc:
+        target: effect-ad-ocpm-fea2
+        timeout: 80ms
+
+  - name: zpredictor-ad-xcpm-grpc
+    driver: grpc
+    options:
+      rpc:
+        target: zpredictor-ad-xcpm-grpc
+        timeout: 80ms
+
+  - name: zpredictor-ad-xcpm-neg-grpc
+    driver: grpc
+    options:
+      rpc:
+        target: zpredictor-ad-xcpm-neg-grpc
+        timeout: 80ms
+
+  - name: zpredictor-ad-dfm-ablation-grpc
+    driver: grpc
+    options:
+      rpc:
+        target: zpredictor-ad-dfm-ablation-grpc
+        timeout: 80ms
+
+  - name: cpc-new
+    driver: grpc
+    options:
+      rpc:
+        target: cpc-new
+        timeout: 80ms
+
+userTagKV:
+  - name: userTagRPCKV
+    driver: service
+    options:
+      tagService: tagService
+      sceneCode:  business_zplus
+      appGroupCode: zplus_search_user_tags
+
+  - name: userTagSingleFlightKV
+    driver: single-flight
+    options:
+      source: userTagRPCKV
+
+  - name: userTagCacheKV
+    driver: cache
+    options:
+      source: userTagSingleFlightKV
+      cache:
+        policy: lfu
+        capacity: 65536 # 2^16
+        ttl: 1h
+        smooth: true
+
+# 声明 用户特征-KV 资源
+userFeatureKV:
+  - name: userFeatureCacheKV # 给这个 KV 资源起个名字
+    driver: cache # 使用缓存驱动
+    options:
+      source: userFeatureSingleFlightKV # 这个 KV 资源的数据来源是 userFeatureSingleFlightKV
+      cache:
+        policy: lru # 使用 LRU 策略
+        capacity: 65536 # 容量
+        ttl: 1h # 过期时间
+        smooth: true # 平滑过期
+
+  - name: userFeatureSingleFlightKV # 这个 KV 资源的名字
+    driver: single-flight # 使用 single-flight 驱动。并发请求同一个用户特征时，只会有一个请求去 RPC 服务获取用户特征
+    options:
+      source: userFeatureServiceKV # 这个 KV 资源的数据来源是 userFeatureServiceKV
+
+  - name: userFeatureServiceKV
+    driver: service # 使用 service 驱动。从 RPC 服务中获取用户特征
+    options:
+      featureService: featureService # 选用上面声明的 featureService
+      sceneCode: effect-ad-user
+      # 按广告位收紧 userFeature 的 ctx 超时（须 ≤ featureService 全局 timeout 80ms）。
+      # 未列出的广告位使用 defaultTimeout。
+      zoneTimeouts:
+        "542": "40ms"
+      defaultTimeout: "70ms"
+
+contentFeatureBatchKV:
+  - name: contentFeatureBatchCacheKV
+    driver: cache
+    options:
+      source: contentFeatureServiceBatchKV
+      cache:
+        policy: lru
+        capacity: 65536
+        ttl: 1h
+        smooth: true # 平滑过期
+
+  - name: contentFeatureServiceBatchKV
+    driver: service
+    options:
+      featureService: featureService
+      sceneCode: effect-ad-content
+      
+abKV:
+  - name: abKV
+    driver: service
+    options:
+      abParam: # 实验域:实验参数: 默认实验组
+      
+        - domain: search_biz_domain
+          id: sb_effect_bf
+          default: 0
+
+        - domain: search_bu_member_domain
+          id: sm_ocpm_ns
+          default: 0
+
+
+        - domain: search_bu_member_domain
+          id: sm_ocpm_ns2
+          default: 0
+
+
+        - domain: search_bu_member_domain
+          id: sm_ocpm_fnw
+          default: 0
+
+        - domain: ad_member_h
+          id: en_fre_revert
+          default: 0
+
+        - domain: ad_algorithm_member
+          id: ve_no_diff
+          default: 0
+
+        - domain: ad_algorithm_member
+          id: ve_fnw
+          default: 0
+
+        - domain: ad_algorithm_member
+          id: ve_ecpm_zone
+          default: 0
+
+        - domain: ad_algorithm_member
+          id: ve_fea
+          default: 0
+
+        - domain: ad_algorithm_member
+          id: ve_cali
+          default: 0
+
+logKV:
+  - name: logKV
+    driver: redis
+    options:
+      redis: effect-new-data
+      expire: 12h # 特征日志过期时间
+      logPercent: 100 # 100% 的特征日志采样
+
+videoKV:
+  - name: videoRPCKV
+    driver: service
+    options:
+      service: videoService
+
+  - name: videoSingleFlightKV
+    driver: single-flight
+    options:
+      source: videoRPCKV
+
+  - name: videoCacheKV
+    driver: cache
+    options:
+      source: videoSingleFlightKV
+      cache:
+        policy: lfu
+        capacity: 65536 # 2^16
+        ttl: 1h
+        smooth: true
+
+zagDriver:
+  - name: defaultZagDriver
+    options:
+      graphConfig: maga/inprocess/predictor/config/predictor/zag105/predictor.toml
+
+  - name: zone10005ZagDriver
+    options:
+      graphConfig: maga/inprocess/predictor/config/predictor/zag10005/predictor.toml
+
+predictor:
+  name: plutus-predictor
+  driver: v1
+  options:
+    defaultZagDriver: defaultZagDriver
+    # 不同广告位对应不同 driver
+    zagDriverMapByZoneID:
+      105: defaultZagDriver
+      10005: zone10005ZagDriver

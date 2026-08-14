@@ -1,0 +1,106 @@
+{
+  "rules": [
+    {
+      "level": 0,
+      "platforms": [
+        "android"
+      ],
+      "city_group": "beijing",
+      "version_group": "all",
+      "source": "table_shake_android_beijing",
+      "shake": {
+        "type": 1,
+        "content": "打开落地页或第三方",
+        "acceleration": 2,
+        "slope": 2000,
+        "slope_roll": 2000,
+        "slope_pitch": 2000
+      }
+    },
+    {
+      "level": 0,
+      "platforms": [
+        "android"
+      ],
+      "city_group": "non_beijing",
+      "version_group": "all",
+      "source": "table_shake_android_non_beijing",
+      "shake": {
+        "type": 1,
+        "content": "打开落地页或第三方",
+        "acceleration": 1.1,
+        "slope": 2000,
+        "slope_roll": 2000,
+        "slope_pitch": 2000
+      }
+    },
+    {
+      "level": 0,
+      "platforms": [
+        "ios"
+      ],
+      "city_group": "beijing",
+      "version_group": "all",
+      "source": "table_shake_ios_beijing",
+      "shake": {
+        "type": 1,
+        "content": "打开落地页或第三方",
+        "acceleration": 2,
+        "slope": 2000,
+        "slope_roll": 2000,
+        "slope_pitch": 2000
+      }
+    },
+    {
+      "level": 0,
+      "platforms": [
+        "ios"
+      ],
+      "city_group": "non_beijing",
+      "version_group": "all",
+      "source": "table_shake_ios_non_beijing",
+      "shake": {
+        "type": 1,
+        "content": "打开落地页或第三方",
+        "acceleration": 1.1,
+        "slope": 2000,
+        "slope_roll": 2000,
+        "slope_pitch": 2000
+      }
+    },
+    {
+      "level": 0,
+      "platforms": [
+        "harmony"
+      ],
+      "city_group": "beijing",
+      "version_group": "all",
+      "source": "table_shake_harmony_beijing",
+      "shake": {
+        "type": 1,
+        "content": "打开落地页或第三方",
+        "acceleration": 2,
+        "slope": 2000,
+        "slope_roll": 2000,
+        "slope_pitch": 2000
+      }
+    },
+    {
+      "level": 0,
+      "platforms": [
+        "harmony"
+      ],
+      "city_group": "non_beijing",
+      "version_group": "all",
+      "source": "table_shake_harmony_non_beijing",
+      "shake": {
+        "type": 1,
+        "content": "打开落地页或第三方",
+        "acceleration": 1.1,
+        "slope": 2000,
+        "slope_roll": 2000,
+        "slope_pitch": 2000
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+stage = "ocpc"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/ocpcasync.OcpcAsyncerLogic"
+  name = "ocpcAsyncer"
+  [logics.config]
+    OcpcMinBidPrice = "1"
+    OcpcRepeatRatioMathMaxX = "1.0"
+    OcpcRepeatRatioMathMinX = "1.7"
+    repeatRatioKV = "repeatRatioKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/ecpc.ECPCLogic"
+  name = "ECPCLogic"
+  [logics.config]
+    PdvrKV = "pdvrRedisKV"
+    high = "1"
+    low = "1"
+    maxClue = "1.5"
+    percent = "100"
+    tailNumber = "1"
+  [logics.depend]
+    preLogic = ["ocpcAsyncer"]
+  [logics.control]

@@ -1,0 +1,28 @@
+stage = "merge"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/contenttocreative.Logic"
+  name = "ContentToCreative"
+  [logics.config]
+    contentLevelBatchKV = "contentLevelBatchKV-from-content-tag"
+    index = "index"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/contentfilter.ActiveContentFilter"
+  name = "ActiveContentFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["ContentToCreative"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/algfactor.Logic"
+  name = "AlgFactorLogic"
+  [logics.config]
+    commonMgetRedisKv = "lifecycleOcpcBfRedisKV"
+    ocpcBfKV = "algFactorRedisKV"
+  [logics.depend]
+    preLogic = ["ActiveContentFilter"]
+  [logics.control]

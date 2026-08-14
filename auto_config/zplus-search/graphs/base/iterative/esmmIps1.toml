@@ -1,0 +1,50 @@
+[[strategys]]
+  name = "esmmIps1-1"
+  [strategys.ab]
+    domain = "ad_algorithm_member"
+    expParam = "ve_model_rank=1"
+
+  [[strategys.logics]]
+    stage = "predict"
+    base = "PredictWithBase"
+    class = "ad-engine/tower/maga/zplus/mapping/predict.PredictLogic"
+    name = "PredictEsmmIps1"
+    [strategys.logics.config]
+      map = "{\"ctr\":\"pCTR\",\"cvr\":\"pCVR\", \"ocpx_ctr\":\"pCTR\", \"ocpx_cvr\":\"pCVR\"}"
+      modelName = "esmm_gnn"
+      pageSize = "64"
+      predictService = "zplusSearchRankBaseService"
+
+[[strategys]]
+  name = "esmmIps1-2"
+  [strategys.ab]
+    domain = "ad_algorithm_member"
+    expParam = "ve_model_rank=2"
+
+  [[strategys.logics]]
+    stage = "predict"
+    base = "PredictWithBase"
+    class = "ad-engine/tower/maga/zplus/mapping/predict.PredictLogic"
+    name = "PredictEsmmIps2"
+    [strategys.logics.config]
+      map = "{\"ctr\":\"pCTR\",\"cvr\":\"pCVR\", \"ocpx_ctr\":\"pCTR\", \"ocpx_cvr\":\"pCVR\"}"
+      modelName = "esmm_gnn"
+      pageSize = "64"
+      predictService = "zplusSearchRankBaseService"
+
+[[strategys]]
+  name = "esmmIps1-3"
+  [strategys.ab]
+    domain = "ad_algorithm_member"
+    expParam = "ve_model_rank=3"
+
+  [[strategys.logics]]
+    stage = "predict"
+    base = "PredictWithBase"
+    class = "ad-engine/tower/maga/zplus/mapping/predict.PredictLogic"
+    name = "PredictEsmmIps3"
+    [strategys.logics.config]
+      map = "{\"ctr\":\"pCTR\",\"cvr\":\"pCVR\", \"ocpx_ctr\":\"pCTR\", \"ocpx_cvr\":\"pCVR\"}"
+      modelName = "rel_mmoe4"
+      pageSize = "64"
+      predictService = "zplusSearchRankModel3Service"

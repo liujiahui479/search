@@ -1,0 +1,37 @@
+stage = "rerank_r_filter"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/rtafilter.RtaFilter"
+  name = "rta-bidding-filter"
+  [logics.config]
+    tracing_name = "RtaBiddingFilter"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/feedfilterv2.FeedFilterV2"
+  name = "feed-zrec-filter-v2"
+  [logics.config]
+    skipCreativeIDs = "{}"
+    tracing_name = "FeedFilterV2"
+  [logics.depend]
+    preLogic = ["rta-bidding-filter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/themescorefilter.ThemeScoreFilter"
+  name = "theme-score-filter"
+  [logics.config]
+    tracing_name = "ThemeScoreFilter"
+    "ad_algorithm_member.exps" = "ve_follow_zone"
+  [logics.depend]
+    preLogic = ["feed-zrec-filter-v2"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/bid.FeedRankEcpmSort"
+  name = "rank-ecpm-sort"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["theme-score-filter"]
+[logics.control]

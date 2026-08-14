@@ -1,0 +1,58 @@
+baseDir = "logics"
+iterativeDir = "iterative"
+
+[graph]
+  business = "adx"
+  name = "adx"
+  version = "1.8"
+
+[[stages]]
+  name = "target"
+
+[[stages]]
+  name = "prepare"
+  preStages = ["target"]
+
+[[stages]]
+  name = "user"
+  preStages = ["prepare"]
+
+[[stages]]
+  name = "recall_preview"
+  preStages = ["user"]
+
+[[stages]]
+  name = "recall_upstream_index_1"
+  preStages = ["recall_preview"]
+
+[[stages]]
+  name = "filter_upstream_index_1"
+  preStages = ["recall_upstream_index_1"]
+
+[[stages]]
+  name = "recall_upstream_index_2"
+  preStages = ["filter_upstream_index_1"]
+
+[[stages]]
+  name = "filter_upstream_index_2"
+  preStages = ["recall_upstream_index_2"]
+
+[[stages]]
+  name = "recall_upstream_index_3"
+  preStages = ["filter_upstream_index_2"]
+
+[[stages]]
+  name = "filter_upstream_index_3"
+  preStages = ["recall_upstream_index_3"]
+
+[[stages]]
+  name = "merge"
+  preStages = ["filter_upstream_index_3"]
+
+[[stages]]
+  name = "rank"
+  preStages = ["merge"]
+
+[[stages]]
+  name = "fill"
+  preStages = ["rank"]

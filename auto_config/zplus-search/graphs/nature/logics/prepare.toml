@@ -1,0 +1,10 @@
+stage = "prepare"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/userprocess/ab.AbLogic"
+  name = "abFill"
+  [logics.config]
+    abKV = "abKV"
+    hyperAbKV = "hyperAbKV"
+  [logics.depend]
+  [logics.control]

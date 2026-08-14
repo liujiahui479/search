@@ -1,0 +1,1024 @@
+name: zplus-search
+driver: ad-engine/tower/maga/service/zplus.SearchService
+loglevel: 3
+service:
+  name: ""
+  target: zplus_engine_deliver
+  port:
+    grpc: 7070
+    thrift: 0
+    http: 8080
+    pprof: 6060
+  sentrypath: commercial/zplus-engine/deliver
+graphs:
+- scene: base
+  path: auto_config/zplus-search/graphs/base/base.toml
+  responselogic: realFillLogic
+  timeout: 500ms
+- scene: search
+  path: auto_config/zplus-search/graphs/search/search.toml
+  responselogic: realFillLogic
+  timeout: 500ms
+- scene: follow
+  path: auto_config/zplus-search/graphs/follow/follow.toml
+  responselogic: realFillLogic
+  timeout: 600ms
+- scene: nature
+  path: auto_config/zplus-search/graphs/nature/nature.toml
+  responselogic: realFillLogic
+  timeout: 500ms
+- scene: preview
+  path: auto_config/zplus-search/graphs/preview/preview.toml
+  responselogic: realFillLogic
+  timeout: 500ms
+resource:
+  version: ""
+  commonresource:
+  - name: cd_index_db
+    driver: ad-engine/tower/maga/resource/mysql.Mysql
+    Type: database
+    config:
+      discovery_app: content-deliver-index
+      discovery_name: cd_index_db
+      use_master: "true"
+  - name: cd_index_db_borm_config1
+    driver: ad-engine/tower/maga/resource/mysql/borm.Borm
+    Type: database
+    config:
+      app: content-deliver-index
+      database: cd_index_db
+  - name: cd_index_db_borm_config2
+    driver: ad-engine/tower/maga/resource/mysql/borm.Borm
+    Type: database
+    config:
+      app: content-deliver-index
+      database: cd_index_db
+      max_idle: "20"
+      max_life_time: "3600"
+      max_open_conns: "20"
+  - name: prerankRelevanceKafka
+    driver: ad-engine/tower/maga/resource/kafka/producer.KafkaProducer
+    Type: kafka_producer
+    config:
+      topic: ad_search_prerank_item_embedding
+  - name: rankRelevanceOutputKafka
+    driver: ad-engine/tower/maga/resource/kafka/producer.KafkaProducer
+    Type: kafka_producer
+    config:
+      topic: ad_search_rank_item_score
+  - name: tracingKafka
+    driver: ad-engine/tower/maga/resource/kafka/producer.KafkaProducer
+    Type: kafka_producer
+    config:
+      topic: data.content-deliver-reaper.recall-log
+  - name: zplusBidLogKafka
+    driver: ad-engine/tower/maga/resource/kafka/producer.KafkaProducer
+    Type: kafka_producer
+    config:
+      topic: data.ad-track.bid-log
+  - name: zplusLogKafka
+    driver: ad-engine/tower/maga/resource/kafka/producer.KafkaProducer
+    Type: kafka_producer
+    config:
+      topic: data.ad-track.zplus-log
+  - name: zplusRecallLogKafka
+    driver: ad-engine/tower/maga/resource/kafka/producer.KafkaProducer
+    Type: kafka_producer
+    config:
+      topic: data.content-deliver.recall.log
+  - name: ad-se-item-stat
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: zplus-zrecall
+      discovery_name: ad-se-item-stat
+      read_timeout: "50"
+      write_timeout: "500"
+  - name: cache
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: search-zplus-zrec
+      discovery_name: cache
+      read_timeout: 80ms
+  - name: cache-9999-embedding
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: zplus-engine
+      discovery_name: cache-9999-emb
+      read_timeout: 50ms
+  - name: cache-ecom
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: zplus-ranking
+      discovery_name: cache-ecom
+  - name: cache-from-data
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: content-deliver
+      discovery_name: cache-from-data
+      read_timeout: 20ms
+      write_timeout: 20ms
+  - name: cache-qt-rel-ela
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: zplus-engine
+      discovery_name: cache-qt-rel-ela
+  - name: cache-query-10001
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: zplus-engine
+      discovery_name: query-10001
+  - name: cache-result-10001
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: zplus-engine
+      discovery_name: result-10001
+  - name: cache-rewrite-v2
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-relevance-3090
+      discovery_name: cache-rewrite-v2
+  - name: caid
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-assigner
+      discovery_name: caid
+  - name: content-deliver-cache
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: content-deliver
+      discovery_name: content-deliver-cache
+  - name: content-deliver-cost-data
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: content-deliver
+      discovery_name: content-deliver-cost-data
+  - name: content-deliver-dt
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: content-deliver
+      discovery_name: content-deliver-dt
+  - name: content-deliver-rpc
+    driver: ad-engine/tower/maga/resource/redis/redisclient.RedisPubSub
+    Type: redis
+    config:
+      channels: |
+        ["pt_update_channel","boot_update_channel"]
+      discovery_app: content-deliver
+      discovery_name: content-deliver-rpc
+  - name: content-deliver-storage
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: content-deliver
+      discovery_name: content-deliver-storage
+  - name: all_recall
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: content-deliver
+      discovery_name: all_recall
+  - name: creative-strategy-index
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: cmst
+      discovery_name: creative-strategy-index
+  - name: creative-stat
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: cmst
+      discovery_name: creative-stat
+  - name: log-cache
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: search-zplus-zrec
+      discovery_name: log-cache
+  - name: log-cache2
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: search-zplus-zrec
+      discovery_name: log-cache2
+  - name: log-cache3
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: search-zplus-zrec
+      discovery_name: log-cache3
+  - name: log-next-cache
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: search-zplus-zrec
+      discovery_name: log-next-cache
+  - name: log-next-cache2
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: search-zplus-zrec
+      discovery_name: log-next-cache2
+  - name: log-next-cache3
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: search-zplus-zrec
+      discovery_name: log-next-cache3
+  - name: mauRedis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: plutus-adserver
+      discovery_name: mau2
+      read_timeout: "20"
+      write_timeout: "50"
+  - name: rel-new
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: zplus-engine
+      discovery_name: search-rel-new
+  - name: theme240Redis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-relevance-3090
+      discovery_name: theme240
+      read_timeout: 20ms
+  - name: naturalEmbRedis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-relevance-3090
+      discovery_name: natural-emb
+      read_timeout: 20ms
+  - name: zplusClickCardRedis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: zplus-olr
+      discovery_name: zplus-click-card
+      read_timeout: 20ms
+  - name: zfeatureCacheRedis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: search-zplus-zrec
+      discovery_name: zfeature-cache
+      read_timeout: 20ms
+  - name: userDataRedis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-alg
+      discovery_name: zplus-user-data
+      read_timeout: 20ms
+  - name: se-ecpc
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-relevance-3090
+      discovery_name: se-ecpc
+  - name: search-item-cache
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: zplus-engine
+      discovery_name: search-item
+  - name: search-prerank
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: zplus-zprerank
+      discovery_name: search-prerank
+      read_timeout: 80ms
+  - name: zplus-best-style
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: zplus-recall-index
+      discovery_name: zplus-best-style
+  - name: zplus-for-data
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: zplus-engine
+      discovery_name: zplus-for-data
+  - name: zplus-pid-v2
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: cmst
+      discovery_name: zplus-pid-v2
+  - name: dmpProdSerivce
+    driver: ad-engine/tower/maga/resource/rpc/grpc/dmpprod.DmpProd
+    Type: rpc_grpc
+    config:
+      target: dmp-prod-grpc
+      timeout: 100ms
+  - name: dssmPrerank
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zrecall.Zrecall
+    Type: rpc_grpc
+    config:
+      service: zplus-search-prerank-t4-embedd
+      target: zplus-search-prerank-t4-embedd
+      timeout: 55ms
+  - name: dynamicAbstractRPCClient
+    driver: ad-engine/tower/maga/resource/rpc/grpc/dynamicabstract.DynamicAbstractClient
+    Type: rpc_grpc
+    config:
+      service: zsearch-root
+      target: kexin-relevance-service
+      timeout: 120ms
+  - name: featureService
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zfeature.Zfeature
+    Type: rpc_grpc
+    config:
+      target: zfeature-grpc-service
+      timeout: 150ms
+  - name: prerankClue
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      service: zplus-zprerank
+      target: zplus-zprerank-clue-grpc
+      timeout: 60ms
+  - name: prerankCrossV2
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      service: zplus-zprerank
+      target: zplus-zprerank-grpc
+      timeout: 60ms
+  - name: prerankRankModelService2
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      target: zplus-ranking-ocpc-grpc
+      timeout: 85ms
+  - name: queryEmbeddingPredictService
+    driver: ad-engine/tower/maga/resource/rpc/grpc/gpuklara.GpuKlara
+    Type: rpc_grpc
+    config:
+      target: two-tower-v5-query-emb-zplus-5.jeeves-commercial-algorithm.klara.pek02.rack.zhihu.com:8080
+      timeout: 45ms
+  - name: zhiplusRankModelInferRPCClient
+    driver: ad-engine/tower/maga/resource/rpc/grpc/tritoninference.TritonInferenceClient
+    Type: rpc_grpc
+    config:
+      target: bert-server
+      timeout: 120ms
+      address: zhiplus-rank.jeeves-search.klara-sjhl-isolated-2.pek02.rack.zhihu.com:80       
+  - name: tag-core
+    driver: ad-engine/tower/maga/resource/rpc/grpc/tagcore.TagCore
+    Type: rpc_grpc
+    config:
+      target: tag-core-grpc-service
+      timeout: 120ms
+  - name: tagCoreRPCClient
+    driver: ad-engine/tower/maga/resource/rpc/grpc/tagcore.TagCoreClient
+    Type: rpc_grpc
+    config:
+      appGroupCode: commercial_user_profile_zplus
+      sceneCode: commercial_engineering
+      target: tag-core-grpc-service
+      timeout: 120ms
+  - name: contentProdRPCClient
+    driver: ad-engine/tower/maga/resource/rpc/thrift/contentprod.ContentProdClient
+    Type: rpc_thrift
+    config:
+      service: ContentService
+      target: content-prod-rpc
+      timeout: 120ms
+      sceneCode: FEED_RECOMMEND
+  - name: read_client
+    driver: ad-engine/tower/maga/resource/rpc/thrift/hasread.HasRead
+    Type: rpc_thrift
+    config:
+      service: HasReadService
+      target: zhi-plus-has-read-service
+      timeout: 22ms
+  - name: zPredictorService
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      target: ad-relevance-predict-grpc
+      timeout: 60ms
+  - name: zPredictorServiceV2
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      target: ad-relevance-predict-grpc-v2
+      timeout: 140ms
+  - name: zplusSearchEcpcOrder2Service
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      target: zplussearch-ecpc-order-grpc
+      timeout: 85ms
+  - name: zplusSearchRankBaseService
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      target: zplussearch-rank-base-grpc
+      timeout: 85ms
+  - name: zplusSearchRankConsultService
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      target: zplussearch-rank-consult-grpc
+      timeout: 85ms
+  - name: zplusSearchRankFilter2BrushV3Service
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      target: zplussearch-rank-combo-grpc
+      timeout: 85ms
+  - name: zplusSearchRankModel1Service
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      target: zplussearch-rank-base2-grpc
+      timeout: 85ms
+  - name: zplusSearchRankModel2Service
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      target: zplussearch-rank-model-2-grpc
+      timeout: 85ms
+  - name: zplusSearchRankModel3Service
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      target: zplussearch-rank-model-3-grpc
+      timeout: 85ms
+  - name: zplusSearchRankWxService
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      target: semwx1
+      timeout: 85ms
+  - name: zplusCtrwx13Service
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      target: ctrwx13
+      timeout: 85ms
+  - name: zplusCvrwx9Service
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      target: cvrwx9
+      timeout: 85ms
+  - name: zplusOrderdvrwx2Service
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      target: orderdvrwx2
+      timeout: 85ms
+  - name: zplusClueDeepConvService
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      target: zplus-ranking-deepconv-grpc
+      timeout: 85ms
+  - name: bge
+    driver: ad-engine/tower/maga/resource/rpc/thrift/zrecall.Zrecall
+    Type: rpc_thrift
+    config:
+      service: ThriftRecallService
+      target: zplus-search-emb-bge
+  - name: bgem3
+    driver: ad-engine/tower/maga/resource/rpc/thrift/zrecall.Zrecall
+    Type: rpc_thrift
+    config:
+      service: ThriftRecallService
+      target: zplus-search-bgem3
+  - name: bgerele
+    driver: ad-engine/tower/maga/resource/rpc/thrift/zrecall.Zrecall
+    Type: rpc_thrift
+    config:
+      service: ThriftRecallService
+      target: zplus-search-bge-rele
+  - name: cword
+    driver: ad-engine/tower/maga/resource/rpc/thrift/zrecall.Zrecall
+    Type: rpc_thrift
+    config:
+      service: ThriftRecallService
+      target: zplus-search-cword
+  - name: dssm
+    driver: ad-engine/tower/maga/resource/rpc/thrift/zrecall.Zrecall
+    Type: rpc_thrift
+    config:
+      service: ThriftRecallService
+      target: zplussearch-dssm-recall
+  - name: embExp
+    driver: ad-engine/tower/maga/resource/rpc/thrift/zrecall.Zrecall
+    Type: rpc_thrift
+    config:
+      service: ThriftRecallService
+      target: zplus-search-emb-v2
+  - name: embNew
+    driver: ad-engine/tower/maga/resource/rpc/thrift/zrecall.Zrecall
+    Type: rpc_thrift
+    config:
+      service: ThriftRecallService
+      target: zplus-search-emb-new
+  - name: zplus-rec-emb-v1-grpc
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zrecall.Zrecall
+    Type: rpc_grpc
+    config:
+      service: zplus-zrecall
+      target: zplus-rec-emb-v1-grpc
+  - name: zplus-inter-zplus-emb-grpc
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zrecall.Zrecall
+    Type: rpc_grpc
+    config:
+      service: zplus-zrecall
+      target: zplus-inter-zplus-emb-grpc
+  - name: keywordMatchService
+    driver: ad-engine/tower/maga/resource/rpc/thrift/keywordmatch.KeywordMatch
+    Type: rpc_thrift
+    config:
+      service: AdKeywordMatchService
+      target: zplus-search-keyword-match
+  - name: mocoEmbService
+    driver: ad-engine/tower/maga/resource/rpc/thrift/zrecall.Zrecall
+    Type: rpc_thrift
+    config:
+      service: ThriftRecallService
+      target: zplus-search-moco-emb
+  - name: query2item
+    driver: ad-engine/tower/maga/resource/rpc/thrift/zrecall.Zrecall
+    Type: rpc_thrift
+    config:
+      service: ThriftRecallService
+      target: zplus-search-query2item
+  - name: queryRelationService
+    driver: ad-engine/tower/maga/resource/rpc/thrift/queryrelation.QueryRelation
+    Type: rpc_thrift
+    config:
+      address: bert-server-zhiplus.jeeves-ad-platform.klara-sjhl-isolated-3.pek02.rack.zhihu.com:80
+      service: RelService
+      target: bert-search-relevance-zplus
+      timeout: 130ms
+  - name: memberRelationService
+    driver: ad-engine/tower/maga/resource/rpc/thrift/relation.Relation
+    Type: rpc_thrift
+    config:
+      service: RelationService
+      target: member
+      timeout: 50ms
+  - name: contentRegulateCoreService
+    driver: ad-engine/tower/maga/resource/rpc/thrift/contentregulatecore.ContentRegulateCore
+    Type: rpc_thrift
+    config:
+      service: ContentRegulateCoreService
+      target: content-regulate-core-rpc
+      timeout: 50ms
+  - name: videoBoardService
+    driver: ad-engine/tower/maga/resource/rpc/thrift/videoboard.VideoBoard
+    Type: rpc_thrift
+    config:
+      service: VideoBoardService
+      target: video-board-service
+      timeout: 200ms
+  - name: relevanceEmb
+    driver: ad-engine/tower/maga/resource/rpc/thrift/zrecall.Zrecall
+    Type: rpc_thrift
+    config:
+      service: ThriftRecallService
+      target: zplus-search-relevance-emb-exp
+  - name: segmentService
+    driver: ad-engine/tower/maga/resource/rpc/thrift/segment.Segment
+    Type: rpc_thrift
+    config:
+      service: SegmentService
+      target: zai-lac-for-search
+      timeout: 30ms
+  - name: term
+    driver: ad-engine/tower/maga/resource/rpc/thrift/zrecall.Zrecall
+    Type: rpc_thrift
+    config:
+      service: ThriftRecallService
+      target: zplus-search-term-exp
+  - name: twoTower
+    driver: ad-engine/tower/maga/resource/rpc/thrift/zrecall.Zrecall
+    Type: rpc_thrift
+    config:
+      service: ThriftRecallService
+      target: zplus-search-twotower
+  - name: wordBidNew
+    driver: ad-engine/tower/maga/resource/rpc/thrift/zrecall.Zrecall
+    Type: rpc_thrift
+    config:
+      service: ThriftRecallService
+      target: zplus-search-bidword-new
+  - name: zplusSearchPinLast100
+    driver: ad-engine/tower/maga/resource/rpc/thrift/zrecall.Zrecall
+    Type: rpc_thrift
+    config:
+      service: ThriftRecallService
+      target: zplus-search-pin-last100
+      timeout: 100ms
+  kvresource:
+  - name: ItemStatisticsKV
+    driver: ad-engine/tower/maga/zplus/db/itemstatisticsdb.ItemStatisticsKV
+    BizConfig:
+      cache: '{"name":"ItemStatisticsKV","policy":"lru","capacity":30000,"ttl":60,"smooth":
+        true}'
+      redis: ad-se-item-stat
+  - name: RtaConfKV
+    driver: ad-engine/tower/maga/zplus/db/rtadb.RtaKV
+    BizConfig:
+      db: cd_index_db
+  - name: abKV
+    driver: ad-engine/tower/maga/zplus/db/abdb.AbKV
+    BizConfig:
+      params: '[    {      "domain": "zhiplus_alg_member_domain",      "id": "za_search_crecall",      "default":
+        "0"    },    {      "domain": "search_bu_member_domain",      "id": "sm_combo",      "default":
+        "0"    },    {      "domain": "zhiplus_client_domain",      "id": "zc_edu_test",      "default":
+        "0"    },    {      "domain": "zhiplus_alg_member_domain",      "id": "za_second_cost_s",      "default":
+        "0"    },    {      "domain": "global_through_domain",      "id": "c_adflow",      "default":
+        "0"    },    {      "domain": "search_bu_member_domain",      "id": "sm_model_slot",      "default":
+        "0"    },    {      "domain": "search_bu_member_domain",      "id": "sm_model_slot_2",      "default":
+        "0"    },    {      "domain": "search_bu_member_domain",      "id": "sm_model_slot_1",      "default":
+        "0"    },    {      "domain": "search_bu_member_domain",      "id": "sm_combo",      "default":
+        "0"    },    {      "domain": "search_biz_domain",      "id": "sb_zp_huancun",      "default":
+        "0"    },    {      "domain": "search_bu_member_domain",      "id": "sm_dy_title_v3",      "default":
+        "0"    },    {      "domain": "search_bu_member_domain",      "id": "sm_rel",      "default":
+        "0"    },    {      "domain": "recommend_strategy_member_domain",      "id":
+        "rm_title",      "default": "0"    },    {      "domain": "search_biz_domain",      "id":
+        "sb_caowei_pkicon",      "default": "0"    },    {      "domain": "search_bu_member_domain",      "id":
+        "sm_search_fields",      "default": "0"    },    {      "domain": "search_biz_domain",      "id":
+        "sb_bonus",      "default": "0"    },    {      "domain": "search_biz_domain",      "id":
+        "sb_ecpmsim",      "default": "0"    },    {      "domain": "search_biz_domain",      "id":
+        "sb_ecpmkeyword",      "default": "0"    },    {      "domain": "search_biz_domain",      "id":
+        "sb_ecpmctcvr",      "default": "0"    },    {      "domain": "zhiplus_domain",      "id":
+        "zp_filterA1",      "default": "0"    },    {      "domain": "zhiplus_alg_member_domain",      "id":
+        "za_zs_bge_revert",      "default": "0"    },    {      "domain": "search_biz_domain",      "id":
+        "sb_rel_rankscore",      "default": "0"    },    {      "domain": "biz_distribute_search_domain",      "id":
+        "ds_cnt_deliver",      "default": "0"    } ,{         "domain": "ad_algorithm_member",         "id":
+        "ve_labelsearch",         "default": "0"     } ]'
+  - name: algFactorApollo
+    driver: ad-engine/tower/maga/zplus/db/ocpcbfdb.ApolloKV
+    BizConfig:
+      apolloKey: ocpc_factor
+  - name: algFactorRedisKV
+    driver: ad-engine/tower/maga/zplus/db/ocpcbfdb.OcpcBfKV
+    BizConfig:
+      prefix: 'zp-pid-offline:10001:test:'
+      redis: zplus-pid-v2
+  - name: defaultAlgFactorRedisKV
+    driver: ad-engine/tower/maga/zplus/db/ocpcbfdb.OcpcBfKV
+    BizConfig:
+      prefix: 'zp-pid-offline:-2:test:'
+      redis: zplus-pid-v2
+  - name: lifecycleOcpcBfRedisKV
+    driver: ad-engine/tower/maga/plutus/db/commondb.CommonMgetRedisKv
+    BizConfig:
+      Redis: zplus-pid-v2
+      cache: '{"name":"lifecycleOcpcBfRedisKV","policy":"lru","capacity":500000,"ttl":5,"smooth":true}'
+      pageSize: "100"
+  - name: areaCodeCityKV
+    driver: ad-engine/tower/maga/zplus/db/areacodecitydb.AreaCodeCityKV
+  - name: contentFeatureCacheKV
+    driver: ad-engine/tower/maga/db/contentfeaturedb.ItemFeaturePRCKV
+    BizConfig:
+      cache: |
+        {"name":"creativeEmbeddingCacheKV","policy":"lru","capacity":65536,"ttl":3600,"smooth": true}
+      featureService: featureService
+      sceneCode: search-zplus-content
+  - name: contentFeatureCacheKVFeed
+    driver: ad-engine/tower/maga/db/contentfeaturedb.ItemFeaturePRCKV
+    BizConfig:
+      cache: |
+        {"name":"creativeEmbeddingCacheKV","policy":"lru","capacity":65536,"ttl":3600,"smooth": true}
+      featureService: featureService
+      sceneCode: zplus-feed-content
+  - name: contentIDAsyncKV
+    driver: ad-engine/tower/maga/zplus/db/contentiddb.RedisKV
+    BizConfig:
+      redis: content-deliver-storage
+  - name: contentLevelBatchKV-from-content-tag
+    driver: ad-engine/tower/maga/zplus/db/contentleveldb.FromContentTagKV
+    BizConfig:
+      contentTagBatchKV: contentTagAsyncBatchKV
+  - name: contentProdBatchKV
+    driver: ad-engine/tower/maga/zplus/db/contentproddb.ContentProdRPCKV
+    BizConfig:
+      cache: |
+        {"name":"contentProdBatchCacheKV","policy":"lru","capacity":65536,"ttl":600,"smooth": true}
+      contentProdRPCClient: contentProdRPCClient
+  - name: contentTagAsyncBatchKV
+    driver: ad-engine/tower/maga/db/contenttagdb.AsyncBatchKV
+    BizConfig:
+      contentIDKV: contentIDAsyncKV
+      sourse: contentTagBatchKV-service-level
+  - name: contentTagBatchKV-service-level
+    driver: ad-engine/tower/maga/db/contenttagdb.TagFeatureRPCKV
+    BizConfig:
+      appGroupCode: business_engine_zplus
+      cache: |
+        {"name":"contentTagBatchCacheKV","policy":"lru","capacity":0,"ttl":3600,"smooth": true}
+      sceneCode: commercial_engineering
+      service: tag-core
+  - name: contentTagBatchKV-service-tag
+    driver: ad-engine/tower/maga/db/contenttagdb.TagFeatureRPCKV
+    BizConfig:
+      appGroupCode: zplus_search_content_tags
+      cache: |
+        {"name":"contentTagBatchCacheKV","policy":"lru","capacity":65536,"ttl":3600,"smooth": true}
+      sceneCode: business_zplus
+      service: tag-core
+  - name: creativeCostKV
+    driver: ad-engine/tower/maga/zplus/db/creativecostdb.RedisKV
+    BizConfig:
+      creativeKV: creativeKV
+      ctIdsKV: ctIdsKV
+      promotionKV: promotionCacheKV
+      redis: zplus-for-data
+  - name: creativeKV
+    driver: ad-engine/tower/maga/zplus/db/forwarddb.CreativeForward
+    BizConfig:
+      GFName: CreativeForward
+      processingKey: index:inverted:processing:ct
+      redis: content-deliver-storage
+  - name: creativeOcpcCostKV
+    driver: ad-engine/tower/maga/zplus/db/creativeocpccostdb.RedisKV
+    BizConfig:
+      creativeKV: creativeKV
+      ctIdsKV: ctIdsKV
+      promotionKV: promotionCacheKV
+      redis: content-deliver-cost-data
+  - name: creativeWildcardTitleDaoKV
+    driver: ad-engine/tower/maga/zplus/db/creativewildcardtitledb.CreativeWildcardTitleDaoKV
+    BizConfig:
+      databaseBorm: cd_index_db_borm_config1
+      dbName: cd_index_db
+  - name: creativeWildcardTitleKV
+    driver: ad-engine/tower/maga/zplus/db/creativewildcardtitledb.CreativeWildcardTitleKV
+    BizConfig:
+      creativeKV: creativeKV
+      creativeWildcardTitleDaoKV: creativeWildcardTitleDaoKV
+      ctIdsKV: ctIdsKV
+      promotionKV: promotionCacheKV
+      titleWordPackRelationDaoKV: titleWordPackRelationDaoKV
+      wordPackDaoKV: wordPackDaoKV
+  - name: ctIdsKV
+    driver: ad-engine/tower/maga/zplus/db/ctidsdb.CtIdsKV
+    BizConfig:
+      redis: content-deliver-storage
+  - name: deliverXRedisKV
+    driver: ad-engine/tower/maga/zplus/db/deliverxdb.RedisKV
+    BizConfig:
+      redis: content-deliver-cache
+  - name: deliverXCreativeRedisKV
+    driver: ad-engine/tower/maga/zplus/db/deliverxdb/creative.RedisKV
+    BizConfig:
+      redis: content-deliver-cache
+  - name: ecpcOrderCvrRedisKV
+    driver: ad-engine/tower/maga/zplus/db/ordercvrdb.EcpcOrderCvrKV
+    BizConfig:
+      redis: se-ecpc
+      windowSize: "2000"
+  - name: ecpmARedisKV
+    driver: ad-engine/tower/maga/zplus/db/ecpmadb.RedisKV
+    BizConfig:
+      redis: zplus-for-data
+  - name: ecpmRelationScoreARedisKV
+    driver: ad-engine/tower/maga/zplus/db/ecpmadb.RelationScoreAKV
+    BizConfig:
+      redis: zplus-for-data
+  - name: featureSetBalancerKV
+    driver: ad-engine/tower/maga/zplus/db/featuresetdb.Balancer
+    BizConfig:
+      featureSetKV1: featureSetRedisKV-2
+      featureSetKV2: featureSetRedisKV-3
+      featureSetKV3: featureSetRedisKV-4
+      featureSetKV4: featureSetRedisKV-5
+      featureSetKV5: featureSetRedisKV-6
+      featureSetKV6: featureSetRedisKV-1
+      splitPercent: "16"
+  - name: featureSetRedisKV-1
+    driver: ad-engine/tower/maga/zplus/db/featuresetdb.RedisKV
+    BizConfig:
+      redis: log-cache
+      ttl: 200s
+  - name: featureSetRedisKV-2
+    driver: ad-engine/tower/maga/zplus/db/featuresetdb.RedisKV
+    BizConfig:
+      redis: log-cache2
+      ttl: 200s
+  - name: featureSetRedisKV-3
+    driver: ad-engine/tower/maga/zplus/db/featuresetdb.RedisKV
+    BizConfig:
+      redis: log-cache3
+      ttl: 200s
+  - name: featureSetRedisKV-4
+    driver: ad-engine/tower/maga/zplus/db/featuresetdb.RedisKV
+    BizConfig:
+      redis: log-next-cache
+      ttl: 200s
+  - name: featureSetRedisKV-5
+    driver: ad-engine/tower/maga/zplus/db/featuresetdb.RedisKV
+    BizConfig:
+      redis: log-next-cache2
+      ttl: 200s
+  - name: featureSetRedisKV-6
+    driver: ad-engine/tower/maga/zplus/db/featuresetdb.RedisKV
+    BizConfig:
+      redis: log-next-cache3
+      ttl: 200s
+  - name: hyperAbKV
+    driver: ad-engine/tower/maga/zplus/db/abdb.HyperAbKV
+    BizConfig:
+      params: |
+        [    {      "domain": "search_biz_domain",      "id": "sb_yx_testhyper1",      "default": "0"    }]
+  - name: index
+    driver: ad-engine/tower/maga/zplus/db/indexdb.IndexLoader
+    BizConfig:
+      load_seq: "1"
+  - name: index_redis
+    driver: ad-engine/tower/maga/zplus/db/indexdb.IndexLoader
+    BizConfig:
+      load_seq: "2"
+  - name: index_snapshot
+    driver: ad-engine/tower/maga/zplus/db/indexdb.IndexLoader
+    BizConfig:
+      load_seq: "2"
+      load_targeting: true
+      load_creative_index: true
+      use_snapshot: true
+      snapshot_interval: 300
+  - name: indexRedisDBKV
+    driver: ad-engine/tower/maga/zplus/db/indexdb/indexredisdb.RedisKV
+    BizConfig:
+      Redis: content-deliver-storage
+  - name: industrytagKV
+    driver: ad-engine/tower/maga/zplus/db/industrytagdb.IndustryTagKV
+  - name: labclientKV
+    driver: ad-engine/tower/maga/zplus/db/labclientdb.LabClientKV
+  - name: memberIDKV_redis_whitelist
+    driver: ad-engine/tower/maga/zplus/db/memberiddb.MemberIDKV
+    BizConfig:
+      redis: content-deliver-storage
+      redisKey: tracklog_whitelist
+  - name: memberIDRedisKV
+    driver: ad-engine/tower/maga/zplus/db/memberiddb.MemberIDKV
+    BizConfig:
+      redis: content-deliver-storage
+      redisKey: black:list:users
+  - name: multiobjectiveCacheKV
+    driver: ad-engine/tower/maga/zplus/db/mopdb.MultiObjectiveKV
+    BizConfig:
+      cache: |
+        {"name":"multiobjectiveCache","policy":"lru","capacity":64,"ttl":300,"smooth": true}
+      redis: creative-strategy-index
+  - name: normalImageStyleKV
+    driver: ad-engine/tower/maga/zplus/db/imagestyledb.ImageStyleKV
+    BizConfig:
+      imageStylePrefix: zplus-creative-exp:10001
+      redis: zplus-best-style
+  - name: ocpcImageStyleKV
+    driver: ad-engine/tower/maga/zplus/db/imagestyledb.ImageStyleKV
+    BizConfig:
+      imageStylePrefix: zplus-creative-exp:10001:ocpc
+      redis: zplus-best-style
+  - name: pdvrRedisKV
+    driver: ad-engine/tower/maga/zplus/db/pdvrdb.PdvrKV
+    BizConfig:
+      redis: creative-strategy-index
+  - name: promotionCacheKV
+    driver: ad-engine/tower/maga/zplus/db/forwarddb.PromotionForward
+    BizConfig:
+      GFName: PromotionForward
+      processingKey: index:inverted:processing:pt
+      redis: content-deliver-storage
+  - name: promotionNotifierKV
+    driver: ad-engine/tower/maga/zplus/db/promotiondb.NotifierKV
+    BizConfig:
+      redisPubSub: content-deliver-rpc
+      source: promotionCacheKV
+  - name: queryRelationRPCKV-4090
+    driver: ad-engine/tower/maga/zplus/db/relationscoredb.RPCKVV5
+    BizConfig:
+      pageSize: "64"
+      queryRelationService: queryRelationService
+  - name: queryRelationRedisKV-4090
+    driver: ad-engine/tower/maga/zplus/db/relationscoredb.RedisKVV2
+    BizConfig:
+      pageSize: "4096"
+      redis: rel-new
+      source: queryRelationRPCKV-4090
+      ttl: 168h
+  - name: queryRelationTritonKV
+    driver: ad-engine/tower/maga/zplus/db/relationscoredb.RedisKVV3
+    BizConfig:
+      pageSize: "4096"
+      redis: rel-new
+      source: queryRelationTritonRPCKV
+      ttl: 168h
+  - name: queryRelationTritonRPCKV
+    driver: ad-engine/tower/maga/zplus/db/relationscoredb.RPCKVV6
+    BizConfig:
+      pageSize: "20"
+      tritonRelModelName: ensemble
+      tritonRelRPCClient: zhiplusRankModelInferRPCClient
+  - name: relBiddingAvgKV
+    driver: ad-engine/tower/maga/zplus/db/relBiddingdb.RelBiddingAvg
+    BizConfig:
+      redis: creative-strategy-index
+      redisKey: 'zplus-search-rel:10001:'
+  - name: relationOnlyCacheKV
+    driver: ad-engine/tower/maga/zplus/db/relationscoredb.RedisKVV2
+    BizConfig:
+      pageSize: "4096"
+      redis: cache-qt-rel-ela
+      ttl: 168h
+  - name: repeatRatioKV
+    driver: ad-engine/tower/maga/zplus/db/repeatraitodb.RedisKV
+    BizConfig:
+      redis: creative-strategy-index
+      redisKey: zplus-ocpc-repeat-pclick-ratio-zone:10001
+  - name: reportedIndustryRedisKV
+    driver: ad-engine/tower/maga/zplus/db/reportedindustrydb.RedisKV
+    BizConfig:
+      redis: content-deliver-cache
+  - name: segmentRPCKV
+    driver: ad-engine/tower/maga/zplus/db/segmentdb.SegmentKV
+    BizConfig:
+      segmentService: segmentService
+  - name: titleFeatureCacheBatchKV
+    driver: ad-engine/tower/maga/zplus/db/titlefeaturedb.RedisBatchKV
+    BizConfig:
+      Redis: content-deliver-dt
+      cache: |
+        {"name":"zplusSearchItemCache","policy":"lru","capacity":524288,"ttl":3600,"smooth": true}
+  - name: titleWordPackRelationDaoKV
+    driver: ad-engine/tower/maga/zplus/db/creativewildcardtitledb.WildcardTitleWordPackRelationDaoKV
+    BizConfig:
+      databaseBorm: cd_index_db_borm_config1
+      dbName: cd_index_db
+  - name: topQueryKV
+    driver: ad-engine/tower/maga/zplus/db/querydb.TopQueryKV
+    BizConfig:
+      redis: zplus-for-data
+  - name: tracingKV_kafka_tracing
+    driver: ad-engine/tower/maga/zplus/db/tracingdb.KafkaKV
+    BizConfig:
+      kafka: tracingKafka
+  - name: userEmbTransRedisKV
+    driver: ad-engine/tower/maga/zplus/db/userembtransdb.UserEmbTransKV
+    BizConfig:
+      redis: cache-9999-embedding
+  - name: userFeatureRPCKV
+    driver: ad-engine/tower/maga/db/userfeaturedb.UserFeatureRPCKV
+    BizConfig:
+      featureService: featureService
+      sceneCode: search-zplus-user
+  - name: userSpuKV
+    driver: ad-engine/tower/maga/zplus/db/userspudb.RedisKV
+    BizConfig:
+      redis: cache-from-data
+  - name: userProductKV
+    driver: ad-engine/tower/maga/zplus/db/userviewedproductdb.RedisKV
+    BizConfig:
+      redis: cache-from-data    
+  - name: userTagKV
+    driver: ad-engine/tower/maga/db/usertagdb.UserTagFeatureKV
+    BizConfig:
+      appGroupCode: zplus_search_user_tags
+      cache: |
+        {"name":"userTagCacheKV","policy":"lru","capacity":65536,"ttl":3600,"smooth": true}
+      sceneCode: business_zplus
+      service: tag-core
+  - name: wordPackDaoKV
+    driver: ad-engine/tower/maga/zplus/db/creativewildcardtitledb.WordPackDaoKV
+    BizConfig:
+      databaseBorm: cd_index_db_borm_config1
+      dbName: cd_index_db
+  - name: zoneKV
+    driver: ad-engine/tower/maga/zplus/db/zonedb.AsyncKV
+    BizConfig:
+      db: cd_index_db
+  - name: zplusSearchItemCacheBatchKV
+    driver: ad-engine/tower/maga/zplus/db/zplussearchitemdb.RedisBatchKV
+    BizConfig:
+      Redis: cache
+      cache: |
+        {"name":"zplusSearchItemCache","policy":"lru","capacity":65536,"ttl":3600,"smooth": true}

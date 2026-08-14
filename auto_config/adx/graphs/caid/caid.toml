@@ -1,0 +1,14 @@
+baseDir = "logics"
+iterativeDir = ""
+
+[graph]
+  business = "caid"
+  name = "caid"
+  version = "0.1"
+
+[[stages]]
+  name = "fetch"
+
+[[stages]]
+  name = "fill"
+  preStages = ["fetch"]

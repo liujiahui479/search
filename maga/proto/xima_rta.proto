@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+option java_outer_classname = "XiMaRtaApi";
+option go_package = "git.in.zhihu.com/ad-engine/tower/maga/gen-go/xima";
+
+enum OsType {
+  UNKNOWN_OS = 0;
+  ANDROID    = 1;
+  IOS        = 2;
+}
+
+message Req {
+  string          id           = 1;
+  int64           request_time = 2;
+  repeated string rta_ids      = 3;
+  OsType          os_type      = 4;
+  string          imei_md5     = 5;
+  string          imei         = 6;
+  string          oaid_md5     = 7;
+  string          oaid         = 8;
+  string          idfa_md5     = 9;
+  string          idfa         = 10;
+  string          current_caid = 11;
+  string          last_caid    = 12;
+  string          custom_info  = 13;
+  string          brand        = 14;
+  string          channel      = 15;
+  string          sign         = 16;
+}
+
+message RtaResult {
+  string rta_id             = 1;
+  double quality_score      = 2;
+  double user_weight_factor = 3;
+}
+
+message Resp {
+  enum ResultType {
+    ALL  = 0;
+    NONE = 1;
+    PART = 2;
+  }
+  string          id                  = 1;
+  int32           code                = 2;
+  string          message             = 3;
+  ResultType      result_type         = 4;
+  repeated RtaResult result           = 5;
+  double          quality_score       = 6;
+  uint32          response_cache_time = 7;
+}

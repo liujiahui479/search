@@ -1,0 +1,82 @@
+syntax = "proto3";
+
+package zh.rta;
+
+option go_package = "zh/rta";
+option java_package = "zh.rta";
+
+// 操作系统类型
+enum OSType {
+  UNKNOWN_OSType = 0;
+  IOS = 1;
+  ANDROID = 2;
+  MACOSX = 3;
+  WINDOWS = 4;
+}
+
+// 设备ID类型
+enum DidType {
+  DEFAULT_DidType = 0;
+  IDFA = 1;
+  IMEI = 2;
+  OAID = 3;
+  ANDROIDID = 4;
+  CAID = 5;
+}
+
+// 性别
+enum Gender {
+  UNKNOWN_GENDER = 0;
+  MALE = 1;
+  FEMALE = 2;
+}
+
+// 请求扩展信息
+message Ext {
+  int64 pv_exp = 1; // pv 实验标志
+  string media_app_name = 2; // 媒体名称
+  string ad_site_name = 3; // 广告位中文名称
+  int64 union_site = 4; // 广告位ID
+  string flow_type = 5; // 流量类型
+}
+
+message Bid {
+  int64 user_id = 1; // 本次请求可以参与竞价的知乎广告账户ID
+  repeated int64 campaign_ids = 2; // 本次请求可以参与竞价的知乎广告账户下对应计划ID
+}
+
+// caid
+message CaidInfo {
+  string version = 1; // caid 版本号
+  string caid = 2; // caid 原值
+}
+
+message Request {
+  string   request_id = 1;  // 请求ID,标识每次请求
+  OSType   os = 2;  // 操作系统类型
+  DidType  did_type = 3;  // 设备ID类型
+  string   did = 4;  // 设备ID,md5加密
+  string   token = 5;  // RTA客户的唯一标识
+  string   zone_id = 6;  // 广告位ID
+  Gender   gender = 7;  // 性别
+  int64    age = 8;  // 年龄
+  string   ip = 9;  // IP
+  double   lat = 10; // 纬度
+  double   lon = 11; // 经度
+  Ext      ext = 12; // 扩展
+  repeated Bid      bids = 13; // 本次请求可以参与竞价的广告信息
+  repeated CaidInfo caids = 14; // caid 信息
+}
+
+message RTAResult {
+  int64  user_id = 1; // 知乎广告账户ID
+  int64  campaign_id = 2; // 知乎广告计划ID,不填代表所有广告计划
+  double bid_weight = 3; // 出价系数
+}
+
+message Response {
+  string    request_id = 1; // 请求ID,接收到的request中的request_id
+  string    token = 2; // RTA客户的唯一标识
+  int64     code = 3; // 0:不参与 1:全部参与 2:部分参与; 部分参与可以指定出价系数
+  repeated  RTAResult result = 4; // 当code=2时,指定参与投放的广告
+}

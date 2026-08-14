@@ -1,0 +1,17 @@
+stage = "genfeature"
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/genfeature.GenUserFeatureEffectLeague"
+name = "GenUserFeature"
+[logics.depend]
+input = ["userFeature"]
+output = ["GenUserFeature"]
+
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/genfeature.GenItemFeature"
+name = "GenItemFeature"
+config = { pageSize = "128" }
+[logics.depend]
+input = ["GenUserFeature","itemFeatureEmpty"]
+output = ["GenFeature"]

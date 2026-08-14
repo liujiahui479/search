@@ -1,0 +1,14 @@
+[[strategys]]
+  name = "new0_protect-1"
+  [strategys.ab]
+    domain = "growth_newbie_domain"
+    expParam = "ge_biz_filter=1"
+
+  [[strategys.logics]]
+    stage = "target"
+    class = "ad-engine/tower/maga/user/newuser.NewUser"
+    name = "new0UserLogic"
+    [strategys.logics.config]
+      member_service = "memberService"
+    [strategys.logics.depend]
+      preLogic = ["appClientLab"]

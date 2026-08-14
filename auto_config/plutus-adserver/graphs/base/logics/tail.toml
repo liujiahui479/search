@@ -1,0 +1,8 @@
+stage = "tail"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/tail/adservertail.TailMapper"
+  name = "adserverTail"
+  [logics.config]
+  [logics.depend]
+  [logics.control]

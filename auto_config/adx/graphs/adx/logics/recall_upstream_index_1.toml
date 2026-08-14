@@ -1,0 +1,138 @@
+stage = "recall_upstream_index_1"
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/recall/glory.RecallGlory"
+  name = "recallGloryIndex1"
+  [logics.config]
+    rpc_glory_feed = "gloryFeed"
+    rpc_glory_v3 = "gloryV3"
+    upstream_index = "1"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/recall/glorypdb.RecallGloryPDB"
+  name = "recallGloryPDBIndex1"
+  [logics.config]
+    adx_dsp_kv = "adxDspKV"
+    adx_third = "adxThirdDB"
+    adx_third_ad_zone_kv = "adxThirdAdZoneKV"
+    upstream_index = "1"
+    zhihu_template_kv = "zhihuTemplateKV"
+  [logics.depend]
+    preLogic = ["recallGloryIndex1"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/recall/plutus.RecallPlutus"
+  name = "recallPlutusIndex1"
+  [logics.config]
+    rpc_plutus = "plutus"
+    rpc_plutus_deliver = "plutusDeliver"
+    rpc_plutus_ssp = "plutusSSP"
+    upstream_index = "1"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/recall/plutusbottom.RecallPlutusBottom"
+  name = "recallPlutusBottomIndex1"
+  [logics.config]
+    upstream_index = "1"
+  [logics.depend]
+    preLogic = ["recallPlutusIndex1"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/recall/zplus.RecallZPlus"
+  name = "recallZPlusIndex1"
+  [logics.config]
+    rpc_zplus_feed = "zplusFeed"
+    rpc_zplus_grpc = "zplusEngineFollow"
+    rpc_zplus_next_answer = "zplusNextAnswer"
+    rpc_zplus_next_article = "zplusNextArticle"
+    rpc_zplus_pc_answer_feed = "zplusPcAnswerFeed"
+    rpc_zplus_pc_article_bottom = "zplusPcArticleBottom"
+    upstream_index = "1"
+    zplus_user_black = "ZPlusBlackListDB"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/recall/third.RecallThird"
+  name = "recallThirdIndex1"
+  [logics.config]
+    upstream_index = "1"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/filter/bidfloorfilter.BidFloorFilter"
+  name = "bidFloorFilterIndex1"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["recallThirdIndex1"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/filter/materialauditfilter.MaterialAuditFilter"
+  name = "materialAuditFilterIndex1"
+  [logics.config]
+    adx_creative_kv = "adxCreativeKV"
+    rpc = "adxCreative"
+  [logics.depend]
+    preLogic = ["bidFloorFilterIndex1"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/filter/specialdaysecurityFilter.SpecialDaySecurityFilter"
+  name = "specialDaySecurityFilterIndex1"
+  [logics.config]
+    special_day_security_db = "adxSpecialDaySecurityDB"
+  [logics.depend]
+    preLogic = ["materialAuditFilterIndex1"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/filter/frequencyfilter.FrequencyFilter"
+  name = "frequencyFilterIndex1"
+  [logics.config]
+    rdb = "statsCluster"
+  [logics.depend]
+    preLogic = ["specialDaySecurityFilterIndex1"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/filter/closefilter.CloseFilter"
+  name = "closeFilterIndex1"
+  [logics.config]
+    rdb = "statsCluster"
+  [logics.depend]
+    preLogic = ["similarFreqFilterIndex1"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/filter/similarfreqfilter.SimilarFreqFilter"
+  name = "similarFreqFilterIndex1"
+  [logics.config]
+    rdb = "statsCluster"
+  [logics.depend]
+    preLogic = ["frequencyFilterIndex1"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/recall/glorypdb.DarkAssetReplace"
+  name = "darkAssetReplace"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["recallGloryPDBIndex1"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/rank/zphighvalueyield.ZpHighValueYield"
+  name = "zplusHighValueFilter1"
+  [logics.config]
+    zp_high_value_redis = "contentDeliverCache"
+  [logics.depend]
+    preLogic = ["closeFilterIndex1"]
+  [logics.control]

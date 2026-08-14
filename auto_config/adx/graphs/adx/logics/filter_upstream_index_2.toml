@@ -1,0 +1,48 @@
+stage = "filter_upstream_index_2"
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/merge/admerge.AdMerge"
+  name = "adMergeIndex2"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/filter/materialfilter.MaterialFilter"
+  name = "materialFilterIndex2"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["adMergeIndex2"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/filter/adflowfilter.AdFlowFilter"
+  name = "adFlowFilterIndex2"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["materialFilterIndex2"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/filter/glorybottomfilter.GloryBottomFilter"
+  name = "gloryBottomFilterIndex2"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["adFlowFilterIndex2"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/filter/reasonfilter.ReasonFilter"
+  name = "reasonFilterIndex2"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["gloryBottomFilterIndex2"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/filter/adquantityfilter.AdQuantityFilter"
+  name = "adQuantityFilterIndex2"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["reasonFilterIndex2"]
+  [logics.control]

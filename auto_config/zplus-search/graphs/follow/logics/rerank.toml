@@ -1,0 +1,92 @@
+stage = "rerank"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/predict.PredictLogic"
+  name = "zplus-ctrbase-rlogic"
+  [logics.config]
+    map = "{\"ctr\":\"click\",\"voteUp\":\"VoteUp\", \"collect\":\"Collect\", \"share\":\"Share\", \"comment\":\"Comment\", \"thank\":\"Thank\", \"followAuthor\":\"FollowAuthor\", \"duration\":\"ConsumingDurationMs\"}"
+    modelName = "ctrwx13"
+    pageSize = "50"
+    predictService = "zplusCtrwx13Service"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/predict.PredictLogic"
+  name = "zplus-cvrwx9"
+  [logics.config]
+    map = "{\"cvr\":\"conversion\",\"valid_read\":\"valid_read\",\"pos_interaction\":\"pos_interaction\"}"
+    modelName = "cvrwx9"
+    pageSize = "50"
+    predictService = "zplusCvrwx9Service"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/predict.PredictLogic"
+  name = "zplus-orderdvrwx2"
+  [logics.config]
+    map = "{\"deep_cvr\":\"orderConversionTask\"}"
+    modelName = "orderdvrwx2"
+    pageSize = "50"
+    predictService = "zplusOrderdvrwx2Service"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/predict.PredictLogic"
+  name = "zplus-ranking-clue-rlogic"
+  [logics.config]
+    map = "{\"clue_cvr\":\"clue_collection_xpath\"}"
+    modelName = "cvr_deep_conv"
+    pageSize = "50"
+    predictService = "zplusClueDeepConvService"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/rankinginfo.SetRankingCtrBias"
+  name = "set-ranking-ctrbias-rlogic"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["zplus-ctrbase-rlogic", "zplus-cvrwx9", "zplus-orderdvrwx2", "zplus-ranking-clue-rlogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/ocpcuniversal.Logic"
+  name = "cpp-rlogic-base"
+  [logics.config]
+    creativeOcpcCostKV = "creativeOcpcCostKV"
+  [logics.depend]
+    preLogic = ["set-ranking-ctrbias-rlogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/cmstyb.CmstYbLogic"
+  name = "cmst-yb-rlogic"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["cpp-rlogic-base"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/ecpc.FeedECPCLogic"
+  name = "ecpc-rlogic-base"
+  [logics.config]
+    redis = "creative-stat"
+    isHoldback = "false"
+  [logics.depend]
+    preLogic = ["cmst-yb-rlogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/bid.FeedSCalEcpm"
+  name = "cal-ecpm"
+  [logics.config]
+    pctcvrABFactor = "1.0"
+    pctcvrDataFactor = "100.0"
+    bonusABFactor = "1.0"
+    bonusDataFactor = "1.0"
+  [logics.depend]
+    preLogic = ["ecpc-rlogic-base"]
+  [logics.control]

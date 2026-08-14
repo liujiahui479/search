@@ -1,0 +1,136 @@
+stage = "rank"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/bid.BidLogic"
+  name = "Bid"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/zerobidfilter.ZeroBidFilter"
+  name = "ZeroBidFilter"
+  [logics.config]
+    tracing_name = "billing_filter"
+  [logics.depend]
+    preLogic = ["Bid"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/relevancefilter.RelevanceFilter"
+  name = "RelevanceFilter"
+  [logics.config]
+    minRelevanceScore = "0.3"
+    queryBlacklist = "[]"
+    strictMode = "false"
+    tracing_name = "relation"
+  [logics.depend]
+    preLogic = ["rta_filter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/searchplanttree.Logic"
+  name = "PlantTreeBilling"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["RelevanceFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/questionfilter.UniqueFilter"
+  name = "UniqueQuestionFilter"
+  [logics.config]
+    tracing_name = "same_question_id"
+  [logics.depend]
+    preLogic = ["PlantTreeBilling"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/contentfilter.SameContentByEcpmFilter"
+  name = "SameContentByEcpmFilter"
+  [logics.config]
+    tracing_name = "same_content"
+  [logics.depend]
+    preLogic = ["UniqueQuestionFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/truncatefilter.TruncateByEcpmDescFilter"
+  name = "TruncateByEcpmDescFilter"
+  [logics.config]
+    max = "20"
+    tracing_name = "truncature_rank_limit"
+  [logics.depend]
+    preLogic = ["SameContentByEcpmFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/titleselector.TitleSelector"
+  name = "SelectDynamicTitle"
+  [logics.config]
+    OriginalTitleOnly = "false"
+  [logics.depend]
+    preLogic = ["EcpmReorder_OnlyRankByEcpmLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/billing.PlantTreeAuction"
+  name = "PlantTreeAuction"
+  [logics.config]
+    zoneKV = "zoneKV"
+  [logics.depend]
+    preLogic = ["SelectDynamicTitle"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/billing.SecondPriceAuction"
+  name = "SecondPriceAuction"
+  [logics.config]
+    zoneKV = "zoneKV"
+  [logics.depend]
+    preLogic = ["PlantTreeAuction"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/searchfilter.SearchWordFilter"
+  name = "SearchWordFilter"
+  [logics.config]
+    tracing_name = "search_word_recall"
+  [logics.depend]
+    preLogic = ["EcpmReorder_InheritEcpmLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/searchmaskfilter.SearchMaskLogic"
+  name = "SearchMaskFilter"
+  [logics.config]
+    disable_trace = "true"
+  [logics.depend]
+    preLogic = ["SearchWordFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/multiobjective.MORelevance"
+  name = "MultiObjective_RelevanceScore"
+  [logics.config]
+    multiobjectiveKV = "multiobjectiveCacheKV"
+  [logics.depend]
+    preLogic = ["SearchMaskFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/multiobjective.RankLogic"
+  name = "MultiObjective_Rank"
+  [logics.config]
+    "ad_algorithm_member.exps" = "ve_delall_stra"
+  [logics.depend]
+    preLogic = ["MultiObjective_RelevanceScore"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/rtafilter.RtaFilter"
+  name = "rta_filter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["ZeroBidFilter"]
+  [logics.control]

@@ -1,0 +1,8 @@
+stage = "rank"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/preview.PreviewRankLogic"
+  name = "previewRankLogic"
+  [logics.config]
+  [logics.depend]
+  [logics.control]

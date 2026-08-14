@@ -1,0 +1,49 @@
+#------base策略声明目录--------
+baseDir = "base"
+#------迭代策略声明目录--------
+iterativeDir = "iterative"
+
+#================================图声明================================
+[graph]
+business = "predict10005"
+name = "predict10005"
+version = "1.0"
+
+# prepare stage
+[[stages]]
+name = "abfeature"
+
+# recall stage
+[[stages]]
+name = "retrieval"
+
+# fetch stage
+[[stages]]
+name = "userfeature"
+
+[[stages]]
+name = "itemfeature"
+
+[[stages]]
+name = "crossfeature"
+
+[[stages]]
+name = "genfeature"
+
+# 计算ecpm
+[[stages]]
+name = "calc_ecpm"
+
+# predict stage
+[[stages]]
+name = "predict"
+
+# log stage
+[[stages]]
+name = "log"
+
+# 填充阶段
+[[stages]]
+name = "fill"
+
+

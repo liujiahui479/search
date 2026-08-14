@@ -1,0 +1,73 @@
+stage = "prefill"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/fill/app.FillAppLogic"
+  name = "fillAppLogic"
+  [logics.config]
+    androidAppKV = "androidAppCacheKV"
+    iOSAppKV = "iOSAppCacheKV"
+    pageSize = "300"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/fill/shownum.FillShowNumLogic"
+  name = "fillShowNumLogic"
+  [logics.config]
+    pageSize = "300"
+    showNumKV = "showNumCacheKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/fill/sku.FillSkuLogic"
+  name = "fillSkuLogic"
+  [logics.config]
+    pageSize = "300"
+    skuKV = "skuCacheKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/fill/video.FillVideoLogic"
+  name = "fillVideoLogic"
+  [logics.config]
+    pageSize = "300"
+    videoKV = "videoRedisKV"
+    videoPrefetchKV = "videoPrefetchCacheKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/fill/similar.FillSimilarLogic"
+  name = "fillSimilarLogic"
+  [logics.config]
+    creativeEmbeddingKV = "creativeEmbeddingCacheKV"
+    pageSize = "300"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/fill/relation.RelationScore"
+  name = "relationScore"
+  [logics.config]
+    pageSize = "100"
+    queryRelationService = "relationService"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/fill/adidinfo.FillChannelPosAdidCostLogic"
+  name = "FillChannelPosAdidCostLogicV2"
+  [logics.config]
+    adidInfoKV2 = "redis_league_traffic_kv"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/fill/adidinfo.FillCPPPAdidCostLogic"
+  name = "FillCPPPAdidCostLogicV2"
+  [logics.config]
+    adidInfoKV3 = "redis_league_traffic_kv"
+  [logics.depend]
+  [logics.control]

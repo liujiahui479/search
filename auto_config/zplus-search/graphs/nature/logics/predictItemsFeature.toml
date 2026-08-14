@@ -1,0 +1,41 @@
+stage = "predictItemsFeature"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/ocpcuniversal.Logic"
+  name = "ocpcUniversal"
+  [logics.config]
+    creativeOcpcCostKV = "creativeOcpcCostKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/itemtag.ItemTagLogic"
+  name = "itemTag"
+  [logics.config]
+    contentTagBatchKV = "contentTagBatchKV-service-tag"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/itemfeature.ItemFeatureLogic"
+  name = "itemFeature"
+  [logics.config]
+    contentFeatureBatchKV = "contentFeatureCacheKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/embeddingfeature.Fetcher"
+  name = "embeddingFeature"
+  [logics.config]
+    zplusSearchItemKV = "zplusSearchItemCacheBatchKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/relationscorecacheonly.RelationScoreCacheOnly"
+  name = "relationScoreCacheOnly"
+  [logics.config]
+    relationScoreKV = "relationOnlyCacheKV"
+  [logics.depend]
+  [logics.control]

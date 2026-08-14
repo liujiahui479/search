@@ -1,0 +1,87 @@
+baseDir = "logics"
+iterativeDir = "iterative"
+
+[graph]
+  business = "search"
+  name = "search"
+  version = "1.1"
+
+[[stages]]
+  name = "prepare"
+
+[[stages]]
+  name = "user"
+
+[[stages]]
+  name = "predictRequestFeature"
+  preStages = ["prepare"]
+
+[[stages]]
+  name = "recall"
+  preStages = ["predictRequestFeature"]
+
+[[stages]]
+  name = "merge"
+  preStages = ["recall"]
+
+[[stages]]
+  name = "preFilter"
+
+[[stages]]
+  name = "filter"
+  preStages = ["preFilter", "merge"]
+
+[[stages]]
+  name = "predictItemsFeature"
+  preStages = ["filter"]
+
+[[stages]]
+  name = "wildcardTitleMatch"
+  preStages = ["filter"]
+
+[[stages]]
+  name = "predictUserFeature"
+
+[[stages]]
+  name = "feature_builder"
+  preStages = ["predictItemsFeature", "predictUserFeature"]
+
+[[stages]]
+  name = "prerank"
+  preStages = ["feature_builder"]
+
+[[stages]]
+  name = "prerank_title_selector"
+  preStages = ["prerank"]
+
+[[stages]]
+  name = "predict"
+  preStages = ["prerank_title_selector"]
+
+[[stages]]
+  name = "rank_relevance"
+  preStages = ["prerank_title_selector"]
+
+[[stages]]
+  name = "ocpc"
+  preStages = ["predict", "rank_relevance"]
+
+[[stages]]
+  name = "titleRelateScore"
+  preStages = ["wildcardTitleMatch"]
+
+[[stages]]
+  name = "rank"
+  preStages = ["ocpc", "titleRelateScore", "rta"]
+
+[[stages]]
+  name = "fill"
+  preStages = ["rank", "user"]
+
+[[stages]]
+  name = "log"
+  preStages = ["fill"]
+
+[[stages]]
+  name = "rta"
+  preStages = ["feature_builder"]

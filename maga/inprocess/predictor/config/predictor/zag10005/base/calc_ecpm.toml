@@ -1,0 +1,9 @@
+stage = "calc_ecpm"
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/fill.CalcEcpmLeague"
+name = "calc_ecpm_league"
+config = {}
+[logics.depend]
+input = ["predict_end"]
+output = ["calc_ecpm"]

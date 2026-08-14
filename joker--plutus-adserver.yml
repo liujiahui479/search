@@ -1,0 +1,33 @@
+version: 3.0
+build_base_image: jammy/go1.24
+
+envs:
+  GOPROXY: https://goproxy.in.zhihu.com,https://goproxy.cn,direct
+  GOPRIVATE: git.in.zhihu.com
+
+build:
+  - make tidy || make tidy || make tidy
+  - make build APP=plutus_adserver
+  - make testservice
+
+cache:
+  directories:
+    - /go/pkg/mod
+
+test:
+  unittest:
+    - make test APP=plutus_adserver
+
+  coverage_test:
+    report_fpath: coverage.out
+
+artifacts:
+  targets:
+    - docker
+
+runtime:
+  # option 需要调试开启, 镜像里带源代码和构建环境，比较大
+  debug: true
+  paths:
+    - /data/apps/$ZAE_APP_NAME/
+    - /go/pkg/mod/git.in.zhihu.com/ad-engine/

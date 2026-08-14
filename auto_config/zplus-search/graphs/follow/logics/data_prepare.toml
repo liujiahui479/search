@@ -1,0 +1,49 @@
+stage = "data_prepare"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/userprocess/userspuids.SpuViewCountFetcher"
+  name = "userViewdSPU"
+  [logics.config]
+    SpuViewCountKV = "userSpuKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/userprocess/reportedindusties.ReportFetcher"
+  name = "reportIndustry"
+  [logics.config]
+    ReportedIndustryKV = "reportedIndustryRedisKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/userprocess/userviewedproduct.ProductViewCountFetcher"
+  name = "userViewdProduct"
+  [logics.config]
+    ProductViewCountKV = "userProductKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/userprocess/caid.CaidLogic"
+  name = "userCaid"
+  [logics.config]
+    caidRedis = "caid"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/userprocess/loadqueue.LoadQueueFetcher"
+  name = "userLoadQueue"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/userprocess/deliverx.DeliverXCreativeFetcher"
+  name = "deliverXCreativeFetcher"
+  [logics.config]
+    DeliverXCreativeKV = "deliverXCreativeRedisKV"
+    IndexDB = "index_snapshot"
+  [logics.depend]
+  [logics.control]

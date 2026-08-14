@@ -1,0 +1,17 @@
+stage = "pre_rank"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/fill/creative.FillCreativeLogic"
+  name = "fillCreativeLogic"
+  [logics.config]
+    creativeKV = "creativeCacheKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/creative.CreativeInfoFilter"
+  name = "prefetch_creative_cache_filter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["fillCreativeLogic"]
+  [logics.control]

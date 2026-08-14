@@ -1,0 +1,9 @@
+stage = "fill"
+
+[[logics]]
+class = "ad-engine/tower/business/demo/demologics.DemoFill"
+name = "demo_fill"
+config = {demoConfig = "100"}
+
+
+

@@ -1,0 +1,32 @@
+syntax = "proto3";
+option go_package = "maga/gen-go/weibo";
+
+message Request {
+    // 此请求的唯一 id
+    string request_id = 1;
+    // 请求账户 id
+    repeated int64 account_ids = 2;
+    //设备类型
+   //安卓系统 1 苹果系统 2
+    string os_type = 3;
+    // 设备信息
+    Device device = 4;
+}
+message Device {
+    // IOS6.0 及以上的 idfaMd5 值号
+    string idfa_md5 = 1;
+    // 安卓设备的 imei 号的 md5 值,
+    string imei_md5 = 2;
+    // oaid Md5 值
+    string oaid_md5 = 3;
+    // caid
+    string caid = 4;
+}
+//返回
+message Response {
+    //对应 Request 中的 request_id
+    string request_id = 1;
+    //全部参与竞价 0，全部不参与竞价 1
+    int64 status_code = 2;
+    repeated int64 account_ids = 3;
+}

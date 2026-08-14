@@ -1,0 +1,38 @@
+baseDir = "logics"
+iterativeDir = ""
+
+[graph]
+  business = "prefetch"
+  name = "prefetch"
+  version = "1.12"
+
+[[stages]]
+  name = "prepare"
+
+[[stages]]
+  name = "target"
+  preStages = ["prepare"]
+
+[[stages]]
+  name = "recall"
+  preStages = ["target"]
+
+[[stages]]
+  name = "pre_rank"
+  preStages = ["recall"]
+
+[[stages]]
+  name = "rank"
+  preStages = ["pre_rank"]
+
+[[stages]]
+  name = "pre_fill"
+  preStages = ["rank"]
+
+[[stages]]
+  name = "fill"
+  preStages = ["pre_fill"]
+
+[[stages]]
+  name = "tail"
+  preStages = ["fill"]

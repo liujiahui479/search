@@ -1,0 +1,50 @@
+stage = "recall"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/recall/indexrecall.RecallIndexLogic"
+  name = "adIndexLogic"
+  [logics.config]
+    adIndex = "adIndexService"
+    "ad_algorithm_member.exps" = "ve_xg_invalid_cr"
+    matchIndividuation = "0"
+    ssp_ad_index = "adIndexServiceSSP"
+    "zhimeng_bu_client_offsite_all_domain.exps" = "fe_invalid_cr"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/fill/creative.FillCreativeLogic"
+  name = "fillCreativeLogic"
+  [logics.config]
+    creativeKV = "creativeCacheKV"
+  [logics.depend]
+    preLogic = ["adIndexLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/fill/adinfo.FillAdInfoLogic"
+  name = "fillAdInfoLogic"
+  [logics.config]
+    adKV = "adCacheKV"
+    topicKV = "topicKV"
+  [logics.depend]
+    preLogic = ["adIndexLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/split/splitbottom.SplitItem2BottomLogic"
+  name = "splitItem2BottomLogic"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["fillCreativeLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/hourclick.HourClickLogic"
+  name = "user_max_hour_click"
+  [logics.config]
+    redis = "stats-cluster"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["adIndexLogic"]
+  [logics.control]

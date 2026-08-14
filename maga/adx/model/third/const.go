@@ -1,0 +1,25 @@
+package third
+
+const (
+	VideoAutoPlay    = "video_autoplay"
+	VideoClickPlay   = "video_clickplay"
+	VideoPause       = "video_pause"
+	VideoReplay      = "video_replay"
+	VideoPlay25      = "video_play25"
+	VideoPlay50      = "video_play50"
+	VideoPlay75      = "video_play75"
+	VideoPlay100     = "video_play100"
+	StartDownload    = "td_start_download"
+	FinishDownload   = "td_finish_download"
+	FinishInstall    = "td_finish_install"
+	SusDownload      = "td_sus_download"
+	ContinueDownload = "td_continue_download"
+	DeleteDownload   = "td_delete_download"
+	OpenAPP          = "td_open_app"
+	StartInstall     = "td_start_install"
+	DPInvoke         = "td_dp_invoke"
+	DPInstalled      = "td_dp_installed"
+	DPFailed         = "td_dp_failed"
+	DPDetected       = "td_dp_detected"
+	DPSuccess        = "td_dp_success"
+)

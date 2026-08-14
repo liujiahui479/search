@@ -1,0 +1,260 @@
+stage = "filter"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/checktarget.CheckTargetFilter"
+  name = "checkTargetFilter"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/crowd.CrowdFilter"
+  name = "crowdFilter"
+  [logics.config]
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["click_freq_filter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/bidfloor.BidFloorFilter"
+  name = "bidFloorFilter"
+  [logics.config]
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["mau"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/budget.BudgetFilterLogic"
+  name = "budgetFilterLogic"
+  [logics.config]
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["bidFloorFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/black.BlackFilterLogic"
+  name = "blackFilterLogic"
+  [logics.config]
+    ZM_NOVEL_CREATIVE = "{\"2525065\":{},\"2525070\":{},\"2525088\":{},\"2525092\":{},\"2525103\":{},\"2525108\":{},\"2525121\":{},\"2525127\":{},\"2525147\":{},\"2525148\":{},\"2525150\":{},\"2525151\":{},\"2525154\":{},\"2525155\":{},\"2525158\":{},\"2525161\":{},\"2525163\":{},\"2526991\":{},\"2526998\":{},\"2527001\":{},\"2527008\":{},\"2527011\":{},\"2527029\":{},\"2527037\":{},\"2527040\":{},\"2527466\":{},\"2527478\":{},\"2527487\":{},\"2527492\":{},\"2528704\":{},\"2528714\":{},\"2528732\":{},\"2529389\":{},\"2529423\":{},\"2547187\":{},\"2547192\":{},\"2547193\":{},\"2547197\":{},\"2547199\":{},\"2547202\":{},\"2547204\":{},\"2547206\":{},\"2547207\":{},\"2547208\":{},\"2547210\":{},\"2547212\":{},\"2547265\":{},\"2547266\":{},\"2547267\":{},\"2547268\":{},\"2547269\":{},\"2547270\":{},\"2547271\":{},\"2547272\":{},\"2547273\":{},\"2547274\":{},\"2547275\":{},\"2550521\":{},\"2550548\":{},\"2550549\":{},\"2550550\":{},\"2550551\":{},\"2550552\":{},\"2550553\":{},\"2550555\":{},\"2550556\":{},\"2550559\":{},\"2552536\":{},\"2552542\":{},\"2552543\":{},\"2552544\":{},\"2552546\":{},\"2552548\":{},\"2552549\":{},\"2552550\":{},\"2552551\":{},\"2552552\":{},\"2552593\":{},\"2552596\":{},\"2552598\":{},\"2552602\":{},\"2552607\":{},\"2552608\":{},\"2552609\":{},\"2552610\":{},\"2552611\":{},\"2552612\":{}}"
+    ZM_NOVEL_CROWD = "[1235966,1235990,1236163,1236165]"
+    tokenKV = "tokenKV"
+    xg_config = "xg_config"
+  [logics.depend]
+    preLogic = ["budgetFilterLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/close.CloseFilter"
+  name = "closeFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["quickAPPFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/targetcreative.TargetCreativeFilter"
+  name = "targetCreativeFilter"
+  [logics.config]
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["closeFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/negativefeedback.NegativeFeedbackFilterLogic"
+  name = "negativeFeedbackFilterLogic"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["targetCreativeFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/appversion.APPVersionFilter"
+  name = "appVersionFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["negativeFeedbackFilterLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/template.TemplateFilterLogic"
+  name = "templateFilter"
+  [logics.config]
+    trafficBlockKV = "trafficBlockKV"
+  [logics.depend]
+    preLogic = ["appVersionFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/productfrequency.ProductFrequencyFilter"
+  name = "productFrequencyFilter"
+  [logics.config]
+    deliverFrequencyKV = "deliverFrequencyKV"
+    interval = "300"
+    max = "999"
+    xg_config = "xg_config"
+  [logics.depend]
+    preLogic = ["user_deliver_freq"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/creative.CreativeCacheFilter"
+  name = "creativeCacheFilter"
+  [logics.config]
+    androidAppKV = "androidAppCacheKV"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["templateFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/vipfilter.VIPFilterLogic"
+  name = "vipFilterLogic"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["product_freq"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/downloadfilter.DownloadFilter"
+  name = "downloadFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["vipFilterLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/creative.CreativeTimeFilter"
+  name = "creativeTimeFilter"
+  [logics.config]
+    deliverFrequencyKV = "deliverFrequencyKV"
+    interval = "300"
+    max_count = "10"
+    protogenous_count = "3"
+    xg_config = "xg_config"
+  [logics.depend]
+    preLogic = ["downloadFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/style.StyleFilter"
+  name = "styleFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["app_install_filter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/canvasversion.CanvasVersionFilter"
+  name = "canvasVersionFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["styleFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/office.OfficeFilter"
+  name = "officeFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["canvasVersionFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/topic.TopicFilter"
+  name = "topicFilter"
+  [logics.config]
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["crowdFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/freqfilter.DeliverFilter"
+  name = "user_deliver_freq"
+  [logics.config]
+    interval = "3600"
+    tokenKV = "tokenKV"
+    xg_config = "xg_config"
+  [logics.depend]
+    preLogic = ["creativeCacheFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/deliver/mau.MAU"
+  name = "mau"
+  [logics.config]
+    mau_redis = "mau"
+    max_doing = "10"
+    rpc_plutus = "rpc_plutus"
+  [logics.depend]
+    preLogic = ["checkTargetFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/quickappfilter.QuickDeviceFilter"
+  name = "quickAPPFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["dreamCreativeTargetFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/applist.AppListFilter"
+  name = "app_install_filter"
+  [logics.config]
+    app_install_db = "app_install_target_db"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["creativeTimeFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/clickfilter.ClickFilter"
+  name = "click_freq_filter"
+  [logics.config]
+    darwin = "click_freq_darwin"
+  [logics.depend]
+    preLogic = ["rewardProductFrequencyFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/dreamcreativetarget.DreamCreativeTargetFilter"
+  name = "dreamCreativeTargetFilter"
+  [logics.config]
+    dreamCreativeTargetKV = "dreamCreativeTargetKV"
+  [logics.depend]
+    preLogic = ["blackFilterLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/productfrequency.RewardProductFrequency"
+  name = "rewardProductFrequencyFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["install_filter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/installed.InstalledFilter"
+  name = "install_filter"
+  [logics.config]
+    tokenKV = "tokenKV"
+    xg_config = "xg_config"
+  [logics.depend]
+    preLogic = ["productFrequencyFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/freqfilter.FreqFilter"
+  name = "product_freq"
+  [logics.config]
+    deliverFrequencyKV = "deliverFrequencyKV"
+    strategy = "{\"gcommon\":[{\"product_interval\":300,\"product_max\":3}],\"g777\":[{\"max_deliverx\":1}],\"gpc\":[{\"product_interval\":300}]}"
+    xg_config = "xg_config"
+  [logics.depend]
+    preLogic = ["topicFilter"]
+  [logics.control]

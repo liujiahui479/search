@@ -1,0 +1,50 @@
+stage = "prerank"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/prerank.PrerankTitleFeatureBuilderLogic"
+  name = "prerankTitleFeatureBuilderLogic"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/predict.PredictWithCtxItemsRelevanceLogic"
+  name = "PredictWithCtxItemsRelevanceLogic"
+  [logics.config]
+    PrerankRedis = "search-prerank"
+    kafkaProducer = "prerankRelevanceKafka"
+  [logics.depend]
+    preLogic = ["prerankTitleFeatureBuilderLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/predict.PredictWithCtxItemsLogic"
+  name = "prerankPredictor"
+  [logics.config]
+    map = "{\"prerank_ctr\":\"pCTR\",\"prerank_cvr\":\"pCVR\",\"prerank_rel\":\"pRelScore\",\"prerank_ocpx_ctr\":\"pCTR\", \"prerank_ocpx_cvr\":\"pCVR\"}"
+    modelName = "search_dynamic_title"
+    predictService = "prerankRankModelService2"
+  [logics.depend]
+    preLogic = ["prerankTitleFeatureBuilderLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/imagestyle.ImageStyleV2Logic"
+  name = "imageStyleV2"
+  [logics.config]
+    OcpcImageStyleKV = "ocpcImageStyleKV"
+    "ad_algorithm_member.exps" = "ve_imagese"
+    batchSize = "100"
+    blackList = "[712187,617473,576087,576086,576082,653064,653062,647882]"
+    imageStyleKV = "normalImageStyleKV"
+    randomPercent = "20"
+    whiteList = "[712187,617473,576087,576086,576082,653064,653062,647882]"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/imagestyle.TagOptimizerLogic"
+  name = "TagOptimizerLogic"
+  [logics.config]
+  [logics.depend]
+  [logics.control]

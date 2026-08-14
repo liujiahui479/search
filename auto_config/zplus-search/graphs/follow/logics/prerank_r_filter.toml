@@ -1,0 +1,57 @@
+stage = "prerank_r_filter"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/contentfilter.SameContentByEcpmFilter"
+  name = "sameContentFilter"
+  [logics.config]
+    tracing_name = "same_content"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/truncatefilter.TruncateFilter"
+  name = "Top180"
+  [logics.config]
+    tracing_name = "top180"
+    max = "180"
+  [logics.depend]
+    preLogic = ["sameContentFilter"]
+  [logics.control]  
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/readfilter.ReadFilter"
+  name = "readFilter"
+  [logics.config]
+    read_client = "read_client"
+    tracing_name = "read_filter"
+  [logics.depend]
+    preLogic = ["Top180"]
+  [logics.control]  
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/impressionfilter.ImpressionFilter"
+  name = "impressionFilter"
+  [logics.config]
+    tracing_name = "impression"
+    indexThreshold = "60"
+  [logics.depend]
+    preLogic = ["readFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/truncatefilter.TruncateFilter"
+  name = "Top90"
+  [logics.config]
+    tracing_name = "top90"
+    max = "90"
+  [logics.depend]
+    preLogic = ["impressionFilter"]
+  [logics.control] 
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/predict.AddPredictItemsLogic"
+  name = "addPredictItems"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["Top90"]
+  [logics.control]

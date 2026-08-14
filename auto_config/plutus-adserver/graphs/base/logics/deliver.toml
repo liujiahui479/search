@@ -1,0 +1,120 @@
+stage = "deliver"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/deliver/truncate.Truncate"
+  name = "truncate"
+  [logics.config]
+    num = "50"
+  [logics.depend]
+    preLogic = ["deliver_pctcvr_threshold"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/deliver/send.Send"
+  name = "send"
+  [logics.config]
+    kafkaProducer = "deliverAttrKafka"
+    redis = "deliver_redis"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["adjust_ctr"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/deliver/adjust.AdjustCTR"
+  name = "adjust_ctr"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["truncate"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/rtafilter.RtaFilter"
+  name = "rta_filter2"
+  [logics.config]
+    mb_threshold = "1"
+    rtaKV = "rtaKV"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["creative_select_deliver"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/deliver/userdata.DeliverAdData"
+  name = "ad_data_fetcher_deliver"
+  [logics.config]
+    deliver_ad_data = "deliver_ad_data_cache"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/deliver/advertiser.Advertiser"
+  name = "creative_select_deliver"
+  [logics.config]
+    deliver_rate = "deliver_rate"
+  [logics.depend]
+    preLogic = ["ad_data_fetcher_deliver"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/feature.ContextFeatureLogic"
+  name = "deliver_league_context_feature"
+  [logics.config]
+    bundle1DStatsFeatureKV = "leagueBundleStatsFeature1DKV"
+    bundle7DStatsFeatureKV = "leagueBundleStatsFeature7DKV"
+    new_context = "1"
+  [logics.depend]
+    preLogic = ["rta_filter2"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/feature.ItemFeatureLogic"
+  name = "deliver_league_items_feature"
+  [logics.config]
+    advertiser1DStatsFeatureKV = "leagueAdvertiserStatsFeature1DKV"
+    advertiser7DStatsFeatureKV = "leagueAdvertiserStatsFeature7DKV"
+    creative1DStatsFeatureKV = "leagueCreativeStatsFeature1DKV"
+    creative7DStatsFeatureKV = "leagueCreativeStatsFeature7DKV"
+    creativeRollingStatsFeatureKV = "creativeEffectRollingKV"
+    new_context = "1"
+  [logics.depend]
+    preLogic = ["rta_filter2"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/feature.UserFeatureLogic"
+  name = "deliver_league_user_feature_merge"
+  [logics.config]
+    leagueUserEffectRollingKV = "leagueUserEffectRollingKV"
+    leagueUserFeatureRPCKV = "leagueUserFeatureRPCKV"
+    new_context = "1"
+    packageLabelKV = "packageLabelKV"
+    packageRatioMappingKV = "packageRatioMappingKV"
+  [logics.depend]
+    preLogic = ["rta_filter2"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/predictor.LeaguePredictorLogic"
+  name = "deliver_predictor_deep"
+  [logics.config]
+    business_sign = "ocpm_deep"
+    fieldTarget = "[\"pInstall\",\"pInstallPayment\"]"
+    model_client = "deep_ezctr"
+    model_name = "ezdip1"
+    new_context = "1"
+    predict_method = "model"
+    predict_type = "0"
+    quick_app_cvr_db = "QuickCVRKV"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["deliver_league_context_feature", "deliver_league_items_feature", "deliver_league_user_feature_merge"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/deliver/pctcvrfilter.PctcvrFilter"
+  name = "deliver_pctcvr_threshold"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["deliver_predictor_deep"]
+  [logics.control]

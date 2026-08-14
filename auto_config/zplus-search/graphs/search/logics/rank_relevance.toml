@@ -1,0 +1,11 @@
+stage = "rank_relevance"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/relationscore.RelationScoreLogic"
+  name = "relationScoreV2"
+  [logics.config]
+    relationScoreKV = "queryRelationRedisKV-4090"
+    relationScoreKVV6 = "queryRelationTritonKV"
+    "search_biz_domain.exps" = "sb_index,sb_zhi_rel"
+  [logics.depend]
+  [logics.control]

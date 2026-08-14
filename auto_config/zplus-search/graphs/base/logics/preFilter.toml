@@ -1,0 +1,49 @@
+stage = "preFilter"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/dmpfeature.LogicV2"
+  name = "DmpFeatureLogicV2"
+  [logics.config]
+    dmpProdClient = "dmpProdSerivce"
+    tagCoreRPCClient = "tagCoreRPCClient"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/segment.SegmentLogic"
+  name = "segment"
+  [logics.config]
+    segmentKV = "segmentRPCKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/userprocess/deliverx.DeliverXFetcher"
+  name = "DeliverXFetcher"
+  [logics.config]
+    DeliverXKV = "deliverXRedisKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/userprocess/queryindustry.QueryIndustryLogic"
+  name = "QueryIndustry"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/userprocess/reportedindusties.ReportFetcher"
+  name = "ReportFetcher"
+  [logics.config]
+    ReportedIndustryKV = "reportedIndustryRedisKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/userprocess/equipmentinfo.EquipmentInfoLogic"
+  name = "userEquipmentInfo"
+  [logics.config]
+    redis = "mauRedis"
+  [logics.depend]
+  [logics.control]

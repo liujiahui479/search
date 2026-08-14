@@ -1,0 +1,191 @@
+stage = "targetMox"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/userclose.UserCloseLogic"
+  name = "userCloseLogic"
+  [logics.config]
+    clickFrequencyKV = "clickFrequencyKV"
+    redis = "stats-cluster"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/frequency.FrequencyDeliverX"
+  name = "frequencyDeliverxLogic"
+  [logics.config]
+    redis = "deliverxDB"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/embedding.ContentEmbeddingLogic"
+  name = "contentEmbeddingLogic"
+  [logics.config]
+    httpClient = "rtaHTTPClient"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/contenttopic.TopicLogic"
+  name = "topicLogic"
+  [logics.config]
+    article = "articleService"
+    question = "questionService"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/rtafreq.RTAFreqLogic"
+  name = "rTAFreqLogic"
+  [logics.config]
+    redis = "rta"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/contentclassify.ContentClassify"
+  name = "contentClassifyEducation"
+  [logics.config]
+    content_classify = "education_content"
+    content_feature_kv = "contentTagEducation"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/contentclassify.ContentClassify"
+  name = "contentClassifyPaid"
+  [logics.config]
+    content_classify = "paidanswer_story"
+    content_feature_kv = "contentTagPaidKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/deliver/userdata.UserData"
+  name = "deliver_user_data"
+  [logics.config]
+    deliverUserDataKV = "deliverUserDataKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/deliver.DeliverFreqData"
+  name = "user_deliver_freq_data"
+  [logics.config]
+    redis = "bingo"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/deliver/userdata.UUIDClick"
+  name = "uuid_click"
+  [logics.config]
+    redis = "deliver_redis"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/deliver.UserPCvrData"
+  name = "user_pcvr_data"
+  [logics.config]
+    redis = "UserCvrRedis"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/userprocess/interaction.InteractionDataLogic"
+  name = "fetchInteractionData"
+  [logics.config]
+    interactionKV = "interactionDataKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/deliver/applist.AppListFetch"
+  name = "last_install_app"
+  [logics.config]
+    redis = "last_install_app_redis"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/frequency.FrequencyClick"
+  name = "click_freq_user"
+  [logics.config]
+    redis = "plutus-cluster"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/previewdevice.PreviewDeviceFetch"
+  name = "preview_device"
+  [logics.config]
+    redis = "plutus-cluster"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/bundletest.BundleTest"
+  name = "bundle_test"
+  [logics.config]
+    bundletest = "bundle_test_db"
+    tokenKV = "tokenKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/animatestylefreq.AnimateStyleFreq"
+  name = "animateFreq"
+  [logics.config]
+    redis = "adx-cluster"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/retention/fetch.RetentionCost"
+  name = "retention_cost_mox"
+  [logics.config]
+    redis = "plutus-cluster"
+    xg_config = "xg_config"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/retention/fetch.RetentionClick"
+  name = "retention_click_mox"
+  [logics.config]
+    redis = "plutus-cluster"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/frequency.RewardConversion"
+  name = "RewardConversionFrequency"
+  [logics.config]
+    redis = "deliverxDB"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/newinstallretarget.NewInstallRetargetLogic"
+  name = "new_install_click"
+  [logics.config]
+    redis = "stats-cluster"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/newinstallretarget.InstallPackageLogic"
+  name = "new_install_package"
+  [logics.config]
+    redis = "plutus-cluster"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/userinstall.UserInstallLogic"
+  name = "user_install"
+  [logics.config]
+    redis = "stats-cluster"
+  [logics.depend]
+  [logics.control]

@@ -1,0 +1,34 @@
+stage = "preFilter"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/userprocess/caid.CaidLogic"
+  name = "caid"
+  [logics.config]
+    caidRedis = "caid"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/dmpfeature.LogicV2"
+  name = "DmpFeatureLogicV2"
+  [logics.config]
+    dmpProdClient = "dmpProdSerivce"
+    tagCoreRPCClient = "tagCoreRPCClient"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/segment.SegmentLogic"
+  name = "segment"
+  [logics.config]
+    segmentKV = "segmentRPCKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/userprocess/reportedindusties.ReportFetcher"
+  name = "ReportFetcher"
+  [logics.config]
+    ReportedIndustryKV = "reportedIndustryRedisKV"
+  [logics.depend]
+  [logics.control]

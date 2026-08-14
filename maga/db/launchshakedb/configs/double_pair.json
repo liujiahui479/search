@@ -1,0 +1,389 @@
+{
+  "rules": [
+    {
+      "level": 1,
+      "platforms": [
+        "harmony"
+      ],
+      "city_group": "all",
+      "version_group": "all",
+      "source": "table_double_pair_harmony_low",
+      "shake": {
+        "content": "点击更多精彩",
+        "slope": 2000,
+        "slope_roll": 40,
+        "slope_pitch": 2000,
+        "acceleration": 1.53,
+        "slope_roll_pair": 40
+      }
+    },
+    {
+      "level": 2,
+      "platforms": [
+        "harmony"
+      ],
+      "city_group": "all",
+      "version_group": "all",
+      "source": "table_double_pair_harmony_low_plus",
+      "shake": {
+        "content": "点击更多精彩",
+        "slope": 2000,
+        "slope_roll": 35,
+        "slope_pitch": 2000,
+        "acceleration": 1.53,
+        "slope_roll_pair": 35
+      }
+    },
+    {
+      "level": 3,
+      "platforms": [
+        "harmony"
+      ],
+      "city_group": "all",
+      "version_group": "all",
+      "source": "table_double_pair_harmony_medium",
+      "shake": {
+        "content": "点击更多精彩",
+        "slope": 2000,
+        "slope_roll": 35,
+        "slope_pitch": 2000,
+        "acceleration": 1.53,
+        "slope_roll_pair": 35
+      }
+    },
+    {
+      "level": 4,
+      "platforms": [
+        "harmony"
+      ],
+      "city_group": "all",
+      "version_group": "all",
+      "source": "table_double_pair_harmony_high",
+      "shake": {
+        "content": "点击更多精彩",
+        "slope": 2000,
+        "slope_roll": 35,
+        "slope_pitch": 2000,
+        "acceleration": 1.53,
+        "slope_roll_pair": 35
+      }
+    },
+    {
+      "level": 5,
+      "platforms": [
+        "harmony"
+      ],
+      "city_group": "all",
+      "version_group": "all",
+      "source": "table_double_pair_harmony_highest",
+      "shake": {
+        "content": "点击更多精彩",
+        "slope": 2000,
+        "slope_roll": 35,
+        "slope_pitch": 2000,
+        "acceleration": 1.53,
+        "slope_roll_pair": 35
+      }
+    },
+    {
+      "level": 1,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "city_group": "all",
+      "version_group": "all",
+      "source": "table_double_pair_low",
+      "shake": {
+        "content": "点击更多精彩",
+        "slope": 2000,
+        "slope_roll": 40,
+        "slope_pitch": 2000,
+        "acceleration": 1.53,
+        "slope_roll_pair": 40
+      }
+    },
+    {
+      "level": 2,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "city_group": "all",
+      "version_group": "latest",
+      "source": "table_double_pair_low_plus_latest",
+      "shake": {
+        "content": "点击更多精彩",
+        "slope": 2000,
+        "slope_roll": 35,
+        "slope_pitch": 2000,
+        "acceleration": 1.53,
+        "slope_roll_pair": 35
+      }
+    },
+    {
+      "level": 2,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "city_group": "all",
+      "version_group": "old",
+      "source": "table_double_pair_low_plus_old",
+      "shake": {
+        "content": "点击更多精彩",
+        "slope": 2000,
+        "slope_roll": 35,
+        "slope_pitch": 2000,
+        "acceleration": 1.53,
+        "slope_roll_pair": 35
+      }
+    },
+    {
+      "level": 3,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "city_group": "all",
+      "version_group": "latest",
+      "source": "table_double_pair_medium_latest",
+      "shake": {
+        "content": "点击更多精彩",
+        "slope": 2000,
+        "slope_roll": 35,
+        "slope_pitch": 2000,
+        "acceleration": 1.53,
+        "slope_roll_pair": 35
+      }
+    },
+    {
+      "level": 3,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "city_group": "non_beijing",
+      "version_group": "old",
+      "source": "table_double_pair_medium_old_non_beijing",
+      "shake": {
+        "content": "点击更多精彩",
+        "slope": 2000,
+        "slope_roll": 35,
+        "slope_pitch": 2000,
+        "acceleration": 1.53,
+        "slope_roll_pair": 5
+      }
+    },
+    {
+      "level": 3,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "city_group": "beijing",
+      "version_group": "old",
+      "source": "table_double_pair_medium_old_beijing",
+      "shake": {
+        "content": "点击更多精彩",
+        "slope": 2000,
+        "slope_roll": 35,
+        "slope_pitch": 2000,
+        "acceleration": 1.53,
+        "slope_roll_pair": 5
+      }
+    },
+    {
+      "level": 4,
+      "platforms": [
+        "android"
+      ],
+      "city_group": "all",
+      "version_group": "latest",
+      "source": "table_double_pair_high_android_latest",
+      "shake": {
+        "content": "点击更多精彩",
+        "slope": 2000,
+        "slope_roll": 35,
+        "slope_pitch": 2000,
+        "acceleration": 1.53,
+        "slope_roll_pair": 5
+      }
+    },
+    {
+      "level": 4,
+      "platforms": [
+        "ios"
+      ],
+      "city_group": "non_beijing",
+      "version_group": "latest",
+      "source": "table_double_pair_high_ios_latest_non_beijing",
+      "shake": {
+        "content": "点击更多精彩",
+        "slope": 2000,
+        "slope_roll": 35,
+        "slope_pitch": 2000,
+        "acceleration": 1.53,
+        "slope_roll_pair": 5
+      }
+    },
+    {
+      "level": 4,
+      "platforms": [
+        "ios"
+      ],
+      "city_group": "beijing",
+      "version_group": "latest",
+      "source": "table_double_pair_high_ios_latest_beijing",
+      "shake": {
+        "content": "点击更多精彩",
+        "slope": 2000,
+        "slope_roll": 35,
+        "slope_pitch": 2000,
+        "acceleration": 1.53,
+        "slope_roll_pair": 5
+      }
+    },
+    {
+      "level": 4,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "city_group": "non_beijing",
+      "version_group": "old",
+      "source": "table_double_pair_high_old_non_beijing",
+      "shake": {
+        "content": "点击更多精彩",
+        "slope": 2000,
+        "slope_roll": 35,
+        "slope_pitch": 2000,
+        "acceleration": 1.53,
+        "shake_limit": 1
+      }
+    },
+    {
+      "level": 4,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "city_group": "beijing",
+      "version_group": "old",
+      "source": "table_double_pair_high_old_beijing",
+      "shake": {
+        "content": "点击更多精彩",
+        "slope": 2000,
+        "slope_roll": 35,
+        "slope_pitch": 2000,
+        "acceleration": 1.53,
+        "slope_roll_pair": 5
+      }
+    },
+    {
+      "level": 5,
+      "platforms": [
+        "android"
+      ],
+      "city_group": "all",
+      "version_group": "latest",
+      "source": "table_double_pair_highest_android_latest",
+      "shake": {
+        "content": "点击更多精彩",
+        "slope": 2000,
+        "slope_roll": 35,
+        "slope_pitch": 2000,
+        "acceleration": 1.53,
+        "slope_roll_pair": 5
+      }
+    },
+    {
+      "level": 5,
+      "platforms": [
+        "ios"
+      ],
+      "city_group": "non_beijing",
+      "version_group": "latest",
+      "source": "table_double_pair_highest_ios_latest_non_beijing",
+      "shake": {
+        "content": "点击更多精彩",
+        "slope": 2000,
+        "slope_roll": 35,
+        "slope_pitch": 2000,
+        "acceleration": 1.53,
+        "shake_limit": 1
+      }
+    },
+    {
+      "level": 5,
+      "platforms": [
+        "ios"
+      ],
+      "city_group": "beijing",
+      "version_group": "latest",
+      "source": "table_double_pair_highest_ios_latest_beijing",
+      "shake": {
+        "content": "点击更多精彩",
+        "slope": 2000,
+        "slope_roll": 35,
+        "slope_pitch": 2000,
+        "acceleration": 1.53,
+        "slope_roll_pair": 5
+      }
+    },
+    {
+      "level": 5,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "city_group": "non_beijing",
+      "version_group": "old",
+      "source": "table_double_pair_highest_old_non_beijing",
+      "shake": {
+        "content": "点击更多精彩",
+        "slope": 2000,
+        "slope_roll": 35,
+        "slope_pitch": 2000,
+        "acceleration": 1.53,
+        "shake_limit": 1
+      }
+    },
+    {
+      "level": 5,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "city_group": "beijing",
+      "version_group": "old",
+      "source": "table_double_pair_highest_old_beijing",
+      "shake": {
+        "content": "点击更多精彩",
+        "slope": 2000,
+        "slope_roll": 35,
+        "slope_pitch": 2000,
+        "acceleration": 1.53,
+        "slope_roll_pair": 5
+      }
+    },
+    {
+      "level": 0,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "city_group": "all",
+      "version_group": "all",
+      "source": "table_double_pair_default",
+      "shake": {
+        "content": "点击更多精彩",
+        "slope": 2000,
+        "slope_roll": 35,
+        "slope_pitch": 2000,
+        "acceleration": 1.53,
+        "slope_roll_pair": 5
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+stage = "merge"
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/merge/upstreammerge.UpstreamMerge"
+  name = "upstreamMerge"
+  [logics.config]
+  [logics.depend]
+  [logics.control]

@@ -1,0 +1,81 @@
+baseDir = "logics"
+
+[graph]
+  business = "follow"
+  name = "follow"
+  version = "1.1"
+
+[[stages]]
+  name = "prepare"
+
+[[stages]]
+  name = "recall"
+  preStages = ["prepare"]
+
+[[stages]]
+  name = "merge"
+  preStages = ["recall"]
+
+[[stages]]
+  name = "prerank_l_filter"
+  preStages = ["merge", "data_prepare"]
+
+[[stages]]
+  name = "prerank"
+  preStages = ["prerank_l_filter"]
+
+[[stages]]
+  name = "prerank_r_filter"
+  preStages = ["prerank"]
+
+[[stages]]
+  name = "item_meta_info"
+  preStages = ["prerank_r_filter"]
+
+[[stages]]
+  name = "add_feature_rstage"
+  preStages = ["prerank_r_filter"]
+
+[[stages]]
+  name = "store_feature_rstage"
+  preStages = ["add_feature_rstage"]
+
+[[stages]]
+  name = "fill_feature_rstage"
+  preStages = ["store_feature_rstage"]
+
+[[stages]]
+  name = "cross-feature-stage"
+  preStages = ["fill_feature_rstage"]
+
+[[stages]]
+  name = "rerank"
+  preStages = ["cross-feature-stage"]
+
+[[stages]]
+  name = "rta"
+  preStages = ["rerank"]
+
+[[stages]]
+  name = "rerank_r_filter"
+  preStages = ["rta", "item_meta_info"]  
+
+[[stages]]
+  name = "billing"
+  preStages = ["rerank_r_filter"]
+
+[[stages]]
+  name = "billing_r_filter"
+  preStages = ["billing"]
+
+[[stages]]
+  name = "fill"
+  preStages = ["billing_r_filter"]
+
+[[stages]]
+  name = "log"
+  preStages = ["fill"]
+
+[[stages]]
+  name = "data_prepare"
+  preStages = ["prepare"]

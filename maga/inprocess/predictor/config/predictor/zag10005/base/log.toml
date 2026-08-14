@@ -1,0 +1,8 @@
+stage = "log"
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/dumpfeature.DumpFeatureV2"
+name = "logV2"
+config = { logKV = "logKV", redis = "effect-league-fe" }
+[logics.depend]
+input = ["predict_end"]

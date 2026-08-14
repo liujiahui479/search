@@ -1,0 +1,25 @@
+stage = "predictUserFeature"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/usertag.UserTagLogic"
+  name = "userTag"
+  [logics.config]
+    userTagKV = "userTagKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/userfeature.UserFeatureLogic"
+  name = "userFeature"
+  [logics.config]
+    userFeatureKV = "userFeatureRPCKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/userembtrans.UserEmbTransLogic"
+  name = "userEmbTrans"
+  [logics.config]
+    userEmbTransKV = "userEmbTransRedisKV"
+  [logics.depend]
+  [logics.control]

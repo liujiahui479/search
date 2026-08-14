@@ -1,0 +1,8 @@
+stage = "prerank_title_selector"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/prerank.PrerankTitleMergeLogic"
+  name = "PrerankTitleSelectorLogic"
+  [logics.config]
+  [logics.depend]
+  [logics.control]

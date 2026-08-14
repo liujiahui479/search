@@ -1,0 +1,22 @@
+stage = "billing_r_filter"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/feedafterfilter.FeedAfterFilter"
+  name = "rerank-ecpm-filter"
+  [logics.config]
+    generalEcpmThreshold = "0.6"
+    pinEcpmThreshold = "1.8"
+    tracing_name = "ECPM_FILTER"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/truncatefilter.FeedTruncateFilter"
+  name = "feed-l-truncate"
+  [logics.config]
+    max = "1"
+    tracing_name = "FinalRankingLow"
+  [logics.depend]
+    preLogic = ["rerank-ecpm-filter"]
+  [logics.control]
+

@@ -1,0 +1,9 @@
+stage = "user"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/userprocess/caid.CaidLogic"
+  name = "caid"
+  [logics.config]
+    caidRedis = "caid"
+  [logics.depend]
+  [logics.control]

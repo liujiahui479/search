@@ -1,0 +1,8 @@
+stage = "check"
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/prepare/adslotcheck.AdSlotCheck"
+  name = "adSlotCheck"
+  [logics.config]
+  [logics.depend]
+  [logics.control]

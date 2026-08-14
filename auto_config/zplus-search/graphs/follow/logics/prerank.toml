@@ -1,0 +1,60 @@
+stage = "prerank"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/prerank.PrerankItemBuilderLogic"
+  name = "prerank_item_builder"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/predict.PagingPredictV2Logic"
+  name = "prerankPredictor"
+  [logics.config]
+    map = "{\"prerank_ctr\":\"click\",\"prerank_cvr\":\"conversion\",\"prerank_order_cvr\":\"order_conversion\",\"prerank_deep_cvr\":\"order_conversion\",\"neg_feedback\":\"negfeedback\",\"finish\":\"finish\",\"pos_interaction\":\"pos_interaction\"}"
+    modelName = "prerank_cross_v2"
+    predictService = "prerankCrossV2"
+    pageSize = "500"
+  [logics.depend]
+    preLogic = ["prerank_item_builder"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/predict.PagingPredictV2Logic"
+  name = "prerankPredictorClue"
+  [logics.config]
+    map = "{\"prerank_clue_dvr\":\"clue_collection_xpath\"}"
+    modelName = "clue_prerank"
+    predictService = "prerankClue"
+    pageSize = "500"
+  [logics.depend]
+    preLogic = ["prerank_item_builder"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/algfactor.Logic"
+  name = "algFactor"
+  [logics.config]
+    commonMgetRedisKv = "lifecycleOcpcBfRedisKV"
+    ocpcBfKV = "defaultAlgFactorRedisKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/prerank.PrerankEcpmLogic"
+  name = "prerankEcpm"
+  [logics.config]
+    cluePromotion = "1"
+    goalFactorByValidView = "1"
+    goalFactorByInteractive = "1"
+  [logics.depend]
+    preLogic = ["prerankPredictor", "prerankPredictorClue", "algFactor"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/rank.ByPreEcpmLogic"
+  name = "preEcpmRank"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["prerankEcpm"]
+  [logics.control]

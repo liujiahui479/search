@@ -1,0 +1,922 @@
+stage = "cross-feature-stage"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.InitCrossFeature"
+  name = "initCrossFeature"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.FillExpTag"
+  name = "fill-exp-tag"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-feature-logic-1HOUR"
+  [logics.config]
+    actionType = "VIEW"
+    duration = "1HOUR"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-feature-logic-1D"
+  [logics.config]
+    actionType = "VIEW"
+    duration = "1D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-feature-logic-3D"
+  [logics.config]
+    actionType = "VIEW"
+    duration = "3D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-feature-logic-7D"
+  [logics.config]
+    actionType = "VIEW"
+    duration = "7D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-feature-logic-14D"
+  [logics.config]
+    actionType = "VIEW"
+    duration = "14D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-feature-logic-30D"
+  [logics.config]
+    actionType = "VIEW"
+    duration = "30D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-feature-logic-90D"
+  [logics.config]
+    actionType = "VIEW"
+    duration = "90D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-feature-logic-natural-1HOUR"
+  [logics.config]
+    actionType = "NATURAL"
+    duration = "1HOUR"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-feature-logic-natural-1D"
+  [logics.config]
+    actionType = "NATURAL"
+    duration = "1D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-feature-logic-natural-3D"
+  [logics.config]
+    actionType = "NATURAL"
+    duration = "3D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-feature-logic-natural-7D"
+  [logics.config]
+    actionType = "NATURAL"
+    duration = "7D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-feature-logic-natural-14D"
+  [logics.config]
+    actionType = "NATURAL"
+    duration = "14D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-feature-logic-natural-30D"
+  [logics.config]
+    actionType = "NATURAL"
+    duration = "30D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-feature-logic-natural-90D"
+  [logics.config]
+    actionType = "NATURAL"
+    duration = "90D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-feature-expose-logic-1HOUR"
+  [logics.config]
+    actionType = "EXPOSE"
+    duration = "1HOUR"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-feature-expose-logic-1D"
+  [logics.config]
+    actionType = "EXPOSE"
+    duration = "1D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-feature-expose-logic-3D"
+  [logics.config]
+    actionType = "EXPOSE"
+    duration = "3D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-feature-expose-logic-7D"
+  [logics.config]
+    actionType = "EXPOSE"
+    duration = "7D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-feature-plugin-logic-1HOUR"
+  [logics.config]
+    actionType = "PLUGIN"
+    duration = "1HOUR"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-feature-plugin-logic-1D"
+  [logics.config]
+    actionType = "PLUGIN"
+    duration = "1D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-feature-plugin-logic-3D"
+  [logics.config]
+    actionType = "PLUGIN"
+    duration = "3D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-feature-plugin-logic-7D"
+  [logics.config]
+    actionType = "PLUGIN"
+    duration = "7D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CartesianProductFeature"
+  name = "cartesian-product-feature-logic-1HOUR"
+  [logics.config]
+    actionType = "VIEW"
+    duration = "1HOUR"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CartesianProductFeature"
+  name = "cartesian-product-feature-logic-1D"
+  [logics.config]
+    actionType = "VIEW"
+    duration = "1D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CartesianProductFeature"
+  name = "cartesian-product-feature-logic-3D"
+  [logics.config]
+    actionType = "VIEW"
+    duration = "3D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CartesianProductFeature"
+  name = "cartesian-product-feature-logic-7D"
+  [logics.config]
+    actionType = "VIEW"
+    duration = "7D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-search-feature-logic-1HOUR"
+  [logics.config]
+    actionType = "SEARCH"
+    duration = "1HOUR"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-search-feature-logic-1D"
+  [logics.config]
+    actionType = "SEARCH"
+    duration = "1D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-search-feature-logic-3D"
+  [logics.config]
+    actionType = "SEARCH"
+    duration = "3D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-search-feature-logic-7D"
+  [logics.config]
+    actionType = "SEARCH"
+    duration = "7D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeatureDiversity"
+  name = "diversity-theme-1d"
+  [logics.config]
+    field = "theme"
+    duration = "1D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeatureDiversity"
+  name = "diversity-category1-1d"
+  [logics.config]
+    field = "category1"
+    duration = "1D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeatureDiversity"
+  name = "diversity-category2-1d"
+  [logics.config]
+    field = "category2"
+    duration = "1D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeatureDiversity"
+  name = "diversity-bayesfirst-1d"
+  [logics.config]
+    field = "bayesfirst"
+    duration = "1D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeatureDiversity"
+  name = "diversity-iw-1d"
+  [logics.config]
+    field = "iw"
+    duration = "1D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeatureDiversity"
+  name = "diversity-theme-7d"
+  [logics.config]
+    field = "theme"
+    duration = "7D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeatureDiversity"
+  name = "diversity-category1-7d"
+  [logics.config]
+    field = "category1"
+    duration = "7D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeatureDiversity"
+  name = "diversity-category2-7d"
+  [logics.config]
+    field = "category2"
+    duration = "7D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeatureDiversity"
+  name = "diversity-bayesfirst-7d"
+  [logics.config]
+    field = "bayesfirst"
+    duration = "7D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeatureDiversity"
+  name = "diversity-iw-7d"
+  [logics.config]
+    field = "iw"
+    duration = "7D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeatureDiversity"
+  name = "diversity-theme-14d"
+  [logics.config]
+    field = "theme"
+    duration = "14D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeatureDiversity"
+  name = "diversity-category1-14d"
+  [logics.config]
+    field = "category1"
+    duration = "14D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeatureDiversity"
+  name = "diversity-category2-14d"
+  [logics.config]
+    field = "category2"
+    duration = "14D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeatureDiversity"
+  name = "diversity-bayesfirst-14d"
+  [logics.config]
+    field = "bayesfirst"
+    duration = "14D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeatureDiversity"
+  name = "diversity-iw-14d"
+  [logics.config]
+    field = "iw"
+    duration = "14D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeatureDiversity"
+  name = "diversity-theme-30d"
+  [logics.config]
+    field = "theme"
+    duration = "30D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeatureDiversity"
+  name = "diversity-category1-30d"
+  [logics.config]
+    field = "category1"
+    duration = "30D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeatureDiversity"
+  name = "diversity-category2-30d"
+  [logics.config]
+    field = "category2"
+    duration = "30D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeatureDiversity"
+  name = "diversity-bayesfirst-30d"
+  [logics.config]
+    field = "bayesfirst"
+    duration = "30D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeatureDiversity"
+  name = "diversity-iw-30d"
+  [logics.config]
+    field = "iw"
+    duration = "30D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.FuseAimocoSimBucket"
+  name = "fuse_aimoco_sim_bucket_zplus_view_1d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_zplus_view_1d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.FuseAimocoSimBucket"
+  name = "fuse_aimoco_sim_bucket_zplus_view_7d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_zplus_view_7d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.FuseAimocoSimBucket"
+  name = "fuse_aimoco_sim_bucket_zplus_view_14d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_zplus_view_14d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.FuseAimocoSimBucket"
+  name = "fuse_aimoco_sim_bucket_zplus_view_30d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_zplus_view_30d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.FuseAimocoSimBucket"
+  name = "fuse_aimoco_sim_bucket_zplus_expose_1d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_zplus_expose_1d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.FuseAimocoSimBucket"
+  name = "fuse_aimoco_sim_bucket_zplus_expose_7d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_zplus_expose_7d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.FuseAimocoSimBucket"
+  name = "fuse_aimoco_sim_bucket_zplus_expose_14d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_zplus_expose_14d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.FuseAimocoSimBucket"
+  name = "fuse_aimoco_sim_bucket_zplus_expose_30d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_zplus_expose_30d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.FuseAimocoSimBucket"
+  name = "fuse_aimoco_sim_bucket_natural_view_1d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_natural_view_1d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.FuseAimocoSimBucket"
+  name = "fuse_aimoco_sim_bucket_natural_view_7d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_natural_view_7d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.FuseAimocoSimBucket"
+  name = "fuse_aimoco_sim_bucket_natural_view_14d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_natural_view_14d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.FuseAimocoSimBucket"
+  name = "fuse_aimoco_sim_bucket_natural_view_30d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_natural_view_30d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.FuseAimocoSimBucket"
+  name = "fuse_aimoco_sim_bucket_natural_expose_1d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_natural_expose_1d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.FuseAimocoSimBucket"
+  name = "fuse_aimoco_sim_bucket_natural_expose_7d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_natural_expose_7d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.FuseAimocoSimBucket"
+  name = "fuse_aimoco_sim_bucket_natural_expose_14d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_natural_expose_14d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.FuseAimocoSimBucket"
+  name = "fuse_aimoco_sim_bucket_natural_expose_30d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_natural_expose_30d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.FuseAimocoSimBucket"
+  name = "fuse_aimoco_sim_bucket_search_query_1d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_search_query_1d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.FuseAimocoSimBucket"
+  name = "fuse_aimoco_sim_bucket_search_query_7d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_search_query_7d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.FuseAimocoSimBucket"
+  name = "fuse_aimoco_sim_bucket_search_query_14d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_search_query_14d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.FuseAimocoSimBucket"
+  name = "fuse_aimoco_sim_bucket_search_query_30d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_search_query_30d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.TargetDinFeature"
+  name = "target-din-logic"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-feature-ZPLUSACTIVE-1HOUR"
+  [logics.config]
+    actionType = "ZPLUSACTIVE"
+    duration = "1HOUR"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-feature-ZPLUSACTIVE-1D"
+  [logics.config]
+    actionType = "ZPLUSACTIVE"
+    duration = "1D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-feature-ZPLUSACTIVE-3D"
+  [logics.config]
+    actionType = "ZPLUSACTIVE"
+    duration = "3D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeature"
+  name = "cross-feature-ZPLUSACTIVE-7D"
+  [logics.config]
+    actionType = "ZPLUSACTIVE"
+    duration = "7D"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.HardSearchSeq"
+  name = "NewHardSearchSeq-ACTIONTYPEVIEW"
+  [logics.config]
+    actionType = "VIEW"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.HardSearchSeq"
+  name = "NewHardSearchSeq-ACTIONTYPENATURAL"
+  [logics.config]
+    actionType = "NATURAL"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.ImageSimBucket"
+  name = "set-image-feature-sim-natural-view-1d"
+  [logics.config]
+    featureName = "image-feature-sim-natural-view-1d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.ImageSimBucket"
+  name = "set-image-feature-sim-natural-view-7d"
+  [logics.config]
+    featureName = "image-feature-sim-natural-view-7d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.ImageSimBucket"
+  name = "set-image-feature-sim-natural-view-30d"
+  [logics.config]
+    featureName = "image-feature-sim-natural-view-30d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.ImageSimBucket"
+  name = "set-image-feature-sim-natural-view-60d"
+  [logics.config]
+    featureName = "image-feature-sim-natural-view-60d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.ImageSimBucket"
+  name = "set-image-feature-sim-natural-action-1d"
+  [logics.config]
+    featureName = "image-feature-sim-natural-action-1d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.ImageSimBucket"
+  name = "set-image-feature-sim-natural-action-7d"
+  [logics.config]
+    featureName = "image-feature-sim-natural-action-7d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.ImageSimBucket"
+  name = "set-image-feature-sim-natural-action-30d"
+  [logics.config]
+    featureName = "image-feature-sim-natural-action-30d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.ImageSimBucket"
+  name = "set-image-feature-sim-natural-action-60d"
+  [logics.config]
+    featureName = "image-feature-sim-natural-action-60d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.ImageSimBucket"
+  name = "set-image-feature-sim-zplus-view-1d"
+  [logics.config]
+    featureName = "image-feature-sim-zplus-view-1d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.ImageSimBucket"
+  name = "set-image-feature-sim-zplus-view-7d"
+  [logics.config]
+    featureName = "image-feature-sim-zplus-view-7d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.ImageSimBucket"
+  name = "set-image-feature-sim-zplus-view-30d"
+  [logics.config]
+    featureName = "image-feature-sim-zplus-view-30d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.ImageSimBucket"
+  name = "set-image-feature-sim-zplus-view-60d"
+  [logics.config]
+    featureName = "image-feature-sim-zplus-view-60d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.ImageSimBucket"
+  name = "set-image-feature-sim-zplus-action-1d"
+  [logics.config]
+    featureName = "image-feature-sim-zplus-action-1d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.ImageSimBucket"
+  name = "set-image-feature-sim-zplus-action-7d"
+  [logics.config]
+    featureName = "image-feature-sim-zplus-action-7d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.ImageSimBucket"
+  name = "set-image-feature-sim-zplus-action-30d"
+  [logics.config]
+    featureName = "image-feature-sim-zplus-action-30d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.ImageSimBucket"
+  name = "set-image-feature-sim-zplus-action-60d"
+  [logics.config]
+    featureName = "image-feature-sim-zplus-action-60d"
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.CrossFeatureOther"
+  name = "cross-feature-other"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/crossfeature.ContentUnitMask"
+  name = "content-unit-mask"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["initCrossFeature"]
+  [logics.control]

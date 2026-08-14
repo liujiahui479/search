@@ -1,0 +1,1099 @@
+name: deliver-plutus
+driver: ad-engine/tower/maga/service/plutus.PlutusService
+loglevel: 3
+service:
+  name: AssignerPlutusService
+  target: plutus-adserver-service
+  port:
+    grpc: 0
+    thrift: 5534
+    http: 8080
+    pprof: 6060
+  sentrypath: commercial/plutus/deliver
+graphs:
+- scene: base
+  path: auto_config/plutus-adserver/graphs/base/base.toml
+  responselogic: adserverTail
+  timeout: 600ms
+- scene: prefetch
+  path: auto_config/plutus-adserver/graphs/prefetch/prefetch.toml
+  responselogic: adserverTail
+  timeout: 400ms
+- scene: preview
+  path: auto_config/plutus-adserver/graphs/preview/preview.toml
+  responselogic: adserverTail
+  timeout: 400ms
+resource:
+  version: ""
+  commonresource:
+  - name: clickFrequencyKV_db
+    driver: ad-engine/tower/maga/resource/mysql.Mysql
+    Type: database
+    config:
+      discovery_app: ad-ray
+      discovery_name: ad_ray
+      use_master: "1"
+  - name: ctrAdjRuleKV_db
+    driver: ad-engine/tower/maga/resource/mysql.Mysql
+    Type: database
+    config:
+      discovery_app: ad-assigner
+      discovery_name: adassigner_db
+      use_master: "0"
+  - name: deliverFrequencyKV_db
+    driver: ad-engine/tower/maga/resource/mysql.Mysql
+    Type: database
+    config:
+      discovery_app: ad-ray
+      discovery_name: ad_ray
+      use_master: "1"
+  - name: dreamCreativeTargetKV_db
+    driver: ad-engine/tower/maga/resource/mysql.Mysql
+    Type: database
+    config:
+      discovery_app: tardis-motor
+      discovery_name: tardis
+      use_master: "0"
+  - name: plutus_darwin_db
+    driver: ad-engine/tower/maga/resource/mysql.Mysql
+    Type: database
+    config:
+      conn_lifetime: "60000"
+      discovery_app: plutus-darwin
+      discovery_name: plutus_dawin
+      max_conn: "100"
+      max_idle_conn: "100"
+      use_master: "1"
+  - name: tokenKV_db
+    driver: ad-engine/tower/maga/resource/mysql.Mysql
+    Type: database
+    config:
+      discovery_app: ad-ray
+      discovery_name: ad_ray
+      use_master: "1"
+  - name: trafficBlockKV_db
+    driver: ad-engine/tower/maga/resource/mysql.Mysql
+    Type: database
+    config:
+      discovery_app: ad-ray
+      discovery_name: ad_ray
+      use_master: "1"
+  - name: rtaHTTPClient
+    driver: ad-engine/tower/maga/resource/http.HTTPClient
+    Type: http
+    config:
+      timeout: 200ms
+  - name: creativeCacheKV_kafkaConsumer
+    driver: ad-engine/tower/maga/resource/kafka/consumer.KafkaConsumer
+    Type: kafka_consumer
+    config:
+      group_id_use_default: "0"
+      grouptype: "1"
+      timeout: 1000ms
+      topic: msg.plutus-darwin.creative
+  - name: bidLogKafka
+    driver: ad-engine/tower/maga/resource/kafka/producer.KafkaProducer
+    Type: kafka_producer
+    config:
+      topic: data.plutus-adserver.bid
+  - name: deliverAttrKafka
+    driver: ad-engine/tower/maga/resource/kafka/producer.KafkaProducer
+    Type: kafka_producer
+    config:
+      topic: msg.plutus-adreaper.deliver.attribute
+  - name: deliverNewAPPList
+    driver: ad-engine/tower/maga/resource/kafka/producer.KafkaProducer
+    Type: kafka_producer
+    config:
+      topic: msg.plutus-adreaper.new_app_list.attribute
+  - name: requestLogKafka
+    driver: ad-engine/tower/maga/resource/kafka/producer.KafkaProducer
+    Type: kafka_producer
+    config:
+      topic: data.ad-track.ad-plutus
+  - name: rtaLogKafka
+    driver: ad-engine/tower/maga/resource/kafka/producer.KafkaProducer
+    Type: kafka_producer
+    config:
+      topic: data.plutus-adserver.rta
+  - name: UserCvrRedis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: zplus-zrecall
+      discovery_name: ad-ef-user-stat
+  - name: adActionKV_Redis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-stats
+      discovery_name: plutus
+      read_timeout: "20"
+      write_timeout: "20"
+  - name: adCacheKV_Redis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: plutus-darwin
+      discovery_name: plutus-darwin
+      read_timeout: "30"
+      write_timeout: "20"
+  - name: adx-cluster
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-assigner
+      discovery_name: adx-cluster
+      read_timeout: 50ms
+      write_timeout: 50ms
+  - name: bingo
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: plutus-adreaper
+      discovery_name: bingo
+      read_timeout: "20"
+      write_timeout: "20"
+  - name: cache-new
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: plutus-adserver
+      discovery_name: cache-new
+      read_timeout: "10"
+      write_timeout: "20"
+  - name: cmstEffectPid
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: cmst
+      discovery_name: effect-pid
+  - name: creativeActionCacheKV_Redis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-stats
+      discovery_name: plutus
+      read_timeout: "30"
+      write_timeout: "20"
+  - name: creativeCacheKV_Redis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: plutus-darwin
+      discovery_name: plutus-darwin
+      read_timeout: "30"
+      write_timeout: "20"
+  - name: creativeClickCacheKV_Redis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-stats
+      discovery_name: plutus
+      read_timeout: "30"
+      write_timeout: "30"
+  - name: creativeEmbeddingCacheKV_Redis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: plutus-adreaper
+      discovery_name: plutus
+      read_timeout: "30"
+      write_timeout: "30"
+  - name: creativeZoneActionCacheKV_Redis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-stats
+      discovery_name: plutus
+      read_timeout: "30"
+      write_timeout: "30"
+  - name: deliverProductActionKV_Redis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: plutus-adreaper
+      discovery_name: plutus
+      read_timeout: "30"
+      write_timeout: "30"
+  - name: deliverUserDataKV_Redis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: plutus-adreaper
+      discovery_name: plutus
+      read_timeout: "30"
+      write_timeout: "30"
+  - name: deliver_redis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: plutus-adserver
+      discovery_name: deliver
+      read_timeout: 50ms
+      write_timeout: 50ms
+  - name: deliverlog
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: plutus-adreaper
+      discovery_name: deliver-log
+      read_timeout: 80ms
+      write_timeout: 80ms
+  - name: effectLeagueFe
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: zpredictor-ad
+      discovery_name: effect-league-fe
+      read_timeout: 50ms
+      write_timeout: 100ms
+  - name: effectNewData
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-ctr2
+      discovery_name: effect-new-data
+      read_timeout: 100ms
+      write_timeout: 500ms
+  - name: last_install_app_redis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: plutus-adserver
+      discovery_name: app-list
+      read_timeout: 50ms
+      write_timeout: 50ms
+  - name: mau
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: plutus-adserver
+      discovery_name: mau2
+      read_timeout: "50"
+      write_timeout: "50"
+  - name: plutus-cluster
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: plutus-adreaper
+      discovery_name: plutus
+      read_timeout: "20"
+      write_timeout: "20"
+  - name: plutus-darwin-rf
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: plutus-darwin
+      discovery_name: plutus-darwin-rf
+      read_timeout: "100"
+      write_timeout: "100"
+  - name: redis_lea_effect_pcoc
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-ctr2
+      discovery_name: lea-effect-pcoc
+      read_timeout: "50"
+      write_timeout: "500"
+  - name: redis_leagu_effect_pid
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: cmst
+      discovery_name: leagu-effect-pid
+      read_timeout: "70"
+      write_timeout: "100"
+  - name: redis_league_traffic
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-ctr2
+      discovery_name: league-traffic
+      read_timeout: "50"
+      write_timeout: "500"
+  - name: reward
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-assigner
+      discovery_name: reward
+  - name: rta
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: plutus-adserver
+      discovery_name: rta
+      read_timeout: "20"
+      write_timeout: "20"
+  - name: seq-ad-realtime
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-relevance-3090
+      discovery_name: seq-ad-realtime
+      read_timeout: "20"
+      write_timeout: "20"
+  - name: skuCacheKV_Redis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: plutus-darwin
+      discovery_name: sku
+      read_timeout: "20"
+      write_timeout: "20"
+  - name: skuCategoryCacheKV_Redis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: plutus-darwin
+      discovery_name: sku
+      read_timeout: "20"
+      write_timeout: "20"
+  - name: stats-cluster
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: plutus-adreaper
+      discovery_name: stats-cluster
+      read_timeout: "20"
+      write_timeout: "20"
+  - name: topicKV_Redis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-stats
+      discovery_name: plutus
+      read_timeout: "20"
+      write_timeout: "20"
+  - name: user-cache-cluster
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: tardis-antenna
+      discovery_name: zm-user-cache
+      read_timeout: "50"
+      write_timeout: "50"
+  - name: user-profile-cluster
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: tardis-antenna
+      discovery_name: zm-gender
+      read_timeout: "50"
+      write_timeout: "50"
+  - name: zm-dmp-obkv
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: plutus-adserver
+      discovery_name: adx-bid-obkv
+      pool_size: "5"
+      read_timeout: 20ms
+      write_timeout: 20ms
+  - name: zmFrequency
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: plutus-adserver
+      discovery_name: zm-frequency
+  - name: zoneActionCacheKV_Redis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-stats
+      discovery_name: plutus
+      read_timeout: "20"
+      write_timeout: "20"
+  - name: creativeEmbeddingCacheKV_embedding
+    driver: ad-engine/tower/maga/resource/rpc/grpc/embedding.Embedding
+    Type: rpc_grpc
+    config:
+      service: UnifiedEmbeddingService
+      target: unified-embedding
+      timeout: 150ms
+  - name: deep_ezctr
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      service: ezdip1
+      target: ezdip1
+      timeout: 80ms
+  - name: dmpProdService
+    driver: ad-engine/tower/maga/resource/rpc/grpc/dmpprod.DmpProd
+    Type: rpc_grpc
+    config:
+      service: DmpProdService
+      target: dmp-prod-grpc
+      timeout: 40ms
+  - name: effect_ad_ocpm_neg2
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      service: zpredictor-ad
+      target: effect-ad-ocpm-neg2
+      timeout: 80ms
+  - name: ezclickcvr1
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      service: zpredictor-ad
+      target: ezclickcvr1
+      timeout: 80ms
+  - name: ezclickcvr2
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      service: zpredictor-ad
+      target: ezclickcvr2
+      timeout: 80ms
+  - name: ezclickcvr3
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      service: zpredictor-ad
+      target: ezclickcvr3
+      timeout: 80ms
+  - name: ezclickcvr4
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      service: zpredictor-ad
+      target: ezclickcvr4
+      timeout: 80ms
+  - name: ezclickcvr5
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      service: zpredictor-ad
+      target: ezclickcvr5
+      timeout: 80ms
+  - name: ezclicklaunch1
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      service: zpredictor-ad
+      target: ezclicklaunch1
+      timeout: 80ms
+  - name: ezclicklaunch2bundle
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      service: zpredictor-ad
+      target: ezclicklaunch2bundle
+      timeout: 80ms
+  - name: ezclicklaunch2test
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      service: zpredictor-ad
+      target: ezclicklaunch2test
+      timeout: 80ms
+  - name: ezclicklaunchcvr0
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      service: zpredictor-ad
+      target: ezclicklaunchcvr0
+      timeout: 80ms
+  - name: ezclicklaunchcvr1
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      service: zpredictor-ad
+      target: ezclicklaunchcvr1
+      timeout: 80ms
+  - name: ezclicktucvr1
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      service: zpredictor-ad
+      target: ezclicktucvr1
+      timeout: 80ms
+  - name: ezctr1
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      service: zpredictor-ad
+      target: ezctr1
+      timeout: 80ms
+  - name: ezctr2
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      service: zpredictor-ad
+      target: ezctr2
+      timeout: 80ms
+  - name: ezctr3
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      service: zpredictor-ad
+      target: ezctr3
+      timeout: 80ms
+  - name: ezctr4
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      service: zpredictor-ad
+      target: ezctr4
+      timeout: 80ms
+  - name: ezctr5
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      service: zpredictor-ad
+      target: ezctr5
+      timeout: 80ms
+  - name: ezdip2
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      service: zpredictor-ad
+      target: ezdip2
+      timeout: 80ms
+  - name: eztuctr1
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      service: zpredictor-ad
+      target: eztuctr1
+      timeout: 80ms
+  - name: eztuctr2
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zpredicter.Zpredicter
+    Type: rpc_grpc
+    config:
+      service: zpredictor-ad
+      target: eztuctr2
+      timeout: 80ms
+  - name: tagService
+    driver: ad-engine/tower/maga/resource/rpc/grpc/tagcore.TagCore
+    Type: rpc_grpc
+    config:
+      service: TagService
+      target: tag-core-grpc-service
+      timeout: 50ms
+  - name: tagUserProfile
+    driver: ad-engine/tower/maga/resource/rpc/grpc/taguserprofile.TagUserProfile
+    Type: rpc_grpc
+    config:
+      appgroupcode: commercial_user_profile_plutus
+      scenecode: commercial_engineering
+      service: TagService
+      target: tag-core-grpc-service
+      timeout: 40ms
+  - name: userCoreService
+    driver: ad-engine/tower/maga/resource/rpc/grpc/usercore.UserCore
+    Type: rpc_grpc
+    config:
+      service: UserService
+      target: user-core-grpc
+      timeout: 40ms
+  - name: zfeature
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zfeature.Zfeature
+    Type: rpc_grpc
+    config:
+      service: zfeature-zleague-ad
+      target: zfeature-grpc-service-zleague-ad
+      timeout: 70ms
+  - name: adIndexService
+    driver: ad-engine/tower/maga/resource/rpc/thrift/adindex.AdIndex
+    Type: rpc_thrift
+    config:
+      service: AdIndexService
+      target: plutus-adindex
+      timeout: 90ms
+  - name: adIndexServiceSSP
+    driver: ad-engine/tower/maga/resource/rpc/thrift/adindex.AdIndex
+    Type: rpc_thrift
+    config:
+      service: AdIndexService
+      target: plutus-adindex-ssp
+      timeout: 90ms
+  - name: androidAppCacheKV_app
+    driver: ad-engine/tower/maga/resource/rpc/thrift/app.App
+    Type: rpc_thrift
+    config:
+      service: AppService
+      target: dmp-app-service
+      timeout: 500ms
+  - name: articleService
+    driver: ad-engine/tower/maga/resource/rpc/thrift/article.Article
+    Type: rpc_thrift
+    config:
+      service: ArticleService
+      target: zhuanlan-service
+      timeout: 100ms
+  - name: devicePriceCacheKV_deviceprice
+    driver: ad-engine/tower/maga/resource/rpc/thrift/deviceprice.DevicePrice
+    Type: rpc_thrift
+    config:
+      service: DeviceService
+      target: deviced-service-go
+      timeout: 40ms
+  - name: iOSAppCacheKV_app
+    driver: ad-engine/tower/maga/resource/rpc/thrift/app.App
+    Type: rpc_thrift
+    config:
+      service: AppService
+      target: dmp-app-service
+      timeout: 500ms
+  - name: one_id_thrift_client
+    driver: ad-engine/tower/maga/resource/rpc/thrift/oneuserid.OneUserID
+    Type: rpc_thrift
+    config:
+      service: OneUserIDService
+      target: user-prod-thrift-rpc-stress
+      timeout: 50ms
+  - name: questionService
+    driver: ad-engine/tower/maga/resource/rpc/thrift/question.Question
+    Type: rpc_thrift
+    config:
+      service: QuestionService
+      target: qa-go-rpc
+      timeout: 80ms
+  - name: relationService
+    driver: ad-engine/tower/maga/resource/rpc/thrift/queryrelation.QueryRelation
+    Type: rpc_thrift
+    config:
+      address: bert-server-zhiplus.jeeves-ad-platform.klara-sjhl-isolated-3.pek02.rack.zhihu.com:80
+      service: RelService
+      target: bert-search-relevance-zplus
+      timeout: 100ms
+  - name: rpc_plutus
+    driver: ad-engine/tower/maga/resource/rpc/thrift/adengine.AdEngine
+    Type: rpc_thrift
+    config:
+      service: AssignerPlutusService
+      target: plutus-adserver-ssp
+      timeout: 500ms
+  - name: showNumCacheKV_answer
+    driver: ad-engine/tower/maga/resource/rpc/thrift/answer.Answer
+    Type: rpc_thrift
+    config:
+      service: AnswerService
+      target: qa-go-rpc
+      timeout: 100ms
+  - name: showNumCacheKV_article
+    driver: ad-engine/tower/maga/resource/rpc/thrift/article.Article
+    Type: rpc_thrift
+    config:
+      service: ArticleService
+      target: zhuanlan-service
+      timeout: 100ms
+  - name: showNumCacheKV_comment
+    driver: ad-engine/tower/maga/resource/rpc/thrift/comment.Comment
+    Type: rpc_thrift
+    config:
+      service: CommentService
+      target: comment-service
+      timeout: 100ms
+  - name: userService
+    driver: ad-engine/tower/maga/resource/rpc/thrift/dmp.Dmp
+    Type: rpc_thrift
+    config:
+      service: UserService
+      target: dmp-user-service
+      timeout: 40ms
+  - name: videoCacheKV_video
+    driver: ad-engine/tower/maga/resource/rpc/thrift/videoboard.VideoBoard
+    Type: rpc_thrift
+    config:
+      service: VideoBoardService
+      target: video-board-service
+      timeout: 200ms
+  - name: videoPrefetchCacheKV_video
+    driver: ad-engine/tower/maga/resource/rpc/thrift/videoboard.VideoBoard
+    Type: rpc_thrift
+    config:
+      service: VideoBoardService
+      target: video-board-service
+      timeout: 200ms
+  kvresource:
+  - name: QuickCVRKV
+    driver: ad-engine/tower/maga/plutus/db/quickappdb.QuickCVRDB
+    BizConfig:
+      cache: '{"name":"adCacheKV","policy":"lru","capacity":65536,"ttl":600,"smooth":
+        true}'
+      redis: stats-cluster
+  - name: adActionKV
+    driver: ad-engine/tower/maga/plutus/db/adactiondb.RedisKV
+    BizConfig:
+      Redis: adActionKV_Redis
+  - name: adCacheKV
+    driver: ad-engine/tower/maga/plutus/db/addb.AdKV
+    BizConfig:
+      Redis: adCacheKV_Redis
+      cache: |
+        {"name":"adCacheKV","policy":"lru","capacity":65536,"ttl":300,"smooth": true}
+      db: plutus_darwin_db
+  - name: ad_cost_db
+    driver: ad-engine/tower/maga/plutus/db/userdatadb.AdRedisKV
+    BizConfig:
+      cache: '{"name":"ad_cost_cache","policy":"lru","capacity":10000,"ttl":30,"smooth":
+        true}'
+      redis: plutus-cluster
+  - name: androidAppCacheKV
+    driver: ad-engine/tower/maga/plutus/db/androidappdb.RPCKV
+    BizConfig:
+      app: androidAppCacheKV_app
+      cache: |
+        {"name":"androidAppCacheKV","policy":"lru","capacity":10000,"ttl":3600,"smooth": true}
+  - name: app_install_target_db
+    driver: ad-engine/tower/maga/plutus/db/appinstallationtargetingdb.AppInstallDB
+    BizConfig:
+      db: plutus_darwin_db
+  - name: bid_coefficient_db
+    driver: ad-engine/tower/maga/plutus/db/bidcoefficientdb.BidCoefficientDB
+    BizConfig:
+      db: plutus_darwin_db
+  - name: blackKV
+    driver: ad-engine/tower/maga/plutus/db/blackdb.MysqlKV
+    BizConfig:
+      db: plutus_darwin_db
+  - name: bundle_test_db
+    driver: ad-engine/tower/maga/plutus/db/bundletest.BundleTestKV
+    BizConfig:
+      Redis: stats-cluster
+      cache: '{"name":"bundle_test_cache","policy":"lru","capacity":65536,"ttl":900,"smooth":
+        true}'
+  - name: clickFrequencyKV
+    driver: ad-engine/tower/maga/plutus/db/clickfrequncydb.MysqlKV
+    BizConfig:
+      db: clickFrequencyKV_db
+  - name: click_freq_darwin
+    driver: ad-engine/tower/maga/plutus/db/clickfreqdb.ClickFreqDB
+    BizConfig:
+      db: plutus_darwin_db
+  - name: contentTagEducation
+    driver: ad-engine/tower/maga/db/contenttagdb.TagFeatureRPCKV
+    BizConfig:
+      appGroupCode: plutus_education_content
+      cache: '{"name":"contentTagEducation","capacity":10000,"ttl":3600,"smooth":
+        true,"policy":"lru"}'
+      sceneCode: commercial_engineering
+      service: tagService
+  - name: contentTagPaidKV
+    driver: ad-engine/tower/maga/db/contenttagdb.TagFeatureRPCKV
+    BizConfig:
+      appGroupCode: plutus_paid_content
+      cache: '{"name":"contentTagPaidKV","capacity":10000,"ttl":3600,"smooth":true,"policy":"lru"}'
+      sceneCode: commercial_engineering
+      service: tagService
+  - name: creativeActionCacheKV
+    driver: ad-engine/tower/maga/plutus/db/creativeactiondb.RedisKV
+    BizConfig:
+      Redis: creativeActionCacheKV_Redis
+      cache: |
+        {"name":"creativeActionCacheKV","policy":"lru","capacity":10000,"ttl":3600,"smooth": true}
+  - name: creativeCacheKV
+    driver: ad-engine/tower/maga/plutus/db/creativedb.RedisKV
+    BizConfig:
+      Redis: creativeCacheKV_Redis
+      cache: |
+        {"name":"creativeCacheKV","policy":"lru","capacity":65536,"ttl":600,"smooth": true}
+      kafkaConsumer: creativeCacheKV_kafkaConsumer
+  - name: creativeClickCacheKV
+    driver: ad-engine/tower/maga/plutus/db/creativeclickdb.RedisKV
+    BizConfig:
+      Redis: creativeClickCacheKV_Redis
+      cache: |
+        {"name":"creativeClickCacheKV","policy":"lru","capacity":10000,"ttl":3600,"smooth": true}
+  - name: creativeEffectRollingKV
+    driver: ad-engine/tower/maga/plutus/db/effectcreativedb.CreativeEffectRollingBatchKV
+    BizConfig:
+      Redis: effectLeagueFe
+      cache: |
+        {"name":"creativeEffectRollingKV","policy":"lru","capacity":65536,"ttl":60,"smooth": true}
+  - name: creativeEmbeddingCacheKV
+    driver: ad-engine/tower/maga/plutus/db/creativeembeddingdb.RedisKV
+    BizConfig:
+      Redis: creativeEmbeddingCacheKV_Redis
+      cache: |
+        {"name":"creativeEmbeddingCacheKV","policy":"lru","capacity":100000,"ttl":14400,"smooth": true}
+      embedding: creativeEmbeddingCacheKV_embedding
+  - name: creativeZoneActionCacheKV
+    driver: ad-engine/tower/maga/plutus/db/creativezoneactiondb.RedisKV
+    BizConfig:
+      Redis: creativeZoneActionCacheKV_Redis
+      cache: |
+        {"name":"creativeZoneActionCacheKV","policy":"lru","capacity":10000,"ttl":3600,"smooth": true}
+  - name: ctrAdjRuleKV
+    driver: ad-engine/tower/maga/db/adxctradjdb.MysqlKV
+    BizConfig:
+      db: ctrAdjRuleKV_db
+  - name: deliverFrequencyKV
+    driver: ad-engine/tower/maga/plutus/db/deliverfrequencydb.MysqlKV
+    BizConfig:
+      db: deliverFrequencyKV_db
+  - name: deliverProductActionKV
+    driver: ad-engine/tower/maga/plutus/db/deliverproductactiondb.RedisKV
+    BizConfig:
+      Redis: deliverProductActionKV_Redis
+      cache: |
+        {"name":"deliverProductActionKV","policy":"lru","capacity":20000,"ttl":300}
+  - name: deliverUserDataKV
+    driver: ad-engine/tower/maga/plutus/db/userdatadb.RedisKV
+    BizConfig:
+      Redis: deliverUserDataKV_Redis
+      cache: '{"name":"deliverUserDataKV","policy":"lru","capacity":1000,"ttl":300}'
+      nextRetainCache: '{"name":"next_retain_cache","policy":"lru","capacity":1000,"ttl":300}'
+      tokenKV: tokenKV
+  - name: deliver_ad_data_cache
+    driver: ad-engine/tower/maga/plutus/db/deliverdb.AdDataDB
+    BizConfig:
+      cache: '{"name":"deliver_ad_data_cache","policy":"lru","capacity":1000000,"ttl":600,"smooth":
+        true}'
+      redis: deliverUserDataKV_Redis
+  - name: deliver_rate
+    driver: ad-engine/tower/maga/plutus/db/deliverdb.RateDB
+    BizConfig:
+      deliverUserKV: tokenKV
+      redis: deliverUserDataKV_Redis
+  - name: deliverxDB
+    driver: ad-engine/tower/maga/plutus/db/deliverxfrequencydb.RedisDB
+    BizConfig:
+      redis: bingo
+      reward_redis: reward
+      zm_freq_redis: zmFrequency
+  - name: devicePriceCacheKV
+    driver: ad-engine/tower/maga/plutus/db/devicepricedb.RPCKV
+    BizConfig:
+      cache: |
+        {"name":"devicePriceCacheKV","policy":"lru","capacity":10000,"ttl":3600,"smooth": true}
+      deviceprice: devicePriceCacheKV_deviceprice
+  - name: dreamCreativeTargetKV
+    driver: ad-engine/tower/maga/plutus/db/dreamcreativetarget.MysqlKV
+    BizConfig:
+      db: dreamCreativeTargetKV_db
+  - name: flowExcludeKV
+    driver: ad-engine/tower/maga/plutus/db/flowexcludedb.MysqlKV
+    BizConfig:
+      db: plutus_darwin_db
+  - name: gainKV
+    driver: ad-engine/tower/maga/plutus/db/gaindb.GainKV
+    BizConfig:
+      city: ./script/plutus/data/city.txt
+      code: ./script/plutus/data/china_city_code.txt
+      province: ./script/plutus/data/province.txt
+  - name: globalClickKV_db
+    driver: ad-engine/tower/maga/plutus/db/globalclickdb.GlobalClickDB
+    BizConfig:
+      hour_n: "3"
+      redis: stats-cluster
+      second_n: "10"
+  - name: iOSAppCacheKV
+    driver: ad-engine/tower/maga/plutus/db/iosappdb.RPCKV
+    BizConfig:
+      app: iOSAppCacheKV_app
+      cache: |
+        {"name":"iOSAppCacheKV","policy":"lru","capacity":65536,"ttl":600,"smooth": true}
+  - name: installed_app_list
+    driver: ad-engine/tower/maga/db/userinstalledapplist.RedisKV
+    BizConfig:
+      cache: '{"name":"user_installed_applist","capacity":10000,"ttl":7200,"smooth":
+        true,"policy":"lru"}'
+      redis: adx-cluster
+  - name: interactionDataKV
+    driver: ad-engine/tower/maga/plutus/db/interactiondb.RedisKV
+    BizConfig:
+      redis: cache-new
+  - name: kv_lea_effect_pcoc
+    driver: ad-engine/tower/maga/plutus/db/adidinfodb.AdidInfoRedisKV
+    BizConfig:
+      Redis: redis_lea_effect_pcoc
+      cache: '{"name":"redisLeaEffectPcocKvCache","policy": "lru","capacity" :500000,"ttl":5,"smooth":
+        true}'
+      pageSize: "100"
+  - name: kv_lea_effect_pcoc_day
+    driver: ad-engine/tower/maga/plutus/db/adidinfodb.AdidInfoRedisKV
+    BizConfig:
+      Redis: redis_lea_effect_pcoc
+      cache: '{"name":"redisLeaEffectPcocDayKvCache","policy":"lru","capacity":5000000,"ttl":20,"smooth":true,"with_stats":false}'
+      pageSize: "100"
+  - name: kv_lea_effect_pcoc_hour
+    driver: ad-engine/tower/maga/plutus/db/adidinfodb.AdidInfoRedisKV
+    BizConfig:
+      Redis: redis_lea_effect_pcoc
+      cache: '{"name":"redisLeaEffectPcocHourKvCache","policy":"lru","capacity":5000000,"ttl":20,"smooth":true,"with_stats":false}'
+      pageSize: "100"
+  - name: launchCtrAdjustKV
+    driver: ad-engine/tower/maga/db/adxctradjdb.MysqlKV
+    BizConfig:
+      db: ctrAdjRuleKV_db
+  - name: launchShakeKV
+    driver: ad-engine/tower/maga/db/launchshakedb.KV
+    BizConfig:
+      launchPersonalKV: launchCtrAdjustKV
+      launchVersionKV: launchVersionKV
+  - name: launchVersionKV
+    driver: ad-engine/tower/maga/db/launchversion.KV
+    BizConfig:
+      redis: adx-cluster
+  - name: leagueAdvertiserStatsFeature1DKV
+    driver: ad-engine/tower/maga/plutus/db/statsfeaturedb.StatsFeatureInt64KV
+    BizConfig:
+      Redis: effectLeagueFe
+      cache: '{"name":"league_advertiser_stat_1d_cache","policy":"lru","capacity":65536,"ttl":300,"smooth":
+        true}'
+      redisKeyPrefix: ad-effect:quick-app:advertiser:1d
+  - name: leagueAdvertiserStatsFeature7DKV
+    driver: ad-engine/tower/maga/plutus/db/statsfeaturedb.StatsFeatureInt64KV
+    BizConfig:
+      Redis: effectLeagueFe
+      cache: '{"name":"league_advertiser_stat_1d_cache","policy":"lru","capacity":65536,"ttl":300,"smooth":
+        true}'
+      redisKeyPrefix: ad-effect:quick-app:advertiser:7d
+  - name: leagueBundleStatsFeature1DKV
+    driver: ad-engine/tower/maga/plutus/db/statsfeaturedb.StatsFeatureKV
+    BizConfig:
+      Redis: effectLeagueFe
+      cache: '{"name":"league_bundle_stat_1d_cache","policy":"lru","capacity":65536,"ttl":300,"smooth":
+        true}'
+      redisKeyPrefix: ad-effect:quick-app:bundle:1d
+  - name: leagueBundleStatsFeature7DKV
+    driver: ad-engine/tower/maga/plutus/db/statsfeaturedb.StatsFeatureKV
+    BizConfig:
+      Redis: effectLeagueFe
+      cache: '{"name":"league_bundle_stat_7d_cache","policy":"lru","capacity":65536,"ttl":300,"smooth":
+        true}'
+      redisKeyPrefix: ad-effect:quick-app:bundle:7d
+  - name: leagueCreativeStatsFeature1DKV
+    driver: ad-engine/tower/maga/plutus/db/statsfeaturedb.StatsFeatureInt64KV
+    BizConfig:
+      Redis: effectLeagueFe
+      cache: '{"name":"league_creative_stat_1d_cache","policy":"lru","capacity":65536,"ttl":300,"smooth":
+        true}'
+      redisKeyPrefix: ad-effect:quick-app:creative:1d
+  - name: leagueCreativeStatsFeature7DKV
+    driver: ad-engine/tower/maga/plutus/db/statsfeaturedb.StatsFeatureInt64KV
+    BizConfig:
+      Redis: effectLeagueFe
+      cache: '{"name":"league_creative_stat_7d_cache","policy":"lru","capacity":65536,"ttl":300,"smooth":
+        true}'
+      redisKeyPrefix: ad-effect:quick-app:creative:7d
+  - name: leagueUserEffectRollingKV
+    driver: ad-engine/tower/maga/plutus/db/effectuserdb.UserEffectRollingKV
+    BizConfig:
+      Redis: effectLeagueFe
+  - name: leagueUserFeatureRPCKV
+    driver: ad-engine/tower/maga/db/userfeaturedb.UserFeatureRPCKV
+    BizConfig:
+      featureService: zfeature
+      sceneCode: zleague-quick-app-user
+  - name: packageLabelKV
+    driver: ad-engine/tower/maga/plutus/db/packagelabeldb.PackageLabelKV
+    BizConfig:
+      redis: user-profile-cluster
+  - name: packageRatioMappingKV
+    driver: ad-engine/tower/maga/plutus/db/packagelabeldb.PackageRatioMappingKV
+    BizConfig:
+      redis: user-profile-cluster
+  - name: redis_leagu_effect_pid_hgetall_kv
+    driver: ad-engine/tower/maga/plutus/db/adidinfodb.HashFieldsBatchRedisKV
+    BizConfig:
+      Redis: redis_leagu_effect_pid
+      cache: '{"name":"redis_leagu_effect_pid_hgetall_kv","policy": "lru","capacity":500000,"ttl":30,"smooth":true}'
+      fields: cost, hope_cost, app_ar_success_hope_cost, launch_hope_cost, installation_hope_cost,
+        x_submit_hope_cost, reged_hope_cost, consult_effective_hope_cost
+      pageSize: "100"
+  - name: redis_leagu_effect_pid_kv
+    driver: ad-engine/tower/maga/plutus/db/commondb.CommonMgetRedisKv
+    BizConfig:
+      Redis: redis_leagu_effect_pid
+      cache: '{"name":"redis_leagu_effect_pid_kv","policy": "lru","capacity":500000,"ttl":5,"smooth":true}'
+      pageSize: "100"
+  - name: redis_league_traffic_kv
+    driver: ad-engine/tower/maga/plutus/db/adidinfodb.AdidInfoRedisKV
+    BizConfig:
+      Redis: redis_league_traffic
+      cache: '{"name":"redisLeagueTrafficKvCache","policy":"lru","capacity":100000,"ttl":30,"smooth":true}'
+      pageSize: "100"
+  - name: retention_budget
+    driver: ad-engine/tower/maga/plutus/db/retentionbudget.RetentionBudget
+    BizConfig:
+      redis: plutus-cluster
+      xg_config: xg_config
+  - name: rightSlideConfigKV
+    driver: ad-engine/tower/maga/db/rightslideconfig.KV
+    BizConfig:
+      launchVersionKV: launchVersionKV
+  - name: riskControlKV
+    driver: ad-engine/tower/maga/plutus/db/riskcontroldb.MysqlKV
+    BizConfig:
+      db: plutus_darwin_db
+  - name: rtaKV
+    driver: ad-engine/tower/maga/plutus/db/rtadb.MysqlKV
+    BizConfig:
+      db: plutus_darwin_db
+  - name: showNumCacheKV
+    driver: ad-engine/tower/maga/plutus/db/shownumdb.RPCKV
+    BizConfig:
+      answer: showNumCacheKV_answer
+      article: showNumCacheKV_article
+      cache: |
+        {"name":"showNumCacheKV","policy":"lru","capacity":10000,"ttl":300,"smooth": true}
+      comment: showNumCacheKV_comment
+  - name: skuCacheKV
+    driver: ad-engine/tower/maga/plutus/db/skudb.RedisKV
+    BizConfig:
+      Redis: skuCacheKV_Redis
+      cache: |
+        {"name":"skuCacheKV","policy":"lru","capacity":1000,"ttl":300,"smooth": true}
+  - name: skuCategoryCacheKV
+    driver: ad-engine/tower/maga/plutus/db/skucategorydb.RedisKV
+    BizConfig:
+      Redis: skuCategoryCacheKV_Redis
+      cache: |
+        {"name":"skuCategoryCacheKV","policy":"lru","capacity":1000,"ttl":300,"smooth": true}
+  - name: skuCategoryMysqlKV
+    driver: ad-engine/tower/maga/plutus/db/skucategorydb.MysqlKV
+    BizConfig:
+      db: plutus_darwin_db
+  - name: tokenKV
+    driver: ad-engine/tower/maga/plutus/db/tokendb.MysqlKV
+    BizConfig:
+      db: tokenKV_db
+  - name: topicKV
+    driver: ad-engine/tower/maga/plutus/db/topicdb.RedisKV
+    BizConfig:
+      Redis: topicKV_Redis
+  - name: trafficBlockKV
+    driver: ad-engine/tower/maga/plutus/db/trafficblockdb.MysqlKV
+    BizConfig:
+      db: trafficBlockKV_db
+  - name: videoPrefetchCacheKV
+    driver: ad-engine/tower/maga/plutus/db/videoprefetchdb.RPCKV
+    BizConfig:
+      cache: |
+        {"name":"videoPrefetchCacheKV","policy":"lru","capacity":10000,"ttl":300,"smooth": true}
+      video: videoPrefetchCacheKV_video
+  - name: videoRPCKV
+    driver: ad-engine/tower/maga/plutus/db/videodb.RPCKV
+    BizConfig:
+      video: videoCacheKV_video
+  - name: videoRedisKV
+    driver: ad-engine/tower/maga/plutus/db/videodb.RedisKV
+    BizConfig:
+      cache: '{"name":"videoCacheKV","policy":"lru","capacity":10000,"ttl":300,"smooth":
+        true}'
+      redis: cache-new
+      videoKV: videoRPCKV
+  - name: xg_config
+    driver: ad-engine/tower/maga/plutus/db/xgconfig.XGConfig
+    BizConfig:
+      db: plutus_darwin_db
+  - name: zoneActionCacheKV
+    driver: ad-engine/tower/maga/plutus/db/zoneactiondb.RedisKV
+    BizConfig:
+      Redis: zoneActionCacheKV_Redis
+      cache: |
+        {"name":"zoneActionCacheKV","policy":"lru","capacity":1000,"ttl":600,"smooth": true}
+  - name: zoneKV
+    driver: ad-engine/tower/maga/plutus/db/zonedb.MysqlKV
+    BizConfig:
+      db: plutus_darwin_db
+  - name: zoneTemplateKV
+    driver: ad-engine/tower/maga/plutus/db/zonetemplatedb.MySQLKV
+    BizConfig:
+      db: plutus_darwin_db

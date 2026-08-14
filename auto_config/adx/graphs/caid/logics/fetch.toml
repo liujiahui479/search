@@ -1,0 +1,10 @@
+stage = "fetch"
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/user/caid.CAID"
+  name = "caid"
+  [logics.config]
+    http = "httpClient"
+    redis = "caid"
+  [logics.depend]
+  [logics.control]

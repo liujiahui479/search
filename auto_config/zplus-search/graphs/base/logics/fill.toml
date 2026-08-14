@@ -1,0 +1,43 @@
+stage = "fill"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/renderfield.Logic"
+  name = "renderFieldLogic"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/ecpmrankidx.EcpmRankIdxLogic"
+  name = "ecpmRankIdxLogic"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["renderFieldLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/truncatefilter.TruncateFilter"
+  name = "deliverTruncateLogic"
+  [logics.config]
+    max = "10"
+    tracing_name = "truncature_rank_limit"
+  [logics.depend]
+    preLogic = ["ecpmRankIdxLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/fill.Logic"
+  name = "fillLogic"
+  [logics.config]
+    industryTagKV = "industrytagKV"
+  [logics.depend]
+    preLogic = ["deliverTruncateLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/fill/realfill.Logic"
+  name = "realFillLogic"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["fillLogic"]
+  [logics.control]

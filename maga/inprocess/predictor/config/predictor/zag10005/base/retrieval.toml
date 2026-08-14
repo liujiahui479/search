@@ -1,0 +1,9 @@
+stage = "retrieval"
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/recall.RetrievalFromContextLeague"
+name = "retrievalFromContextLeague"
+config = { redis = "cat-zv-v2" }
+[logics.depend]
+input = ["abParams"]
+output = ["items"]

@@ -1,0 +1,37 @@
+stage = "user"
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/user/userbrush.UserBrush"
+  name = "userBrushLogic"
+  [logics.config]
+    redis = "userBrushCount"
+    zhihu_ad_zone_kv = "zhihuAdZoneKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/user/upstream.Upstream"
+  name = "upstreamLogic"
+  [logics.config]
+    adx_dsp_kv = "adxDspKV"
+    adx_order_kv = "adxOrderKV"
+    adx_third = "adxThirdDB"
+    adx_third_ad_zone_kv = "adxThirdAdZoneKV"
+    zhihu_template_kv = "zhihuTemplateKV"
+  [logics.depend]
+    preLogic = ["userBrushLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/user/thirds.Thirds"
+  name = "thirdsLogic"
+  [logics.config]
+    adx_black_user_kv = "adxBlackUserKV"
+    adx_dsp_kv = "adxDspKV"
+    adx_order_kv = "adxOrderKV"
+    adx_third = "adxThirdDB"
+    adx_third_ad_zone_kv = "adxThirdAdZoneKV"
+    zhihu_template_kv = "zhihuTemplateKV"
+  [logics.depend]
+    preLogic = ["upstreamLogic"]
+  [logics.control]

@@ -1,0 +1,10 @@
+stage = "rta"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/rta.RTALogic"
+  name = "rta_handler"
+  [logics.config]
+    rtaConfigKV = "RtaConfKV"
+    rtaRedis = "content-deliver-cache"
+  [logics.depend]
+  [logics.control]

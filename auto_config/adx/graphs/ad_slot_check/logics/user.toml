@@ -1,0 +1,10 @@
+stage = "user"
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/user/uservip.UserVIP"
+  name = "userVIPLogic"
+  [logics.config]
+    redis = "userBrushCount"
+    rpc_service = "userService"
+  [logics.depend]
+  [logics.control]

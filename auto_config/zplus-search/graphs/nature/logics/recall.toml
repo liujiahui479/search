@@ -1,0 +1,8 @@
+stage = "recall"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/recall/recallnature.RecallNatureLogic"
+  name = "recallNature"
+  [logics.config]
+  [logics.depend]
+  [logics.control]

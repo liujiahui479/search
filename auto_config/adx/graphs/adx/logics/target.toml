@@ -1,0 +1,137 @@
+stage = "target"
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/user/oneid.OneID"
+  name = "oneIDLogic"
+  [logics.config]
+    one_user_id = "oneIDClient"
+  [logics.depend]
+    preLogic = ["caidLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/user/caid.CAID"
+  name = "caidLogic"
+  [logics.config]
+    http = "httpClient"
+    redis = "caid"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/user/userprivacysettings.UserPrivacySettings"
+  name = "userPrivacySettingsLogic"
+  [logics.config]
+    rpc_service = "userPrivacySettingsService"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/user/contentregulate.Regulate"
+  name = "contentRegulateMetaLogic"
+  [logics.config]
+    rpc_service = "contentRegulateCoreService"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/user/uservip.UserVIP"
+  name = "userVIPLogic"
+  [logics.config]
+    redis = "userBrushCount"
+    rpc_service = "userService"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/user/appclientlab.APPClientLab"
+  name = "appClientLab"
+  [logics.config]
+    app_ab_service = "appAB"
+    app_lab_params = "[\"rm_negfeedback_pn\",\"rm_socialize\"]"
+  [logics.depend]
+    preLogic = ["abHoldoutLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/user/contentmeta.Content"
+  name = "contentMetaLogic"
+  [logics.config]
+    answer_kv = "answerKV"
+    question_kv = "questionKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/user/adzone.AdZone"
+  name = "adZoneLogic"
+  [logics.config]
+    adx_ad_zone_kv = "adxAdZoneKV"
+    zhihu_ad_zone_kv = "zhihuAdZoneKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/user/contentblack.BlackUpdate"
+  name = "contentBlackLogic"
+  [logics.config]
+    answer_kv = "answerKV"
+    article_kv = "articleKV"
+    black_content_kv = "blackContentKV"
+    question_kv = "questionKV"
+    redis = "reservedUser"
+    sensitive_kv = "sensitiveContentKV"
+  [logics.depend]
+    preLogic = ["contentMetaLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/user/userfrequency.UserFrequency"
+  name = "userFrequency"
+  [logics.config]
+    user_tag_kv = "userTagFrequency"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/userprocess/ab.Holdout"
+  name = "abHoldoutLogic"
+  [logics.config]
+    "ad_algorithm_member.exps" = "ve_style_test,ve_brand_hq_ex,ve_huancun,ve_follow_zone"
+    "global_through_domain.exps" = "c_adflow"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/user/guardians.Guardians"
+  name = "guardians"
+  [logics.config]
+    rpc_service = "guardians"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/user/reward.Reward"
+  name = "reward"
+  [logics.config]
+    reward_redis_client = "reward"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/user/animatestylefreq.AnimateStyleFreq"
+  name = "animateStyleFreq"
+  [logics.config]
+    redis = "adxCluster"
+  [logics.depend]
+    preLogic = ["new0UserLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/user/installtedapplist.UserInstalledAPPList"
+  name = "userInstalledPKGs"
+  [logics.config]
+    platfrom_white_list = "[\"android\",\"ios\",\"ipad\"]"
+    user_installed_app_list_kv = "installedAPPList"
+  [logics.depend]
+  [logics.control]

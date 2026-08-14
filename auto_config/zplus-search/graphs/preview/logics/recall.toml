@@ -1,0 +1,17 @@
+stage = "recall"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/recall/previewrecall.PreviewRecallLogic"
+  name = "previewRecall"
+  [logics.config]
+    IndexDB = "indexRedisDBKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/userprocess/caid.CaidLogic"
+  name = "caid"
+  [logics.config]
+    caidRedis = "caid"
+  [logics.depend]
+  [logics.control]

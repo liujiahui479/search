@@ -1,0 +1,8 @@
+stage = "userfeature"
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/maga/userfeature.UserFeatureLogic"
+name = "userFeature"
+config = { userFeatureKV = "userFeatureSingleFlightKV" }
+[logics.depend]
+output = ["userFeature"]

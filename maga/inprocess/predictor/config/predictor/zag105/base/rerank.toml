@@ -1,0 +1,55 @@
+stage = "rerank"
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/rerank.AdjustCostRatio"
+name = "AdjustCostRatio"
+[logics.depend]
+input = ["calc_ecpm"]
+output = ["AdjustCostRatio"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/rerank.ActivateFilter"
+name = "ActivateFilter"
+config = { redis = "seq-activate" }
+[logics.depend]
+input = ["calc_ecpm"]
+output = ["ActivateFilter"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/rerank.NightCostDiscount"
+name = "NightCostDiscount"
+[logics.depend]
+input = ["calc_ecpm"]
+output = ["NightCostDiscount"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/rerank.ProductNameFreFilter"
+name = "ProductNameFreFilter"
+[logics.depend]
+input = ["calc_ecpm"]
+output = ["ProductNameFreFilter"]
+[logics.control]
+enableAb = { domain = "xgclientholdout", expParam = "tr_lunbopinkong=1|2", paramHit = "1" }
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/rerank.AvgDisturbance"
+name = "AvgDisturbance"
+[logics.depend]
+input = ["calc_ecpm"]
+output = ["AvgDisturbance"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/rerank.DoFilter"
+name = "DoFilter"
+[logics.depend]
+input = ["AvgDisturbance", "AdjustCostRatio", "ActivateFilter", "NightCostDiscount", "ProductNameFreFilter"]
+output = ["DoFilter"]
+
+## 异步执行，不需要等待
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/rerank.InsertScore"
+name = "InsertScore"
+config = { redis = "rel-new" }
+[logics.depend]
+input = ["calc_ecpm"]
+output = ["InsertScore"]

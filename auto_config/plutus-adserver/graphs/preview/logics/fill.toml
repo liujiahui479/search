@@ -1,0 +1,45 @@
+stage = "fill"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/fill/response.FillResponseLogic"
+  name = "fillResponseLogic"
+  [logics.config]
+    "ad_algorithm_member.exps" = "ve_style_test"
+    callbackURL = "https://sugar.zhihu.com/plutus_adreaper_callback?si=__SESSIONID__&os=__OS__&zid=__ADZONE__&zaid=__ZAD__&zcid=__ZCREATIVE__&cid=__CREATIVE__&event=__EVENTTYPE__&value=__EVENTVALUE__&score=__EVENTSCORE__&ts=__TIMESTAMP__&cts=__TS__&mh=__MEMBERHASHID__&adv=__ADVERTISER__"
+    ctrAdjRuleKV = "ctrAdjRuleKV"
+    deliverFrequencyKV = "deliverFrequencyKV"
+    deliverXTrackURL = "http://proxy-ad-track-plutus.pek01.rack.zhihu.com:10000/ad-track/plutus_log?"
+    gainKV = "gainKV"
+    parametersURL = "https://sugar.zhihu.com/plutus_adreaper_callback?cid=%d&ccid=%d&adid=%d&zoneid=%d&adsource=effect&sid=%s"
+    rightSlideConfigKV = "rightSlideConfigKV"
+    tokenKV = "tokenKV"
+    trackBaseURL = "https://sugar.zhihu.com/plutus_adreaper?"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/fill/trackdata.TrackDataLogic"
+  name = "trackDataLogic"
+  [logics.config]
+    deliver_log = "deliverlog"
+  [logics.depend]
+    preLogic = ["fillResponseLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/fill/requestlog.FillRequestLogLogic"
+  name = "fillRequestLogLogic"
+  [logics.config]
+    kafkaProducer = "requestLogKafka"
+  [logics.depend]
+    preLogic = ["fillResponseLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/previewdevice.PreviewDeviceLogic"
+  name = "save_device"
+  [logics.config]
+    redis = "plutus-cluster"
+  [logics.depend]
+    preLogic = ["fillResponseLogic"]
+  [logics.control]

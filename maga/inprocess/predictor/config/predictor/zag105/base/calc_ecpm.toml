@@ -1,0 +1,44 @@
+stage = "calc_ecpm"
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/getbf.GetBF"
+name = "getBF"
+config = { redis = "effect-pid", dataType="unify" }
+[logics.depend]
+input = ["items","abParams"]
+output = ["getBF"]
+
+# getecpcfactor
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/getbf.GetEcpcFactor"
+name = "getEcpcFactor"
+config = { redis = "ad-ef-item-stat" }
+[logics.depend]
+input = ["clickAds"]
+output = ["get_ecpc_factor"]
+
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/fill.ScoreCalibration"
+name = "score_calibration"
+config = { redis = "creative-text" }
+[logics.depend]
+input = ["predict_scores"]
+output = ["score_calibration"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/fill.CalcEcpm"
+name = "calc_ecpm"
+config = {}
+[logics.depend]
+input = ["score_calibration"]
+output = ["calc_ecpm"]
+
+# 异步执行，不需要等待
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/get5311avg.Get5311Avg"
+name = "Get5311Avg"
+config = { redis = "rel-new" }
+[logics.depend]
+input = ["items","abParams"]
+output = ["Get5311Avg"]

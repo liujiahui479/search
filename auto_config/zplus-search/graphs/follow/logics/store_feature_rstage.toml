@@ -1,0 +1,539 @@
+stage = "store_feature_rstage"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.StoreContentFeature"
+  name = "storeContentFeature"
+  [logics.config]
+    contentFeatureCacheKV = "contentFeatureCacheKVFeed"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.StoreLastPageFeature"
+  name = "storeLastPageFeature"
+  [logics.config]
+    contentFeatureCacheKV = "contentFeatureCacheKVFeed"
+    limit = "6"
+  [logics.depend]
+    preLogic = ["storeContentFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.GetContentEmbedding"
+  name = "getContentEmbeddingZplusView1d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_zplus_view_1d"
+    limit = "700"
+    timeoutMs = "15"
+    zplusEmbRedis = "theme240Redis"
+    naturalEmbRedis = "naturalEmbRedis"
+  [logics.depend]
+    preLogic = ["storeLastPageFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.GetContentEmbedding"
+  name = "getContentEmbeddingZplusView7d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_zplus_view_7d"
+    limit = "700"
+    timeoutMs = "15"
+    zplusEmbRedis = "theme240Redis"
+    naturalEmbRedis = "naturalEmbRedis"
+  [logics.depend]
+    preLogic = ["getContentEmbeddingZplusView1d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.GetContentEmbedding"
+  name = "getContentEmbeddingZplusView14d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_zplus_view_14d"
+    limit = "700"
+    timeoutMs = "15"
+    zplusEmbRedis = "theme240Redis"
+    naturalEmbRedis = "naturalEmbRedis"
+  [logics.depend]
+    preLogic = ["getContentEmbeddingZplusView7d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.GetContentEmbedding"
+  name = "getContentEmbeddingZplusView30d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_zplus_view_30d"
+    limit = "700"
+    timeoutMs = "15"
+    zplusEmbRedis = "theme240Redis"
+    naturalEmbRedis = "naturalEmbRedis"
+  [logics.depend]
+    preLogic = ["getContentEmbeddingZplusView14d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.GetContentEmbedding"
+  name = "getContentEmbeddingZplusExpose1d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_zplus_expose_1d"
+    limit = "700"
+    timeoutMs = "15"
+    zplusEmbRedis = "theme240Redis"
+    naturalEmbRedis = "naturalEmbRedis"
+  [logics.depend]
+    preLogic = ["getContentEmbeddingZplusView30d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.GetContentEmbedding"
+  name = "getContentEmbeddingZplusExpose7d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_zplus_expose_7d"
+    limit = "700"
+    timeoutMs = "15"
+    zplusEmbRedis = "theme240Redis"
+    naturalEmbRedis = "naturalEmbRedis"
+  [logics.depend]
+    preLogic = ["getContentEmbeddingZplusExpose1d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.GetContentEmbedding"
+  name = "getContentEmbeddingZplusExpose14d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_zplus_expose_14d"
+    limit = "700"
+    timeoutMs = "15"
+    zplusEmbRedis = "theme240Redis"
+    naturalEmbRedis = "naturalEmbRedis"
+  [logics.depend]
+    preLogic = ["getContentEmbeddingZplusExpose7d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.GetContentEmbedding"
+  name = "getContentEmbeddingZplusExpose30d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_zplus_expose_30d"
+    limit = "700"
+    timeoutMs = "15"
+    zplusEmbRedis = "theme240Redis"
+    naturalEmbRedis = "naturalEmbRedis"
+  [logics.depend]
+    preLogic = ["getContentEmbeddingZplusExpose14d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.GetContentEmbedding"
+  name = "getContentEmbeddingNaturalView1d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_natural_view_1d"
+    limit = "700"
+    timeoutMs = "15"
+    zplusEmbRedis = "theme240Redis"
+    naturalEmbRedis = "naturalEmbRedis"
+  [logics.depend]
+    preLogic = ["getContentEmbeddingZplusExpose30d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.GetContentEmbedding"
+  name = "getContentEmbeddingNaturalView7d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_natural_view_7d"
+    limit = "700"
+    timeoutMs = "15"
+    zplusEmbRedis = "theme240Redis"
+    naturalEmbRedis = "naturalEmbRedis"
+  [logics.depend]
+    preLogic = ["getContentEmbeddingNaturalView1d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.GetContentEmbedding"
+  name = "getContentEmbeddingNaturalView14d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_natural_view_14d"
+    limit = "700"
+    timeoutMs = "15"
+    zplusEmbRedis = "theme240Redis"
+    naturalEmbRedis = "naturalEmbRedis"
+  [logics.depend]
+    preLogic = ["getContentEmbeddingNaturalView7d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.GetContentEmbedding"
+  name = "getContentEmbeddingNaturalView30d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_natural_view_30d"
+    limit = "700"
+    timeoutMs = "15"
+    zplusEmbRedis = "theme240Redis"
+    naturalEmbRedis = "naturalEmbRedis"
+  [logics.depend]
+    preLogic = ["getContentEmbeddingNaturalView14d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.GetContentEmbedding"
+  name = "getContentEmbeddingNaturalExpose1d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_natural_expose_1d"
+    limit = "700"
+    timeoutMs = "15"
+    zplusEmbRedis = "theme240Redis"
+    naturalEmbRedis = "naturalEmbRedis"
+  [logics.depend]
+    preLogic = ["getContentEmbeddingNaturalView30d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.GetContentEmbedding"
+  name = "getContentEmbeddingNaturalExpose7d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_natural_expose_7d"
+    limit = "700"
+    timeoutMs = "15"
+    zplusEmbRedis = "theme240Redis"
+    naturalEmbRedis = "naturalEmbRedis"
+  [logics.depend]
+    preLogic = ["getContentEmbeddingNaturalExpose1d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.GetContentEmbedding"
+  name = "getContentEmbeddingNaturalExpose14d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_natural_expose_14d"
+    limit = "700"
+    timeoutMs = "15"
+    zplusEmbRedis = "theme240Redis"
+    naturalEmbRedis = "naturalEmbRedis"
+  [logics.depend]
+    preLogic = ["getContentEmbeddingNaturalExpose7d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.GetContentEmbedding"
+  name = "getContentEmbeddingNaturalExpose30d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_natural_expose_30d"
+    limit = "700"
+    timeoutMs = "15"
+    zplusEmbRedis = "theme240Redis"
+    naturalEmbRedis = "naturalEmbRedis"
+  [logics.depend]
+    preLogic = ["getContentEmbeddingNaturalExpose14d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.GetContentEmbedding"
+  name = "getContentEmbeddingSearchQuery1d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_search_query_1d"
+    limit = "700"
+    timeoutMs = "15"
+    zplusEmbRedis = "theme240Redis"
+    naturalEmbRedis = "naturalEmbRedis"
+  [logics.depend]
+    preLogic = ["getContentEmbeddingNaturalExpose30d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.GetContentEmbedding"
+  name = "getContentEmbeddingSearchQuery7d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_search_query_7d"
+    limit = "700"
+    timeoutMs = "15"
+    zplusEmbRedis = "theme240Redis"
+    naturalEmbRedis = "naturalEmbRedis"
+  [logics.depend]
+    preLogic = ["getContentEmbeddingSearchQuery1d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.GetContentEmbedding"
+  name = "getContentEmbeddingSearchQuery14d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_search_query_14d"
+    limit = "700"
+    timeoutMs = "15"
+    zplusEmbRedis = "theme240Redis"
+    naturalEmbRedis = "naturalEmbRedis"
+  [logics.depend]
+    preLogic = ["getContentEmbeddingSearchQuery7d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.GetContentEmbedding"
+  name = "getContentEmbeddingSearchQuery30d"
+  [logics.config]
+    featureName = "fuse_aimoco_sim_bucket_search_query_30d"
+    limit = "700"
+    timeoutMs = "15"
+    zplusEmbRedis = "theme240Redis"
+    naturalEmbRedis = "naturalEmbRedis"
+  [logics.depend]
+    preLogic = ["getContentEmbeddingSearchQuery14d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.UserConvBehavior"
+  name = "userConvZplusOrder30d"
+  [logics.config]
+    featureName = "zplus_order_user"
+    days = "30"
+    timeoutMs = "10"
+    zfeatureCacheRedis = "zfeatureCacheRedis"
+  [logics.depend]
+    preLogic = ["getContentEmbeddingSearchQuery30d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.UserConvBehavior"
+  name = "userConvZplusOrder60d"
+  [logics.config]
+    featureName = "zplus_order_user"
+    days = "60"
+    timeoutMs = "10"
+    zfeatureCacheRedis = "zfeatureCacheRedis"
+  [logics.depend]
+    preLogic = ["userConvZplusOrder30d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.UserConvBehavior"
+  name = "userConvZplusOrder90d"
+  [logics.config]
+    featureName = "zplus_order_user"
+    days = "90"
+    timeoutMs = "10"
+    zfeatureCacheRedis = "zfeatureCacheRedis"
+  [logics.depend]
+    preLogic = ["userConvZplusOrder60d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.UserConvBehavior"
+  name = "userConvZplusOrder180d"
+  [logics.config]
+    featureName = "zplus_order_user"
+    days = "180"
+    timeoutMs = "10"
+    zfeatureCacheRedis = "zfeatureCacheRedis"
+  [logics.depend]
+    preLogic = ["userConvZplusOrder90d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.UserConvBehavior"
+  name = "userConvZplusClue30d"
+  [logics.config]
+    featureName = "zplus_clue_user"
+    days = "30"
+    timeoutMs = "10"
+    zfeatureCacheRedis = "zfeatureCacheRedis"
+  [logics.depend]
+    preLogic = ["userConvZplusOrder180d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.UserConvBehavior"
+  name = "userConvZplusClue60d"
+  [logics.config]
+    featureName = "zplus_clue_user"
+    days = "60"
+    timeoutMs = "10"
+    zfeatureCacheRedis = "zfeatureCacheRedis"
+  [logics.depend]
+    preLogic = ["userConvZplusClue30d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.UserConvBehavior"
+  name = "userConvZplusClue90d"
+  [logics.config]
+    featureName = "zplus_clue_user"
+    days = "90"
+    timeoutMs = "10"
+    zfeatureCacheRedis = "zfeatureCacheRedis"
+  [logics.depend]
+    preLogic = ["userConvZplusClue60d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.UserConvBehavior"
+  name = "userConvZplusClue180d"
+  [logics.config]
+    featureName = "zplus_clue_user"
+    days = "180"
+    timeoutMs = "10"
+    zfeatureCacheRedis = "zfeatureCacheRedis"
+  [logics.depend]
+    preLogic = ["userConvZplusClue90d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.UserConvBehavior"
+  name = "userConvEduClc30d"
+  [logics.config]
+    featureName = "edu_clc_user"
+    days = "30"
+    timeoutMs = "10"
+    zfeatureCacheRedis = "zfeatureCacheRedis"
+  [logics.depend]
+    preLogic = ["userConvZplusClue180d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.UserConvBehavior"
+  name = "userConvEduClc60d"
+  [logics.config]
+    featureName = "edu_clc_user"
+    days = "60"
+    timeoutMs = "10"
+    zfeatureCacheRedis = "zfeatureCacheRedis"
+  [logics.depend]
+    preLogic = ["userConvEduClc30d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.UserConvBehavior"
+  name = "userConvEduClc90d"
+  [logics.config]
+    featureName = "edu_clc_user"
+    days = "90"
+    timeoutMs = "10"
+    zfeatureCacheRedis = "zfeatureCacheRedis"
+  [logics.depend]
+    preLogic = ["userConvEduClc60d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.UserConvBehavior"
+  name = "userConvEduClc180d"
+  [logics.config]
+    featureName = "edu_clc_user"
+    days = "180"
+    timeoutMs = "10"
+    zfeatureCacheRedis = "zfeatureCacheRedis"
+  [logics.depend]
+    preLogic = ["userConvEduClc90d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.UserConvBehavior"
+  name = "userConvEduPlugin30d"
+  [logics.config]
+    featureName = "edu_pluginclc_user"
+    days = "30"
+    timeoutMs = "10"
+    zfeatureCacheRedis = "zfeatureCacheRedis"
+  [logics.depend]
+    preLogic = ["userConvEduClc180d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.UserConvBehavior"
+  name = "userConvEduPlugin60d"
+  [logics.config]
+    featureName = "edu_pluginclc_user"
+    days = "60"
+    timeoutMs = "10"
+    zfeatureCacheRedis = "zfeatureCacheRedis"
+  [logics.depend]
+    preLogic = ["userConvEduPlugin30d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.UserConvBehavior"
+  name = "userConvEduPlugin90d"
+  [logics.config]
+    featureName = "edu_pluginclc_user"
+    days = "90"
+    timeoutMs = "10"
+    zfeatureCacheRedis = "zfeatureCacheRedis"
+  [logics.depend]
+    preLogic = ["userConvEduPlugin60d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.UserConvBehavior"
+  name = "userConvEduPlugin180d"
+  [logics.config]
+    featureName = "edu_pluginclc_user"
+    days = "180"
+    timeoutMs = "10"
+    zfeatureCacheRedis = "zfeatureCacheRedis"
+  [logics.depend]
+    preLogic = ["userConvEduPlugin90d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.UserConvBehavior"
+  name = "userConvEduOrder30d"
+  [logics.config]
+    featureName = "edu_order_user"
+    days = "30"
+    timeoutMs = "10"
+    zfeatureCacheRedis = "zfeatureCacheRedis"
+  [logics.depend]
+    preLogic = ["userConvEduPlugin180d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.UserConvBehavior"
+  name = "userConvEduOrder60d"
+  [logics.config]
+    featureName = "edu_order_user"
+    days = "60"
+    timeoutMs = "10"
+    zfeatureCacheRedis = "zfeatureCacheRedis"
+  [logics.depend]
+    preLogic = ["userConvEduOrder30d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.UserConvBehavior"
+  name = "userConvEduOrder90d"
+  [logics.config]
+    featureName = "edu_order_user"
+    days = "90"
+    timeoutMs = "10"
+    zfeatureCacheRedis = "zfeatureCacheRedis"
+  [logics.depend]
+    preLogic = ["userConvEduOrder60d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.UserConvBehavior"
+  name = "userConvEduOrder180d"
+  [logics.config]
+    featureName = "edu_order_user"
+    days = "180"
+    timeoutMs = "10"
+    zfeatureCacheRedis = "zfeatureCacheRedis"
+  [logics.depend]
+    preLogic = ["userConvEduOrder90d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/storefeature.FillFeature"
+  name = "fillContentFeature"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["userConvEduOrder180d"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/predict.PredictLogic"
+  name = "PredictWithBase"
+  [logics.config]
+    map = "{\"ctr\":\"pCTR\",\"cvr\":\"pCVR\", \"ocpx_ctr\":\"pCTR\", \"ocpx_cvr\":\"pCVR\"}"
+    modelName = "semwx1"
+    pageSize = "64"
+    predictService = "zplusSearchRankWxService"
+  [logics.depend]
+    preLogic = ["fillContentFeature"]
+  [logics.control]

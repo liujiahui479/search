@@ -1,0 +1,47 @@
+package common
+
+import (
+	"context"
+	"git.in.zhihu.com/ad-engine/tower/maga/model"
+	"git.in.zhihu.com/ad-engine/tower/maga/model/ctxlog"
+	"os"
+)
+
+type Logger struct {
+	name string
+
+	enabled      bool
+	ctxLogConfig string
+}
+
+func NewLogger(name string) *Logger {
+	return &Logger{
+		enabled:      os.Getenv("DEBUG") == "true",
+		name:         name,
+		ctxLogConfig: os.Getenv("ctx_log_config"),
+	}
+}
+
+func (l *Logger) GenRecallFunc(next func(ctx context.Context, reqContext *model.FrameRequestContext, user *model.FrameUser) ([]*model.FrameItem, error)) func(ctx context.Context, reqContext *model.FrameRequestContext, user *model.FrameUser) ([]*model.FrameItem, error) {
+	return func(ctx context.Context, reqContext *model.FrameRequestContext, user *model.FrameUser) ([]*model.FrameItem, error) {
+
+		if !l.enabled {
+			return next(ctx, reqContext, user)
+		}
+
+		if l.ctxLogConfig == "" {
+			return next(ctx, reqContext, user)
+		}
+
+		logger := ctxlog.NewCtxLogger(l.name, l.ctxLogConfig)
+		if logger == nil {
+			return next(ctx, reqContext, user)
+		}
+
+		logger.CtxLogBefore(nil, reqContext, user)
+		result, logicErr := next(ctx, reqContext, user)
+		logger.CtxLogAfter(result, reqContext, user)
+
+		return result, logicErr
+	}
+}

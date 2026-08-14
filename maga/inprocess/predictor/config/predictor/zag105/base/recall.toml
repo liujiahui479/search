@@ -1,0 +1,9 @@
+stage = "recall"
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/recall.FromContext"
+name = "recallFromContext"
+config = { redis = "cat-zv-v2" }
+[logics.depend]
+input = ["abParams"]
+output = ["items"]

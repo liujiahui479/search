@@ -1,0 +1,9 @@
+stage = "recall"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/recall/previewrecall.RecallPreviewLogic"
+  name = "previewRecallLogic"
+  [logics.config]
+    adKV = "adCacheKV"
+  [logics.depend]
+  [logics.control]

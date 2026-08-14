@@ -1,0 +1,33 @@
+stage = "rank"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/bidfilter.NatureBidLogic"
+  name = "bidNature"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/contentfilter.SameContentByEcpmFilter"
+  name = "SameContentByEcpmFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["bidNature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/billing.FirstPriceAuction"
+  name = "FirstPriceAuction"
+  [logics.config]
+    zoneKV = "zoneKV"
+  [logics.depend]
+    preLogic = ["SameContentByEcpmFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/searchfilter.SearchWordFilter"
+  name = "SearchWordFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["FirstPriceAuction"]
+  [logics.control]

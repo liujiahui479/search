@@ -1,0 +1,25 @@
+stage = "prepare"
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/user/labprepare.LabPrepare"
+  name = "labPrepare"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/prepare/precheck.CheckPreHandler"
+  name = "checkPrepare"
+  [logics.config]
+    brand_qa_kv = "brandQAKV"
+    paid_answer_service = "paidAnswer"
+    paid_kv = "paidKV"
+    sensitive_content_kv = "sensitiveContentKV"
+    user_pack_kv = "userPackKV"
+  [logics.depend]
+    preLogic = ["labPrepare"]
+    postLogic = ["fillLogic", "userBrushLogic"]
+  [logics.control]
+    [logics.control.selectEdge]
+      isBlockTraffic = ["fillLogic"]
+      notBlockTraffic = ["userBrushLogic"]

@@ -1,0 +1,28 @@
+package userinstalledapplist
+
+var iosSchemaToBundleID = map[string]string{
+	"weixin":           "com.tencent.xin",
+	"taobao":           "com.taobao.taobao4iphone",
+	"alipay":           "com.alipay.iphoneclient",
+	"pinduoduo":        "com.xunmeng.pinduoduo",
+	"kwai":             "com.jiangjia.gif",
+	"openapp.jdmobile": "com.360buy.jdmobile",
+	"mqq":              "com.tencent.mqq",
+	"sinaweibo":        "com.sina.weibo",
+	"imeituan":         "com.meituan.imeituan",
+	"eleme":            "me.ele.ios.eleme",
+	"baidusso":         "com.baidu.BaiduMobile",
+	"tenvideo":         "com.tencent.live4iphone",
+	"orpheuswidget":    "com.netease.cloudmusic",
+	"bosszp":           "com.hpbr.bosszhipin",
+	"fleamarket":       "com.taobao.fleamarket",
+	"quark":            "com.quark.browser",
+	"ctrip":            "ctrip.com",
+	"bilibili":         "tv.danmaku.bilianime",
+	"xhsdiscover":      "com.xingin.discover",
+	"tmall":            "com.taobao.tmall",
+	"vsspecialswitch":  "com.vipshop.iphone",
+	"jdmobile":         "com.jd.jinrong",
+	"snssdk1128":       "com.ss.iphone.ugc.Aweme",
+	"meituanwaimai":    "com.meituan.itakeaway",
+}

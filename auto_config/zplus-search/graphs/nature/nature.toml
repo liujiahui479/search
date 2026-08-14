@@ -1,0 +1,48 @@
+baseDir = "logics"
+iterativeDir = ""
+
+[graph]
+  business = "nature"
+  name = "nature"
+  version = "1.0"
+
+[[stages]]
+  name = "prepare"
+
+[[stages]]
+  name = "recall"
+  preStages = ["prepare"]
+
+[[stages]]
+  name = "merge"
+  preStages = ["recall"]
+
+[[stages]]
+  name = "preFilter"
+
+[[stages]]
+  name = "filter"
+  preStages = ["preFilter", "merge"]
+
+[[stages]]
+  name = "predictItemsFeature"
+  preStages = ["filter"]
+
+[[stages]]
+  name = "predictUserFeature"
+
+[[stages]]
+  name = "predict"
+  preStages = ["predictItemsFeature", "predictUserFeature"]
+
+[[stages]]
+  name = "rank"
+  preStages = ["predict"]
+
+[[stages]]
+  name = "fill"
+  preStages = ["rank"]
+
+[[stages]]
+  name = "log"
+  preStages = ["fill"]

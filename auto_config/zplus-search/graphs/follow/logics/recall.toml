@@ -1,0 +1,54 @@
+stage = "recall"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/dmpfeature.LogicV2"
+  name = "DmpFeatureLogicV2"
+  [logics.config]
+    dmpProdClient = "dmpProdSerivce"
+    tagCoreRPCClient = "tagCoreRPCClient"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/recall/allrecall.AllRecallLogic"
+  name = "targetRecall"
+  [logics.config]
+    indexLoader = "index_snapshot"
+    redis = "all_recall"
+    recallType = "1"
+  [logics.depend]
+    preLogic = ["DmpFeatureLogicV2"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/userfeature.UserFeatureLogic"
+  name = "userFeature"
+  [logics.config]
+    longTopicIds = "70"
+    realTopicIds = "70"
+    zplusThresh = "0.09"
+    userFeatureKV = "userFeatureRPCKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/recall/zrecall.ZrecallGrpcLogic"
+  name = "itemCfRecall"
+  [logics.config]
+    RecallNum = "300"
+    recallType = "2"
+    zrecallGrpcService = "zplus-rec-emb-v1-grpc"
+  [logics.depend]
+    preLogic = ["userFeature"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/recall/zrecall.ZrecallGrpcLogic"
+  name = "nnRecall"
+  [logics.config]
+    RecallNum = "300"
+    recallType = "3"
+    zrecallGrpcService = "zplus-inter-zplus-emb-grpc"
+  [logics.depend]
+    preLogic = ["userFeature"]
+  [logics.control]

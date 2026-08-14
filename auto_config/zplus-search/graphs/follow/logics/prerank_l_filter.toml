@@ -1,0 +1,130 @@
+stage = "prerank_l_filter"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/versionsfilter.FollowVersionFilter"
+  name = "versionFilter"
+  [logics.config]
+    tracing_name = "version_filter"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/spuviewedfilter.SpuViewedFilter"
+  name = "spuViewedFilter"
+  [logics.config]
+    tracing_name = "Spu_Viewed_Freq"
+  [logics.depend]
+    preLogic = ["versionFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/contentfilter.ContentTypeFilter"
+  name = "contentTypeFilter"
+  [logics.config]
+    tracing_name = "CONTENT_TYPE"
+  [logics.depend]
+    preLogic = ["spuViewedFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/harmonyfitler.HarmonyFilter"
+  name = "harmonyFilter"
+  [logics.config]
+    tracing_name = "HARMONY_FILTER"
+    noSupportPluginPosition = "[\"4\"]"
+    noSupportPluginType = "[\"wechat\",\"download\",\"message\"]"
+  [logics.depend]
+    preLogic = ["contentTypeFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/contentfilter.ContentLevelFilter"
+  name = "contentLevelFilter"
+  [logics.config]
+    filterLevels = "[\"1\"]"
+    tracing_name = "CONTENT_LEVEL"
+  [logics.depend]
+    preLogic = ["harmonyFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/budgetfilter.BudgetFilter"
+  name = "budgetFilter"
+  [logics.config]
+    tracing_name = "BUDGET"
+  [logics.depend]
+    preLogic = ["contentLevelFilter"]
+  [logics.control]  
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/bidfilter.MinPriceFilter"
+  name = "bidpriceFilter"
+  [logics.config]
+    tracing_name = "MIN_BID_PRICE"
+  [logics.depend]
+    preLogic = ["budgetFilter"]
+  [logics.control] 
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/zonefilter.ZoneFilter"
+  name = "zoneFilter"
+  [logics.config]
+    tracing_name = "ZONE"
+  [logics.depend]
+    preLogic = ["bidpriceFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/validfilter.ValidFilter"
+  name = "validFilter"
+  [logics.config]
+    tracing_name = "VALID"
+  [logics.depend]
+    preLogic = ["zoneFilter"]
+  [logics.control]
+
+ [[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/locationfilter.LocationFilter"
+  name = "locationFilter"
+  [logics.config]
+    redis = "content-deliver-cache"
+    tracing_name = "LOCATION"
+  [logics.depend]
+    preLogic = ["validFilter"]
+  [logics.control] 
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/reportfilter.ReportFilter"
+  name = "reportFilter"
+  [logics.config]
+    tracing_name = "REPORT"
+  [logics.depend]
+    preLogic = ["locationFilter"]
+  [logics.control]  
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/pluginrelationv2filter.PluginRelationFilterV2"
+  name = "pluginRelationFilter"
+  [logics.config]
+    creativeCostKV = "creativeCostKV"
+    unsupportedPCPluginTypes = "{\"download\":{}}"
+    pcConditionalPluginTypes = "{\"wechat\":{},\"e-commerce\":{}}"
+    pcConditionalPluginStartCost = "10000"
+    pcConditionalPluginCostProp = "0.33"
+    feedRootPluginVersion = "7.1.1"
+    noPluginRelation = "2-99"
+    privateMessageMinVersion = "10.68.0"
+    privateMessagePluginType = "\"message\""
+    tracing_name = "PLUGIN_RELATION"
+  [logics.depend]
+    preLogic = ["reportFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/deliveryfilter.CreativeDeliverXFilter"
+  name = "creative-deliverx-filter"
+  [logics.config]
+    tracing_name = "CreativeDeliverXFilter"
+  [logics.depend]
+    preLogic = ["pluginRelationFilter"]
+  [logics.control]

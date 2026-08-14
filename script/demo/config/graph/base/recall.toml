@@ -1,0 +1,13 @@
+stage = "recall"
+
+[[logics]]
+class = "ad-engine/tower/business/demo/demologics.DemoRecall"
+name = "demo_recall"
+config = { adIndex = "indexClient"}
+
+
+#[[logics]]
+#class = "ad-engine/engine/resource/logic.RecallIndexLogic"
+#name = "exp"
+#config = { index = "indexClient",indexKV = "indexKV"}
+#

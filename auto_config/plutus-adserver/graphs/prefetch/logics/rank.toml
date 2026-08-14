@@ -1,0 +1,8 @@
+stage = "rank"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/prefetch.PrefetchRankLogic"
+  name = "prefetchRankLogic"
+  [logics.config]
+  [logics.depend]
+  [logics.control]

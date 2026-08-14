@@ -1,0 +1,9 @@
+stage = "fill"
+
+[[logics]]
+# 最后一个算子必须是 SetNeedSignal(true)
+# 最后一个算子名字必须是responseBuilder，否则没有返回！！！
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/fill.ResponseLogic"
+name = "responseBuilder"
+[logics.depend]
+input = ["DoFilter"]

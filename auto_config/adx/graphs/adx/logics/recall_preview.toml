@@ -1,0 +1,98 @@
+stage = "recall_preview"
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/recall/glory.RecallGlory"
+  name = "recallGloryPreview"
+  [logics.config]
+    rpc_glory_feed = "gloryFeed"
+    rpc_glory_v3 = "gloryV3"
+    upstream_index = "0"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/recall/glorypdb.RecallGloryPDB"
+  name = "recallGloryPDBPreview"
+  [logics.config]
+    adx_dsp_kv = "adxDspKV"
+    adx_third = "adxThirdDB"
+    adx_third_ad_zone_kv = "adxThirdAdZoneKV"
+    upstream_index = "0"
+    zhihu_template_kv = "zhihuTemplateKV"
+  [logics.depend]
+    preLogic = ["recallGloryPreview"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/recall/plutus.RecallPlutus"
+  name = "recallPlutusPreview"
+  [logics.config]
+    rpc_plutus = "plutus"
+    rpc_plutus_deliver = "plutusDeliver"
+    rpc_plutus_ssp = "plutusSSP"
+    upstream_index = "0"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/recall/zplus.RecallZPlus"
+  name = "recallZPlusPreview"
+  [logics.config]
+    rpc_zplus_feed = "zplusFeed"
+    rpc_zplus_grpc = "zplusEngineSearch"
+    rpc_zplus_next_answer = "zplusNextAnswer"
+    rpc_zplus_next_article = "zplusNextArticle"
+    rpc_zplus_pc_answer_feed = "zplusPcAnswerFeed"
+    rpc_zplus_pc_article_bottom = "zplusPcArticleBottom"
+    upstream_index = "0"
+    zplus_user_black = "ZPlusBlackListDB"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/recall/third.RecallThird"
+  name = "recallThirdPreview"
+  [logics.config]
+    upstream_index = "0"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/merge/admerge.AdMerge"
+  name = "adMerge"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["recallPlutusPreview", "recallZPlusPreview", "recallThirdPreview", "darkAssetReplacePreview"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/filter/materialfilter.MaterialFilter"
+  name = "materialFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["adMerge"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/filter/reasonfilter.ReasonFilter"
+  name = "reasonFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["materialFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/filter/adquantityfilter.AdQuantityFilter"
+  name = "adQuantityFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["reasonFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/recall/glorypdb.DarkAssetReplace"
+  name = "darkAssetReplacePreview"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["recallGloryPDBPreview"]
+  [logics.control]

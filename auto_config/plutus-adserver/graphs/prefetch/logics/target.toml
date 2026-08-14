@@ -1,0 +1,84 @@
+stage = "target"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/zonetemplate.ZoneTemplateLogic"
+  name = "zoneTemplateLogic"
+  [logics.config]
+    riskControlKV = "riskControlKV"
+    zoneTemplateKV = "zoneTemplateKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/deviceprice.DevicePriceLogic"
+  name = "devicePriceLogic"
+  [logics.config]
+    devicePriceKV = "devicePriceCacheKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/dmpprod.DmpProdLogic"
+  name = "dmpProdLogic"
+  [logics.config]
+    dmpProd = "dmpProdService"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/taguserprofile.TagUserProfileLogic"
+  name = "tagUserProfileLogic"
+  [logics.config]
+    tagUserProfile = "tagUserProfile"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/usercore.UserCoreLogic"
+  name = "userCoreLogic"
+  [logics.config]
+    userCoreProfile = "userCoreService"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/contenttopic.TopicLogic"
+  name = "topicLogic"
+  [logics.config]
+    article = "articleService"
+    question = "questionService"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/blackinfo.BlackLogic"
+  name = "blackLogic"
+  [logics.config]
+    blackKV = "blackKV"
+    riskControlKV = "riskControlKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/rtafreq.RTAFreqLogic"
+  name = "rTAFreqLogic"
+  [logics.config]
+    redis = "rta"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/cpmthreshold.CPMthresholdLogic"
+  name = "cPMthresholdLogic"
+  [logics.config]
+    hardAdOp = "{\"2\": 410,\"3\": 430}"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/bidfloor.BidFloorLogic"
+  name = "bidFloorLogic"
+  [logics.config]
+    zoneKV = "zoneKV"
+  [logics.depend]
+  [logics.control]

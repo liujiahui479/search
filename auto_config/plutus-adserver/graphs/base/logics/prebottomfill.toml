@@ -1,0 +1,167 @@
+stage = "prebottomfill"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/checktarget.CheckTargetFilter"
+  name = "checkTargetBottomFilter"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/crowd.CrowdFilter"
+  name = "crowdBottomFilter"
+  [logics.config]
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["checkTargetBottomFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/budget.BudgetFilterLogic"
+  name = "budgetBottomFilterLogic"
+  [logics.config]
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["crowdBottomFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/black.BlackFilterLogic"
+  name = "blackBottomFilterLogic"
+  [logics.config]
+    ZM_NOVEL_CREATIVE = "{\"2525065\":{},\"2525070\":{},\"2525088\":{},\"2525092\":{},\"2525103\":{},\"2525108\":{},\"2525121\":{},\"2525127\":{},\"2525147\":{},\"2525148\":{},\"2525150\":{},\"2525151\":{},\"2525154\":{},\"2525155\":{},\"2525158\":{},\"2525161\":{},\"2525163\":{},\"2526991\":{},\"2526998\":{},\"2527001\":{},\"2527008\":{},\"2527011\":{},\"2527029\":{},\"2527037\":{},\"2527040\":{},\"2527466\":{},\"2527478\":{},\"2527487\":{},\"2527492\":{},\"2528704\":{},\"2528714\":{},\"2528732\":{},\"2529389\":{},\"2529423\":{},\"2547187\":{},\"2547192\":{},\"2547193\":{},\"2547197\":{},\"2547199\":{},\"2547202\":{},\"2547204\":{},\"2547206\":{},\"2547207\":{},\"2547208\":{},\"2547210\":{},\"2547212\":{},\"2547265\":{},\"2547266\":{},\"2547267\":{},\"2547268\":{},\"2547269\":{},\"2547270\":{},\"2547271\":{},\"2547272\":{},\"2547273\":{},\"2547274\":{},\"2547275\":{},\"2550521\":{},\"2550548\":{},\"2550549\":{},\"2550550\":{},\"2550551\":{},\"2550552\":{},\"2550553\":{},\"2550555\":{},\"2550556\":{},\"2550559\":{},\"2552536\":{},\"2552542\":{},\"2552543\":{},\"2552544\":{},\"2552546\":{},\"2552548\":{},\"2552549\":{},\"2552550\":{},\"2552551\":{},\"2552552\":{},\"2552593\":{},\"2552596\":{},\"2552598\":{},\"2552602\":{},\"2552607\":{},\"2552608\":{},\"2552609\":{},\"2552610\":{},\"2552611\":{},\"2552612\":{}}"
+    ZM_NOVEL_CROWD = "[1235966,1235990,1236163,1236165]"
+    tokenKV = "tokenKV"
+    xg_config = "xg_config"
+  [logics.depend]
+    preLogic = ["budgetBottomFilterLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/negativefeedback.NegativeFeedbackFilterLogic"
+  name = "negativeFeedbackBottomFilterLogic"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["blackBottomFilterLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/close.CloseFilter"
+  name = "closeBottomFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["negativeFeedbackBottomFilterLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/appversion.APPVersionFilter"
+  name = "appVersionBottomFilter"
+  [logics.config]
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["closeBottomFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/template.TemplateFilterLogic"
+  name = "templateBottomFilter"
+  [logics.config]
+    trafficBlockKV = "trafficBlockKV"
+  [logics.depend]
+    preLogic = ["appVersionBottomFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/creative.CreativeCacheFilter"
+  name = "creativeCacheBottomFilter"
+  [logics.config]
+    androidAppKV = "androidAppCacheKV"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["templateBottomFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/downloadfilter.DownloadFilter"
+  name = "downloadBottomFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["creativeCacheBottomFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/vipfilter.VIPFilterLogic"
+  name = "vipBottomFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["downloadBottomFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/bottomproduct.BottomProductFilter"
+  name = "productBottomFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["vipBottomFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/style.StyleFilter"
+  name = "styleBottomFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["productBottomFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/canvasversion.CanvasVersionFilter"
+  name = "canvasVersionBottomFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["targetCreativeBottomFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/office.OfficeFilter"
+  name = "officeBottomFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["canvasVersionBottomFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/fill/video.FillVideoLogic"
+  name = "fillBottomVideoLogic"
+  [logics.config]
+    videoKV = "videoRedisKV"
+    videoPrefetchKV = "videoPrefetchCacheKV"
+  [logics.depend]
+    preLogic = ["officeBottomFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/fill/app.FillAppLogic"
+  name = "fillBottomAppLogic"
+  [logics.config]
+    androidAppKV = "androidAppCacheKV"
+    iOSAppKV = "iOSAppCacheKV"
+  [logics.depend]
+    preLogic = ["officeBottomFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/interactivefilter.InteractiveFilter"
+  name = "interactiveBottomFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["fillBottomVideoLogic", "fillBottomAppLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/targetcreative.TargetCreativeFilter"
+  name = "targetCreativeBottomFilter"
+  [logics.config]
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["styleBottomFilter"]
+  [logics.control]

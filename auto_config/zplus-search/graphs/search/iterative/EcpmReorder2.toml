@@ -1,0 +1,55 @@
+[[strategys]]
+  name = "EcpmReorder2-1|2|3"
+  [strategys.ab]
+    domain = "search_biz_domain"
+    expParam = "sb_ecpmctcvr=1|2|3"
+
+  [[strategys.logics]]
+    stage = "rank"
+    class = "ad-engine/tower/maga/zplus/filter/rank.CalRankScoreLogic"
+    name = "EcpmReorder_CalRankScoreLogic"
+    [strategys.logics.config]
+      ecpmARedisKV = "ecpmARedisKV"
+      getRankScoreFactorFunc = "ctcvrFn"
+      labApolloKey = "rerank_ecpm_discount_cof_conf"
+      labKV = "labclientKV"
+    [strategys.logics.depend]
+      preLogic = ["EcpmReorder_RecordOrignalEcpmsLogic"]
+
+  [[strategys.logics]]
+    stage = "rank"
+    class = "ad-engine/tower/maga/zplus/mapping/ecpminherit.InheritLogic"
+    name = "EcpmReorder_InheritEcpmLogic"
+    [strategys.logics.depend]
+      preLogic = ["EcpmReorder_TruncateOnlyLogic"]
+
+  [[strategys.logics]]
+    stage = "rank"
+    base = "TruncateByEcpmDescFilter"
+    class = "ad-engine/tower/maga/zplus/filter/rank.ByEcpmLogic"
+    name = "EcpmReorder_OnlyRankByEcpmLogic"
+    [strategys.logics.depend]
+      preLogic = ["TruncateByEcpmDescFilter"]
+
+  [[strategys.logics]]
+    stage = "rank"
+    class = "ad-engine/tower/maga/zplus/mapping/ecpminherit.RecordOriginalEcpmsLogic"
+    name = "EcpmReorder_RecordOrignalEcpmsLogic"
+    [strategys.logics.depend]
+      preLogic = ["SecondPriceAuction"]
+
+  [[strategys.logics]]
+    stage = "rank"
+    class = "ad-engine/tower/maga/zplus/filter/rank.RerankByScoreLogic"
+    name = "EcpmReorder_ReorderLogic"
+    [strategys.logics.depend]
+      preLogic = ["EcpmReorder_CalRankScoreLogic"]
+
+  [[strategys.logics]]
+    stage = "rank"
+    class = "ad-engine/tower/maga/zplus/filter/truncatefilter.TruncateOnlyFilter"
+    name = "EcpmReorder_TruncateOnlyLogic"
+    [strategys.logics.config]
+      max = "20"
+    [strategys.logics.depend]
+      preLogic = ["EcpmReorder_ReorderLogic"]

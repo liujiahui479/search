@@ -1,0 +1,118 @@
+stage = "targetPox"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/zonetemplate.ZoneTemplateLogic"
+  name = "zoneTemplateLogic"
+  [logics.config]
+    riskControlKV = "riskControlKV"
+    zoneTemplateKV = "zoneTemplateKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/deviceprice.DevicePriceLogic"
+  name = "devicePriceLogic"
+  [logics.config]
+    devicePriceKV = "devicePriceCacheKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/dmpprod.DmpProdLogic"
+  name = "dmpProdLogic"
+  [logics.config]
+    dmpProd = "dmpProdService"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/zmdmp.ZmDmp"
+  name = "zmDmp"
+  [logics.config]
+    redis = "zm-dmp-obkv"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/taguserprofile.TagUserProfileLogic"
+  name = "tagUserProfileLogic"
+  [logics.config]
+    tagUserProfile = "tagUserProfile"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/usercore.UserCoreLogic"
+  name = "userCoreLogic"
+  [logics.config]
+    userCoreProfile = "userCoreService"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/blackinfo.BlackLogic"
+  name = "blackLogic"
+  [logics.config]
+    blackKV = "blackKV"
+    riskControlKV = "riskControlKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/cpmthreshold.CPMthresholdLogic"
+  name = "cPMthresholdLogic"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/bidfloor.BidFloorLogic"
+  name = "bidFloorLogic"
+  [logics.config]
+    zoneKV = "zoneKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/deliver.DeliverTargetLogic"
+  name = "deliver"
+  [logics.config]
+    deliverUserKV = "tokenKV"
+    rtaKV = "rtaKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/user/installtedapplist.UserInstalledAPPList"
+  name = "installPkgList"
+  [logics.config]
+    platfrom_white_list = "[\"android\",\"ios\"]"
+    user_installed_app_list_kv = "installed_app_list"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/requestpcoc.RequestPcocLogic"
+  name = "requestPcocLogit"
+  [logics.config]
+    adidInfoKV4 = "kv_lea_effect_pcoc"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/userprofile.ZmUserProfileLogic"
+  name = "zmUserProfileLogic"
+  [logics.config]
+    userCacheRedis = "user-cache-cluster"
+    userProfileRedis = "user-profile-cluster"
+  [logics.depend]
+    preLogic = ["tagUserProfileLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/retention/fetch.RetentionInstall"
+  name = "retention_install_pox2"
+  [logics.config]
+    redis = "plutus-cluster"
+  [logics.depend]
+  [logics.control]

@@ -1,0 +1,8 @@
+stage = "prepare"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/prehandle/prepare.ContextPrepare"
+  name = "context-prepare"
+  [logics.config]
+  [logics.depend]
+  [logics.control]

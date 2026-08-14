@@ -1,0 +1,49 @@
+# 1个实验有多个实验组, 每个实验组有多个参数。
+# 1个迭代策略 对应 实验的一个组，策略配置实验组命中信息 ab, 不命中默认走 base组。
+# 1个实验可以配置多个迭代策略，原则上1个实验写1个声明文件
+# 1个算子 可以是1个实验多个迭代策略的base
+# 1个算子 目前不允许是多个实验的 base。
+#================================迭代策略声明 ================================
+#[[strategys]]
+#name = "s1"  #(必)迭代策略名。 zag业务图全局唯一
+#ab = { domain = "search_bu_member_domain", expParam = "sm_recall_number=1|2" } #实验配置: expParam为该策略命中参数，多个参数分号分隔；
+
+
+##----------只改base算子的配置: strategy算子实例默认会继承base算子实例的依赖关系和配置，如果strategy算子实例声明了依赖或配置，则用声明的信息--------------
+#[[strategys.logics]]
+#base = "predict"
+#name = "predict-s1" #如果不声明框架自动命名
+##stage="recaller" #如果不声明继承 base
+#config ={predictService = "zpredictor-ad-zlg-rank-exp1", modelName = "bmmoe"}
+##依赖声明 不声明继承 base
+
+
+#----------基于base算子重新定义strategy算子：strategy算子实例不继承base依赖关系和配置。 策略命中，strategy算子实例会执行，base算子实例跳过执行，否则反之。-----------
+#[[strategys.logics]]
+#base = "recallFromContext"
+#class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/recallv2.RecallV2"
+#name = "recallV2"
+#stage=  "recall"
+#config = {recallNum = "10"}
+##依赖声明
+
+
+##----------不基于base中的算子做策略，添加全新的算子实例。策略命中，strategy算子实例会执行，否则反之。----------
+#[[strategys.logics]]
+#class = "zrec/zrec-framework/demo/graph/recallers.TopCreatorRecallLogicNew"
+#name = "TopCreatorRecallerNew-s1"
+#stage="recaller"
+##配置声明
+#config = {recallSize = "50", recallIndex = "2", recallSource="topCreatorRecaller"}
+##依赖声明
+##需要将算子添加到  stage中 实现依赖配置
+
+[[strategys]]
+name = "BFDFM"  #(必)迭代策略名。 zag业务图全局唯一
+ab = { domain = "search_biz_domain", expParam = "sb_effect_bf=1" } #实验配置: expParam为该策略命中参数，多个参数分号分隔；
+
+#----------只改base算子的配置: strategy算子实例默认会继承base算子实例的依赖关系和配置，如果strategy算子实例声明了依赖或配置，则用声明的信息--------------
+[[strategys.logics]]
+base = "getBF"
+name = "getBFDFM" #如果不声明框架自动命名
+config = { redis = "effect-pid", dataType="dfm" }

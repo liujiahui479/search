@@ -1,0 +1,18 @@
+#------base策略声明目录--------
+baseDir = "base"
+
+#================================图声明================================
+[graph]
+business = "demo"
+name = "demo"
+version = "1.0"
+
+# 召回阶段
+[[stages]]
+name = "recall"
+
+# 召回阶段
+[[stages]]
+name = "fill"
+preStages = ["recall"]
+

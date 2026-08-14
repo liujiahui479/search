@@ -1,0 +1,39 @@
+stage = "prepare"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/prehandle/flow.FlowPreHandler"
+  name = "flowPreHandler"
+  [logics.config]
+  [logics.depend]
+    postLogic = ["fillResponseLogic", "houloutABPrepareLogic"]
+  [logics.control]
+    [logics.control.selectEdge]
+      isBlockTraffic = ["fillResponseLogic"]
+      notBlockTraffic = ["houloutABPrepareLogic"]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/prehandle/prepare.ContextPrepare"
+  name = "context-prepare"
+  [logics.config]
+    "ad_algorithm_member.exps" = "ve_mb"
+    "zhimeng_bu_client_offsite_all_domain.exps" = "fe_mb"
+  [logics.depend]
+    preLogic = ["houloutABPrepareLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/userprocess/ab.Holdout"
+  name = "houloutABPrepareLogic"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["flowPreHandler"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/oneid.OneID"
+  name = "oneid"
+  [logics.config]
+    one_id_client = "one_id_thrift_client"
+  [logics.depend]
+    preLogic = ["context-prepare"]
+  [logics.control]

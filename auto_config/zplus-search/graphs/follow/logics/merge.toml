@@ -1,0 +1,19 @@
+stage = "merge"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/merge.MultiMerge"
+  name = "mergeRecall"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/contenttocreative.ByTargetLogic"
+  name = "contenttocreativebytarget"
+  [logics.config]
+    contentLevelBatchKV = "contentLevelBatchKV-from-content-tag"
+    disable_trace = "true"
+    index = "index_snapshot"
+  [logics.depend]
+    preLogic = ["mergeRecall"]
+  [logics.control]

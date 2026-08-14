@@ -1,0 +1,10 @@
+stage = "recall"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/recall/indexrecall.RecallIndexLogic"
+  name = "adIndexLogic"
+  [logics.config]
+    adIndex = "adIndexService"
+    ssp_ad_index = "adIndexServiceSSP"
+  [logics.depend]
+  [logics.control]

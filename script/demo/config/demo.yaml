@@ -1,0 +1,39 @@
+Name: demo
+driver: HTTPServiceDemo
+service:
+  target: demo
+  sentryPath: commercial/plutus/deliver
+  port:
+    http: 8080
+    grpc: 8081
+
+graphs:
+  - scene: demo
+    path: business/demo/config/graph/search.toml
+    responseLogic: demo_fill
+    timeout: 200ms
+
+
+resource:
+  version: 1.0.0
+  commonResource:
+    - name: embRecall #资源名 （不同的算子可能使用相同的资源）
+      driver: Zrecall #资源类型 （不同的资源可能会使用相同的资源类型）
+      rpc:
+        service: ThriftRecallService
+        target: zplus-search-emb-exp
+        timeOut: 200ms
+
+    - name: termRecall
+      driver: Zrecall
+      rpc:
+        service: ThriftRecallService
+        target: zplus-search-term
+        timeOut: 150ms
+
+    - name: indexClient
+      driver: AdIndex
+      rpc:
+        service: ThriftRecallService
+        target: zplus-search-term
+        timeOut: 150ms

@@ -1,0 +1,176 @@
+stage = "filter"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/budgetfilter.BudgetFilter"
+  name = "BudgetFilter"
+  [logics.config]
+    tracing_name = "budget_filter"
+  [logics.depend]
+    preLogic = ["harmony_filter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/bidfilter.MinPriceFilter"
+  name = "MinPriceFilter"
+  [logics.config]
+    min = "35"
+    tracing_name = "min_bid"
+  [logics.depend]
+    preLogic = ["BudgetFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/zonefilter.ZoneFilter"
+  name = "ZoneFilter"
+  [logics.config]
+    tracing_name = "zone_filter"
+  [logics.depend]
+    preLogic = ["MinPriceFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/timefilter.PromotionRangeFilter"
+  name = "PromotionRangeFilter"
+  [logics.config]
+    tracing_name = "time"
+  [logics.depend]
+    preLogic = ["ZoneFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/osfilter.OsFilter"
+  name = "OsFilter"
+  [logics.config]
+    advertisers = "[23803,20566,20763,22887,25515,25146,25722,28073]"
+    tracing_name = "os"
+  [logics.depend]
+    preLogic = ["PromotionRangeFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/genderfilter.GenderFilter"
+  name = "GenderFilter"
+  [logics.config]
+    tracing_name = "gender"
+  [logics.depend]
+    preLogic = ["OsFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/agefilter.AgeFilter"
+  name = "AgeFilter"
+  [logics.config]
+    tracing_name = "age"
+  [logics.depend]
+    preLogic = ["GenderFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/timefilter.ScheduleFilter"
+  name = "ScheduleFilter"
+  [logics.config]
+    tracing_name = "valid_filter"
+  [logics.depend]
+    preLogic = ["AgeFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/locationfilter.LocationFilter"
+  name = "LocationFilter"
+  [logics.config]
+    redis = "content-deliver-cache"
+    tracing_name = "location_filter"
+  [logics.depend]
+    preLogic = ["ScheduleFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/cachequerycontent.CacheRecallLogic"
+  name = "recallCache"
+  [logics.config]
+    CacheExpire = "10m"
+    CacheNum = "400"
+    redis = "cache-result-10001"
+  [logics.depend]
+    preLogic = ["LocationFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/reportfilter.ReportFilter"
+  name = "ReportFilter"
+  [logics.config]
+    tracing_name = "report_industry"
+  [logics.depend]
+    preLogic = ["recallCache"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/crowdfilter.OrientationCrowdFilter"
+  name = "OrientationCrowdFilter"
+  [logics.config]
+    tracing_name = "orientation_crowd"
+  [logics.depend]
+    preLogic = ["ReportFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/crowdfilter.ExcludeCrowdFilter"
+  name = "ExcludeCrowdFilter"
+  [logics.config]
+    tracing_name = "exclude_crowd"
+  [logics.depend]
+    preLogic = ["OrientationCrowdFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/deliveryfilter.DeliverXFilter"
+  name = "DeliverXFilter"
+  [logics.config]
+    tracing_name = "delivered"
+  [logics.depend]
+    preLogic = ["ContentLevelFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/endfilter.EndFilter"
+  name = "EndFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["OcpxGoalFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/harmonyfitler.HarmonyFilter"
+  name = "harmony_filter"
+  [logics.config]
+    noSupportPluginPosition = "[\"4\"]"
+    noSupportPluginType = "[\"wechat\",\"download\",\"message\"]"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/pluginv2filter.PluginTypeV2Filter"
+  name = "pluginRelationv2Filter"
+  [logics.config]
+    "ad_algorithm_member.exps" = "ve_pc_ctrl"
+    creativeCostKV = "creativeCostKV"
+    pcConditionalPluginCostProp = "0.33"
+    pcConditionalPluginStartCost = "10000"
+    pcConditionalPluginTypes = "{\"wechat\":{},\"e-commerce\":{}}"
+    pluginTypes = "{\"download\":{}}"
+    privateMessageMinVersion = "10.68.0"
+    privateMessagePluginType = "\"message\""
+  [logics.depend]
+    preLogic = ["ExcludeCrowdFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/filter/ocpxgoalfilter.OcpxGoalFilter"
+  name = "OcpxGoalFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["DeliverXFilter"]
+  [logics.control]
+    [logics.control.enableAb]
+      domain = "ad_algorithm_member"
+      expParam = "ve_ad_zhijia_ecpc=0,-1,-2"

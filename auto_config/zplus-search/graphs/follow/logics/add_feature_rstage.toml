@@ -1,0 +1,178 @@
+stage = "add_feature_rstage"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/addfeature.ContentImageFeatureSet"
+  name = "contentImageFeatureSet"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/addfeature.SeqFeature"
+  name = "seqFeatureExpose"
+  [logics.config]
+    actionType = "expose"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/addfeature.SeqFeature"
+  name = "seqFeatureView"
+  [logics.config]
+    actionType = "view"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/addfeature.SeqFeatureV2"
+  name = "seqFeatureV2Expose"
+  [logics.config]
+    actionType = "expose"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/addfeature.SeqFeatureV2"
+  name = "seqFeatureV2Click"
+  [logics.config]
+    actionType = "click"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/addfeature.SeqFeatureV2"
+  name = "seqFeatureV2CardClick"
+  [logics.config]
+    actionType = "card_click"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/addfeature.SeqFeatureV2"
+  name = "seqFeatureV2Upvote"
+  [logics.config]
+    actionType = "upvote"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/addfeature.SeqFeatureV2"
+  name = "seqFeatureV2Follow"
+  [logics.config]
+    actionType = "follow"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/addfeature.SeqFeatureV2"
+  name = "seqFeatureV2Share"
+  [logics.config]
+    actionType = "share"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/addfeature.SeqFeatureV2"
+  name = "seqFeatureV2Collect"
+  [logics.config]
+    actionType = "collect"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/addfeature.SeqFeatureV2"
+  name = "seqFeatureV2Like"
+  [logics.config]
+    actionType = "like"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/addfeature.SeqFeatureV2"
+  name = "seqFeatureV2Comment"
+  [logics.config]
+    actionType = "comment"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/addfeature.SeqFeatureV2"
+  name = "seqFeatureV2Downvote"
+  [logics.config]
+    actionType = "downvote"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/addfeature.GoodViewFeature"
+  name = "goodViewFeature"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/addfeature.NaturalSessionFeature"
+  name = "naturalSessionFeature"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/addfeature.UserSessionFeature"
+  name = "userSessionFeature"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/addfeature.UserPluginClickStatFeature"
+  name = "userPluginClickStatFeature"
+  [logics.config]
+    userDataRedis = "userDataRedis"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/addfeature.UserPluginClickListFeature"
+  name = "userPluginClickListFeature"
+  [logics.config]
+    userDataRedis = "userDataRedis"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/addfeature.UeFeedFeature"
+  name = "ueFeedFeature"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/addfeature.SeqItemAttributesFeature"
+  name = "seqItemAttributesFeature"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/addfeature.Bert4recFeature"
+  name = "bert4recNaturalFeature"
+  [logics.config]
+    actionType = "natural"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/addfeature.Bert4recFeature"
+  name = "bert4recViewFeature"
+  [logics.config]
+    actionType = "view"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/addfeature.UserFmInitFeature"
+  name = "userFmInitFeature"
+  [logics.config]
+  [logics.depend]
+  [logics.control]

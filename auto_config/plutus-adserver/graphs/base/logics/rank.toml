@@ -1,0 +1,556 @@
+stage = "rank"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/rta.RtaLogic"
+  name = "rtaLogic"
+  [logics.config]
+    httpClient = "rtaHTTPClient"
+    rtaKV = "rtaKV"
+    rtaProgrammaticAd = "0"
+    skuCategoryMysqlKV = "skuCategoryMysqlKV"
+    skuCategoryRedisKV = "skuCategoryCacheKV"
+    zoneKV = "zoneKV"
+  [logics.depend]
+    preLogic = ["reduce_deliver"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/rta.RtaRedisLogLogic"
+  name = "rtaRedisLogLogic"
+  [logics.config]
+    redis = "rta"
+  [logics.depend]
+    preLogic = ["rtaLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/rta.RtaKafkaLogLogic"
+  name = "rtaKafkaLogLogic"
+  [logics.config]
+    kafkaProducer = "rtaLogKafka"
+  [logics.depend]
+    preLogic = ["rtaLogic", "mobile_rta"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/predictor.PredictorLogic"
+  name = "predictorLogic"
+  [logics.config]
+    riskControlKV = "riskControlKV"
+  [logics.depend]
+    preLogic = ["predictor_sign"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/predictor.PredictMarkLogic"
+  name = "predictor_mark"
+  [logics.config]
+    creativeZoneActionKV = "creativeZoneActionCacheKV"
+    zoneActionKV = "zoneActionCacheKV"
+  [logics.depend]
+    preLogic = ["predictorLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/predictor/bidlist.RecordBidList"
+  name = "recoreBidList"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["predictor_fill"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/reduce/reducedeliver.ReduceDeliver"
+  name = "reduce_deliver"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/bf.BudgetFactor"
+  name = "BudgetFactor"
+  [logics.config]
+    commonMgetRedisKv = "redis_leagu_effect_pid_kv"
+    pageSize = "100"
+  [logics.depend]
+    preLogic = ["FillItemBfTypeLogic", "FillWholeBfLogic", "CvrPcocLogicV2", "CvrPcocHourLogicV2"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/bf.FinalBudgetFactor"
+  name = "FinalBudgetFactor"
+  [logics.config]
+    "zhimeng_bu_client_offsite_all_domain.exps" = "fe_eff_outbf"
+  [logics.depend]
+    preLogic = ["predictor_mark", "predictor_ezclicklaunch1", "predictor_ezctr4_tuneup", "BudgetFactor", "DeepBudgetFactor", "predictor_ezclickcvr4", "predictor_deep_", "league_activate_ocpm_predictor", "predictor_ezctr4_all", "predictor_ezclicklaunch2test", "tuneup_cvr_predictor", "tuneup_cvr_predictor_1", "predictor_ezclicklaunch2bundle", "tuneup_ctr_predictor_1", "tuneup_ctr_predictor_2", "predictor_ezclickcvr1", "predictor_ezclickcvr2", "predictor_ezctr5", "league_activate_ocpm_predictor_2"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/feature.ContextFeatureLogic"
+  name = "league_context_feature"
+  [logics.config]
+    bundle1DStatsFeatureKV = "leagueBundleStatsFeature1DKV"
+    bundle7DStatsFeatureKV = "leagueBundleStatsFeature7DKV"
+  [logics.depend]
+    preLogic = ["predictor_sign"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/feature.ItemFeatureLogic"
+  name = "league_items_feature"
+  [logics.config]
+    advertiser1DStatsFeatureKV = "leagueAdvertiserStatsFeature1DKV"
+    advertiser7DStatsFeatureKV = "leagueAdvertiserStatsFeature7DKV"
+    creative1DStatsFeatureKV = "leagueCreativeStatsFeature1DKV"
+    creative7DStatsFeatureKV = "leagueCreativeStatsFeature7DKV"
+    creativeRollingStatsFeatureKV = "creativeEffectRollingKV"
+  [logics.depend]
+    preLogic = ["predictor_sign"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/predictor.PredictSignLogic"
+  name = "predictor_sign"
+  [logics.config]
+    "zhimeng_bu_client_offsite_all_domain.exps" = "fe_zy_install_ocpm"
+  [logics.depend]
+    preLogic = ["reduce_deliver"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/predictor.LeaguePredictorLogic"
+  name = "predictor_ezctr4_tuneup"
+  [logics.config]
+    business_sign = "app_tune_up"
+    dimension = "user"
+    fieldTarget = "[\"ctr\"]"
+    model_client = "ezctr4"
+    model_name = "ezctr4"
+    predict_method = "league"
+    predict_type = "0"
+    quick_app_cvr_db = "QuickCVRKV"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["league_context_feature", "league_items_feature", "league_user_feature_merge"]
+  [logics.control]
+    [logics.control.enableAb]
+      domain = "zhimeng_bu_client_offsite_all_domain"
+      expParam = "fe_t_ctr_model=-2|-1|0|1|4"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/predictor.PredictFillLogic"
+  name = "predictor_fill"
+  [logics.config]
+    "ad_algorithm_member.exps" = "ve_ecpmcal"
+    "zhimeng_bu_client_offsite_all_domain.exps" = "fe_ecpmcal"
+  [logics.depend]
+    preLogic = ["ModelCalibrationLogic", "FinalBudgetFactor"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/requestpcoc.CvrPcocLogicV2"
+  name = "CvrPcocLogicV2"
+  [logics.config]
+    adidInfoKV4 = "kv_lea_effect_pcoc_day"
+    pageSize = "25"
+    querytype = "day"
+  [logics.depend]
+    preLogic = ["CvrPcocPreLogic","FillItemBfTypeLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/requestpcoc.CvrPcocLogicV2"
+  name = "CvrPcocHourLogicV2"
+  [logics.config]
+    adidInfoKV4 = "kv_lea_effect_pcoc_hour"
+    pageSize = "25"
+    querytype = "hour"
+    "zhimeng_bu_client_offsite_all_domain.exps" = "fe_launch"
+  [logics.depend]
+    preLogic = ["CvrPcocPreLogic","FillItemBfTypeLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/target/requestpcoc.CvrPcocPreLogic"
+  name = "CvrPcocPreLogic"
+  [logics.config]
+    "zhimeng_bu_client_offsite_all_domain.exps" = "fe_cvrpcoc0605"
+  [logics.depend]
+    preLogic = ["reduce_deliver"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/predictor.ModelCalibrationLogic"
+  name = "ModelCalibrationLogic"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["predictor_mark", "BudgetFactor", "predictor_ezclicklaunch1", "predictor_ezctr4_tuneup", "predictor_ezclickcvr4", "predictor_deep_", "league_activate_ocpm_predictor", "predictor_ezctr4_all", "predictor_ezclicklaunch2test", "tuneup_cvr_predictor", "tuneup_cvr_predictor_1", "predictor_ezclicklaunch2bundle", "tuneup_ctr_predictor_1", "predictor_ezclickcvr1", "predictor_ezclickcvr2", "predictor_ezctr5", "league_activate_ocpm_predictor_2"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/feature.UserFeatureLogic"
+  name = "league_user_feature_merge"
+  [logics.config]
+    leagueUserEffectRollingKV = "leagueUserEffectRollingKV"
+    leagueUserFeatureRPCKV = "leagueUserFeatureRPCKV"
+    packageLabelKV = "packageLabelKV"
+    packageRatioMappingKV = "packageRatioMappingKV"
+  [logics.depend]
+    preLogic = ["predictor_sign"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/retention/mark.Retention"
+  name = "retention_mark_rank"
+  [logics.config]
+    redis = "plutus-cluster"
+    retention_budget = "retention_budget"
+    tokenKV = "tokenKV"
+    user_data = "deliverUserDataKV"
+    xg_config = "xg_config"
+  [logics.depend]
+    preLogic = ["reduce_deliver"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/bf.FillItemBfTypeLogic"
+  name = "FillItemBfTypeLogic"
+  [logics.config]
+    adidInfoKVItemBfTypeLogic = "redis_leagu_effect_pid_hgetall_kv"
+    pageSize = "100"
+  [logics.depend]
+    preLogic = ["reduce_deliver"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/bf.FillWholeBfLogic"
+  name = "FillWholeBfLogic"
+  [logics.config]
+    commonMgetRedisKv = "redis_leagu_effect_pid_kv"
+    pageSize = "100"
+  [logics.depend]
+    preLogic = ["reduce_deliver"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/bf.FillWholeDeepBfLogic"
+  name = "FillWholeDeepBfLogic"
+  [logics.config]
+    commonMgetRedisKv = "redis_leagu_effect_pid_kv"
+    pageSize = "100"
+  [logics.depend]
+    preLogic = ["reduce_deliver"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/bf.DeepBudgetFactor"
+  name = "DeepBudgetFactor"
+  [logics.config]
+    commonMgetRedisKv = "redis_leagu_effect_pid_kv"
+    pageSize = "100"
+  [logics.depend]
+    preLogic = ["FillItemBfTypeLogic", "FillWholeDeepBfLogic"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/rta.MobileModel"
+  name = "mobile_rta"
+  [logics.config]
+    httpClient = "rtaHTTPClient"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["reduce_deliver"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/predictor.LeaguePredictorLogic"
+  name = "predictor_ezclicklaunch1"
+  [logics.config]
+    business_sign = "quickapp_all"
+    dimension = "user"
+    fieldTarget = "[\"pLaunch\"]"
+    model_client = "ezclicklaunch1"
+    model_name = "ezclicklaunch1"
+    predict_method = "model"
+    predict_type = "0"
+    quick_app_cvr_db = "QuickCVRKV"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["league_context_feature", "league_items_feature", "league_user_feature_merge"]
+  [logics.control]
+    [logics.control.enableAb]
+      domain = "zhimeng_bu_client_offsite_all_domain"
+      expParam = "fe_zy_quicklaunch=-2|-1|0|1|2|3"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/newinstallretarget.NewInstallRetargetMark"
+  name = "new_install_retarget_mark"
+  [logics.config]
+    userDataKV = "deliverUserDataKV"
+    xg_config = "xg_config"
+  [logics.depend]
+    preLogic = ["reduce_deliver"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/predictor.LeaguePredictorLogic"
+  name = "predictor_ezclickcvr4"
+  [logics.config]
+    business_sign = "quickapp_all"
+    fieldTarget = "[\"cvr\"]"
+    model_client = "ezclickcvr4"
+    model_name = "ezclickcvr4"
+    predict_method = "model"
+    predict_type = "0"
+    quick_app_cvr_db = "QuickCVRKV"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["league_context_feature", "league_items_feature", "league_user_feature_merge"]
+  [logics.control]
+    [logics.control.enableAb]
+      domain = "zhimeng_bu_client_offsite_all_domain"
+      expParam = "fe_q_cvr_model=-2|-1|0|3|4|5|6|7"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/predictor.LeaguePredictorLogic"
+  name = "predictor_deep_"
+  [logics.config]
+    business_sign = "ocpm_deep"
+    fieldTarget = "[\"pInstall\",\"pInstallPayment\"]"
+    model_client = "deep_ezctr"
+    model_name = "ezdip1"
+    predict_method = "model"
+    predict_type = "0"
+    quick_app_cvr_db = "QuickCVRKV"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["league_context_feature", "league_items_feature", "league_user_feature_merge"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/predictor.LeaguePredictorLogic"
+  name = "league_activate_ocpm_predictor"
+  [logics.config]
+    business_sign = "league_activate_ocpm"
+    fieldTarget = "[\"pInstall\"]"
+    model_client = "deep_ezctr"
+    model_name = "ezdip1"
+    predict_method = "model"
+    predict_type = "0"
+    quick_app_cvr_db = "QuickCVRKV"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["league_context_feature", "league_items_feature", "league_user_feature_merge"]
+  [logics.control]
+    [logics.control.enableAb]
+      domain = "zhimeng_bu_client_offsite_all_domain"
+      expParam = "fe_install_ocpm=-2|-1|0"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/predictor.LeaguePredictorLogic"
+  name = "predictor_ezctr4_all"
+  [logics.config]
+    business_sign = "quickapp_all"
+    fieldTarget = "[\"ctr\"]"
+    model_client = "ezctr4"
+    model_name = "ezctr4"
+    predict_method = "model"
+    predict_type = "0"
+    quick_app_cvr_db = "QuickCVRKV"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["league_context_feature", "league_items_feature", "league_user_feature_merge"]
+  [logics.control]
+    [logics.control.enableAb]
+      domain = "zhimeng_bu_client_offsite_all_domain"
+      expParam = "fe_q_ctr_model=-2|-1|0|1|3|4|5|6|7"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/predictor.LeaguePredictorLogic"
+  name = "predictor_ezclicklaunch2test"
+  [logics.config]
+    business_sign = "quickapp_all"
+    dimension = "user"
+    fieldTarget = "[\"pLaunch\"]"
+    model_client = "ezclicklaunch2test"
+    model_name = "ezclicklaunch2test"
+    predict_method = "model"
+    predict_type = "0"
+    quick_app_cvr_db = "QuickCVRKV"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["league_context_feature", "league_items_feature", "league_user_feature_merge"]
+  [logics.control]
+    [logics.control.enableAb]
+      domain = "zhimeng_bu_client_offsite_all_domain"
+      expParam = "fe_zy_quicklaunch=4"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/predictor.LeaguePredictorLogic"
+  name = "tuneup_cvr_predictor"
+  [logics.config]
+    business_sign = "app_tune_up"
+    fieldTarget = "[\"cvr\"]"
+    model_client = "ezctr4"
+    predict_method = "league"
+    quick_app_cvr_db = "QuickCVRKV"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["league_context_feature", "league_items_feature", "league_user_feature_merge"]
+  [logics.control]
+    [logics.control.enableAb]
+      domain = "zhimeng_bu_client_offsite_all_domain"
+      expParam = "fe_t_cvr_model=-2|-1|0"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/predictor.LeaguePredictorLogic"
+  name = "tuneup_cvr_predictor_1"
+  [logics.config]
+    business_sign = "app_tune_up"
+    fieldTarget = "[\"cvr\"]"
+    model_client = "ezclicktucvr1"
+    model_name = "ezclicktucvr1"
+    predict_method = "model"
+    predict_type = "0"
+    quick_app_cvr_db = "QuickCVRKV"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["league_context_feature", "league_items_feature", "league_user_feature_merge"]
+  [logics.control]
+    [logics.control.enableAb]
+      domain = "zhimeng_bu_client_offsite_all_domain"
+      expParam = "fe_t_cvr_model=1|2|3|4"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/predictor.LeaguePredictorLogic"
+  name = "predictor_ezclicklaunch2bundle"
+  [logics.config]
+    business_sign = "quickapp_all"
+    dimension = "user"
+    fieldTarget = "[\"pLaunch\"]"
+    model_client = "ezclicklaunch2bundle"
+    model_name = "ezclicklaunch2bundle"
+    predict_method = "model"
+    predict_type = "0"
+    quick_app_cvr_db = "QuickCVRKV"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["league_context_feature", "league_items_feature", "league_user_feature_merge"]
+  [logics.control]
+    [logics.control.enableAb]
+      domain = "zhimeng_bu_client_offsite_all_domain"
+      expParam = "fe_zy_quicklaunch=5"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/predictor.LeaguePredictorLogic"
+  name = "tuneup_ctr_predictor_1"
+  [logics.config]
+    business_sign = "app_tune_up"
+    fieldTarget = "[\"ctr\"]"
+    model_client = "eztuctr1"
+    model_name = "eztuctr1"
+    predict_method = "model"
+    predict_type = "0"
+    quick_app_cvr_db = "QuickCVRKV"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["league_user_feature_merge", "league_items_feature", "league_context_feature"]
+  [logics.control]
+    [logics.control.enableAb]
+      domain = "zhimeng_bu_client_offsite_all_domain"
+      expParam = "fe_t_ctr_model=2"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/predictor.LeaguePredictorLogic"
+  name = "tuneup_ctr_predictor_2"
+  [logics.config]
+    business_sign = "app_tune_up"
+    fieldTarget = "[\"ctr\"]"
+    model_client = "eztuctr2"
+    model_name = "eztuctr2"
+    predict_method = "model"
+    predict_type = "0"
+    quick_app_cvr_db = "QuickCVRKV"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["league_context_feature", "league_items_feature", "league_user_feature_merge"]
+  [logics.control]
+    [logics.control.enableAb]
+      domain = "zhimeng_bu_client_offsite_all_domain"
+      expParam = "fe_t_ctr_model=5"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/predictor.LeaguePredictorLogic"
+  name = "predictor_ezclickcvr1"
+  [logics.config]
+    business_sign = "quickapp_all"
+    fieldTarget = "[\"cvr\"]"
+    model_client = "ezclickcvr1"
+    model_name = "ezclickcvr1"
+    predict_method = "model"
+    predict_type = "0"
+    quick_app_cvr_db = "QuickCVRKV"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["league_user_feature_merge", "league_items_feature", "league_context_feature"]
+  [logics.control]
+    [logics.control.enableAb]
+      domain = "zhimeng_bu_client_offsite_all_domain"
+      expParam = "fe_q_cvr_model=1"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/predictor.LeaguePredictorLogic"
+  name = "predictor_ezclickcvr2"
+  [logics.config]
+    business_sign = "quickapp_all"
+    fieldTarget = "[\"cvr\"]"
+    model_client = "ezclickcvr2"
+    model_name = "ezclickcvr2"
+    predict_method = "model"
+    predict_type = "0"
+    quick_app_cvr_db = "QuickCVRKV"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["league_user_feature_merge", "league_items_feature", "league_context_feature"]
+  [logics.control]
+    [logics.control.enableAb]
+      domain = "zhimeng_bu_client_offsite_all_domain"
+      expParam = "fe_q_cvr_model=2"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/predictor.LeaguePredictorLogic"
+  name = "predictor_ezctr5"
+  [logics.config]
+    business_sign = "quickapp_all"
+    fieldTarget = "[\"ctr\"]"
+    model_client = "ezctr5"
+    model_name = "ezctr5"
+    predict_method = "model"
+    predict_type = "0"
+    quick_app_cvr_db = "QuickCVRKV"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["league_items_feature", "league_context_feature", "league_user_feature_merge"]
+  [logics.control]
+    [logics.control.enableAb]
+      domain = "zhimeng_bu_client_offsite_all_domain"
+      expParam = "fe_q_ctr_model=2"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/predictor.LeaguePredictorLogic"
+  name = "league_activate_ocpm_predictor_2"
+  [logics.config]
+    business_sign = "league_activate_ocpm"
+    fieldTarget = "[\"pInstall\"]"
+    model_client = "ezdip2"
+    model_name = "ezdip2"
+    predict_method = "model"
+    predict_type = "0"
+    quick_app_cvr_db = "QuickCVRKV"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["league_items_feature", "league_context_feature", "league_user_feature_merge"]
+  [logics.control]
+    [logics.control.enableAb]
+      domain = "zhimeng_bu_client_offsite_all_domain"
+      expParam = "fe_install_ocpm=|1"

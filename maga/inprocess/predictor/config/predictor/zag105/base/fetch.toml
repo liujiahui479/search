@@ -1,0 +1,442 @@
+stage = "fetch"
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/userfeature.UserFeatureLogic"
+name = "userFeature"
+config = { userFeatureKV = "userFeatureSingleFlightKV" }
+[logics.depend]
+output = ["userFeature"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/maga/usertagfeature.UserTagFeatureLogic"
+name = "userTag"
+config = { userTagKV = "userTagCacheKV" }
+[logics.depend]
+output = ["userTag"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/maga/itemfeature.ItemZfeatureLogic"
+name = "contentFeature"
+config = {pageSize = "99", contentFeatureBatchKV = "contentFeatureBatchCacheKV" }
+[logics.depend]
+input = ["items"]
+output = ["itemFeature"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ConceptWord"
+name = "creativeConceptWord"
+config = {}
+[logics.depend]
+input = ["items"]
+output = ["creativeConceptWord"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/maga/itemtagfeature.ItemTagFeatureLogic"
+name = "contentTag"
+config = {pageSize = "99", contentTagBatchKV = "contentTagBatchCacheKV" }
+[logics.depend]
+input = ["items"]
+output = ["itemTag"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemAvgScore"
+name = "ItemAvgScore_ctr"
+config = { redis = "cat-zv", actionType="ItemAvgScore_ctr" }
+[logics.depend]
+input = ["items"]
+output = ["ItemAvgScore_ctr"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemAvgScore"
+name = "ItemAvgScore_pay"
+config = { redis = "cat-zv", actionType="ItemAvgScore_pay" }
+[logics.depend]
+input = ["items"]
+output = ["ItemAvgScore_pay"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "PeAction"
+config = { redis = "peRedis", actionType="PeAction" }
+[logics.depend]
+input = ["items"]
+output = ["PeAction"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "creative_view"
+config = { redis = "next-item2item", actionType="creative_view" }
+[logics.depend]
+input = ["items"]
+output = ["creative_view"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/userredisfeature.UeFeed"
+name = "UeFeed"
+config = { redis = "nsw" }
+[logics.depend]
+input = ["items"]
+output = ["UeFeed"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/usereffectseq.UserEffectSeq"
+name = "user_effect_seq"
+config = { redis = "seq-ad-realtime" }
+[logics.depend]
+output = ["user_effect_seq"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/usereffectseq.ParseUserEffectSeq"
+name = "parse_user_effect_seq"
+config = { redis = "zplus-user-data" }
+[logics.depend]
+input = ["user_effect_seq"]
+output = ["parse_user_effect_seq"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/setredis.SetRedis"
+name = "set_product_name"
+config = { redis = "zplus-user-data" }
+[logics.depend]
+input = ["items"]
+postLogic = ["set_product_name"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "AdConvInfo"
+config = { redis = "creativeMetaRedis", actionType="ad-tcbr" }
+[logics.depend]
+input = ["items"]
+output = ["AdConvInfo"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "CreativeText"
+config = { redis = "creative-text", actionType="ct_" }
+[logics.depend]
+input = ["items"]
+output = ["CreativeText"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "creative_video_stats"
+config = { redis = "ocpmStatisticCreativeRedis", actionType="cre-w" }
+[logics.depend]
+input = ["items"]
+output = ["creative_video_stats"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "ad_pcoc"
+config = { redis = "ctcvrPcocRedis", actionType="ocpmpcoc:ad" }
+[logics.depend]
+input = ["items"]
+output = ["ad_pcoc"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "cust_pcoc"
+config = { redis = "ctcvrPcocRedis", actionType="ocpmpcoc:cust" }
+[logics.depend]
+input = ["items"]
+output = ["cust_pcoc"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "zone_pcoc"
+config = { redis = "ctcvrPcocRedis", actionType="ocpmpcoc:zone" }
+[logics.depend]
+input = ["items"]
+output = ["zone_pcoc"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "AdActionsToday"
+config = { redis = "adActionStatisticsRedis", actionType="AdActionsToday" }
+[logics.depend]
+input = ["items"]
+output = ["AdActionsToday"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "AdActionsLastNHour"
+config = { redis = "adActionStatisticsRedis", actionType="AdActionsLastNHour" }
+[logics.depend]
+input = ["items"]
+output = ["AdActionsLastNHour"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "AdActionsYesterday"
+config = { redis = "adActionStatisticsRedis", actionType="AdActionsYesterday" }
+[logics.depend]
+input = ["items"]
+output = ["AdActionsYesterday"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "AdActionsMonth"
+config = { redis = "adActionStatisticsRedis", actionType="AdActionsMonth" }
+[logics.depend]
+input = ["items"]
+output = ["AdActionsMonth"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "AdActionsMonthTotal"
+config = { redis = "adActionStatisticsRedis", actionType="AdActionsMonthTotal" }
+[logics.depend]
+input = ["items"]
+output = ["AdActionsMonthTotal"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "AdActionsDBYesterday"
+config = { redis = "adActionStatisticsRedis", actionType="AdActionsDBYesterday" }
+[logics.depend]
+input = ["items"]
+output = ["AdActionsDBYesterday"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "TextEmb"
+config = { redis = "creative-text", actionType="text_emb" }
+[logics.depend]
+input = ["items"]
+output = ["TextEmb"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "ImageEmb"
+config = { redis = "creative-text", actionType="image_emb" }
+[logics.depend]
+input = ["items"]
+output = ["ImageEmb"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/crossfeature.CrossFeature"
+name = "text_theme_short_term_product_name_cross"
+config = { actionType="text_theme_short_term_product_name_cross" }
+[logics.depend]
+input = ["items", "userFeature", "userTag"]
+output = ["text_theme_short_term_product_name_cross"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/crossfeature.CrossFeature"
+name = "text_theme_long_term_product_name_cross"
+config = { actionType="text_theme_long_term_product_name_cross" }
+[logics.depend]
+input = ["items", "userFeature", "userTag"]
+output = ["text_theme_long_term_product_name_cross"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/crossfeature.CrossFeature"
+name = "text_bayes_second_realtime_product_name_cross"
+config = { actionType="text_bayes_second_realtime_product_name_cross" }
+[logics.depend]
+input = ["items", "userFeature", "userTag"]
+output = ["text_bayes_second_realtime_product_name_cross"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/crossfeature.CrossFeature"
+name = "text_bayes_first_realtime_product_name_cross"
+config = { actionType="text_bayes_first_realtime_product_name_cross" }
+[logics.depend]
+input = ["items", "userFeature", "userTag"]
+output = ["text_bayes_first_realtime_product_name_cross"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/crossfeature.CrossFeature"
+name = "text_bayes_second_short_term_product_name_cross"
+config = { actionType="text_bayes_second_short_term_product_name_cross" }
+[logics.depend]
+input = ["items", "userFeature", "userTag"]
+output = ["text_bayes_second_short_term_product_name_cross"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/crossfeature.CrossFeature"
+name = "text_bayes_first_short_term_product_name_cross"
+config = { actionType="text_bayes_first_short_term_product_name_cross" }
+[logics.depend]
+input = ["items", "userFeature", "userTag"]
+output = ["text_bayes_first_short_term_product_name_cross"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/crossfeature.CrossFeature"
+name = "text_bayes_second_long_term_product_name_cross"
+config = { actionType="text_bayes_second_long_term_product_name_cross" }
+[logics.depend]
+input = ["items", "userFeature", "userTag"]
+output = ["text_bayes_second_long_term_product_name_cross"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/crossfeature.CrossFeature"
+name = "text_bayes_first_long_term_product_name_cross"
+config = { actionType="text_bayes_first_long_term_product_name_cross" }
+[logics.depend]
+input = ["items", "userFeature", "userTag"]
+output = ["text_bayes_first_long_term_product_name_cross"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/crossfeature.CrossFeature"
+name = "text_interest_word_short_term_product_name_cross"
+config = { actionType="text_interest_word_short_term_product_name_cross" }
+[logics.depend]
+input = ["items", "userFeature", "userTag"]
+output = ["text_interest_word_short_term_product_name_cross"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/crossfeature.CrossFeature"
+name = "text_interest_word_long_term_product_name_cross"
+config = { actionType="text_interest_word_long_term_product_name_cross" }
+[logics.depend]
+input = ["items", "userFeature", "userTag"]
+output = ["text_interest_word_long_term_product_name_cross"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/crossfeature.CrossFeature"
+name = "text_realtime_ai_topic_v2_product_name_cross"
+config = { actionType="text_realtime_ai_topic_v2_product_name_cross" }
+[logics.depend]
+input = ["items", "userFeature", "userTag"]
+output = ["text_realtime_ai_topic_v2_product_name_cross"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/crossfeature.CrossFeature"
+name = "text_long_term_ai_topic_v2_product_name_cross"
+config = { actionType="text_long_term_ai_topic_v2_product_name_cross" }
+[logics.depend]
+input = ["items", "userFeature", "userTag"]
+output = ["text_long_term_ai_topic_v2_product_name_cross"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/userredisfeature.UserStatisFeature"
+name = "UserStatisFeature"
+config = { redis = "user-applist", actionType="us_" }
+[logics.depend]
+output = ["UserStatisFeature"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/userredisfeature.UserStatisFeature"
+name = "topicTriggerRedis"
+config = { redis = "topicTriggerRedis", actionType="tm:" }
+[logics.depend]
+output = ["topicTriggerRedis"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/userredisfeature.UserFrequency"
+name = "UserFrequency"
+config = { redis = "creative-text" }
+[logics.depend]
+output = ["UserFrequency"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/userredisfeature.UserStatisFeature"
+name = "UserVideoActions"
+config = { redis = "ocpm-statistic-member", actionType="user-w:" }
+[logics.depend]
+output = ["UserVideoActions"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/userredisfeature.UserLastCreatives"
+name = "UserCreativeClick"
+config = { redis = "user-applist", actionType="cclick_" }
+[logics.depend]
+output = ["UserCreativeClick"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/userredisfeature.UserLastCreatives"
+name = "UserCreativeView"
+config = { redis = "user-applist", actionType="cview_" }
+[logics.depend]
+output = ["UserCreativeView"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/userredisfeature.UserStatisFeature"
+name = "UserProductConv"
+config = { redis = "user-product-conv", actionType="upas-conv" }
+[logics.depend]
+output = ["UserProductConv"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/userredisfeature.UserStatisFeature"
+name = "UserLastClicksProduct"
+config = { redis = "user-product-conv", actionType="upas-click" }
+[logics.depend]
+output = ["UserLastClicksProduct"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/userredisfeature.UserStatisFeature"
+name = "day_user_stat"
+config = { redis = "allRedis", actionType="day_user_stat" }
+[logics.depend]
+output = ["day_user_stat"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/userredisfeature.UserStatisFeature"
+name = "user_profile_feature"
+config = { redis = "userProfileFeatureRedis", actionType="user_profile_feature" }
+[logics.depend]
+output = ["user_profile_feature"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/usercorefeature.UserCoreFeature"
+name = "UserCoreFeature"
+config = { userCoreService = "userCoreService" }
+[logics.depend]
+output = ["UserCoreFeature"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/userredisfeature.UserStatisFeature"
+name = "userImpDeg"
+config = { redis = "userStatisticFeatRedis", actionType="userImpDeg" }
+[logics.depend]
+output = ["userImpDeg"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/followtopicfeature.FollowTopicFeature"
+name = "FollowTopicIDs"
+config = { followService = "followService" }
+[logics.depend]
+output = ["FollowTopicIDs"]
+
+# [[logics]]
+# class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/horizontalvideoinfo.HorizontalVideoInfo"
+# name = "HorizontalVideoInfo"
+# config = { videoKV = "videoRPCKV" }
+# [logics.depend]
+# input = ["items"]
+# output = ["HorizontalVideoInfo"]
+# [logics.control]
+# parallel = { splitNum = "12" }
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/coldstartzero.ColdStartZeroGetter"
+name = "cold_start_zero_getter"
+config = { redis = "effect-pid" }
+[logics.depend]
+input = ["items"]
+output = ["ColdStartZeroGetter"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/genfeature.GenUserFeature"
+name = "GenUserFeature"
+[logics.depend]
+input = ["userFeature", "userTag", "UserStatisFeature", "UserFrequency", "UserGameFeature","UserCreativeClick", "UserCreativeView", "UserProductConv", "itemFeature", "itemTag", "UserVideoActions", "CreativeText", "creative_video_stats", "ad_pcoc", "cust_pcoc", "zone_pcoc", "AdConvInfo", "PeAction", "day_user_stat", "user_profile_feature", "UserCoreFeature", "userImpDeg", "AdActionsToday", "AdActionsMonth", "AdActionsYesterday", "userImpDeg", "FollowTopicIDs", "AdActionsLastNHour", "UserLastClicksProduct", "text_theme_short_term_product_name_cross", "text_theme_long_term_product_name_cross", "text_bayes_second_realtime_product_name_cross", "text_bayes_first_realtime_product_name_cross", "text_bayes_second_short_term_product_name_cross", "text_bayes_first_short_term_product_name_cross", "text_bayes_second_long_term_product_name_cross", "text_bayes_first_long_term_product_name_cross", "text_interest_word_short_term_product_name_cross", "text_interest_word_long_term_product_name_cross", "text_realtime_ai_topic_v2_product_name_cross", "text_long_term_ai_topic_v2_product_name_cross", "AdActionsMonthTotal", "ColdStartZeroGetter", "AdActionsDBYesterday", "topicTriggerRedis", "parse_user_effect_seq"]
+output = ["GenUserFeature"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/genfeature.GenItemFeature"
+name = "GenItemFeature"
+config = { pageSize = "128" }
+[logics.depend]
+input = ["ItemAvgScore_ctr", "ItemAvgScore_pay", "GenUserFeature","userFeature", "userTag", "UserStatisFeature", "UserFrequency", "UserGameFeature", "UserCreativeClick", "UserCreativeView", "UserProductConv", "itemFeature", "itemTag", "UserVideoActions", "CreativeText", "creative_video_stats", "ad_pcoc", "cust_pcoc", "zone_pcoc", "AdConvInfo", "PeAction", "day_user_stat", "user_profile_feature", "UserCoreFeature", "userImpDeg", "AdActionsToday", "AdActionsMonth", "AdActionsYesterday", "userImpDeg", "FollowTopicIDs", "AdActionsLastNHour", "UserLastClicksProduct", "text_theme_short_term_product_name_cross", "text_theme_long_term_product_name_cross", "text_bayes_second_realtime_product_name_cross", "text_bayes_first_realtime_product_name_cross", "text_bayes_second_short_term_product_name_cross", "text_bayes_first_short_term_product_name_cross", "text_bayes_second_long_term_product_name_cross", "text_bayes_first_long_term_product_name_cross", "text_interest_word_short_term_product_name_cross", "text_interest_word_long_term_product_name_cross", "text_realtime_ai_topic_v2_product_name_cross", "text_long_term_ai_topic_v2_product_name_cross", "AdActionsMonthTotal", "ColdStartZeroGetter", "AdActionsDBYesterday", "topicTriggerRedis", "parse_user_effect_seq", "creative_view", "TextEmb", "creativeConceptWord","getBF"]
+#input = ["getBF", "ItemAvgScore_ctr", "ItemAvgScore_pay", "GenUserFeature","userFeature", "userTag", "UserStatisFeature", "UserFrequency", "UserGameFeature", "UserCreativeClick", "UserCreativeView", "UserProductConv", "itemFeature", "itemTag", "UserVideoActions", "CreativeText", "creative_video_stats", "ad_pcoc", "cust_pcoc", "zone_pcoc", "AdConvInfo", "PeAction", "day_user_stat", "user_profile_feature", "UserCoreFeature", "userImpDeg", "AdActionsToday", "AdActionsMonth", "AdActionsYesterday", "userImpDeg", "FollowTopicIDs", "AdActionsLastNHour", "UserLastClicksProduct", "text_theme_short_term_product_name_cross", "text_theme_long_term_product_name_cross", "text_bayes_second_realtime_product_name_cross", "text_bayes_first_realtime_product_name_cross", "text_bayes_second_short_term_product_name_cross", "text_bayes_first_short_term_product_name_cross", "text_bayes_second_long_term_product_name_cross", "text_bayes_first_long_term_product_name_cross", "text_interest_word_short_term_product_name_cross", "text_interest_word_long_term_product_name_cross", "text_realtime_ai_topic_v2_product_name_cross", "text_long_term_ai_topic_v2_product_name_cross", "AdActionsMonthTotal", "ColdStartZeroGetter", "AdActionsDBYesterday", "topicTriggerRedis", "parse_user_effect_seq", "creative_view", "TextEmb"]
+output = ["GenFeature"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/userredisfeature.UserGameFeature"
+name = "UserGameFeature"
+config = { redis = "creative-text", actionType="click,interaction" }
+[logics.depend]
+output = ["UserGameFeature"]

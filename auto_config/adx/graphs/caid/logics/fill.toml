@@ -1,0 +1,8 @@
+stage = "fill"
+
+[[logics]]
+  class = "ad-engine/tower/maga/adx/fill/caid.CAIDTail"
+  name = "caidTail"
+  [logics.config]
+  [logics.depend]
+  [logics.control]

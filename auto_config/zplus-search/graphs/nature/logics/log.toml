@@ -1,0 +1,31 @@
+stage = "log"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/logger.FeatureLogger"
+  name = "featureLogger"
+  [logics.config]
+    featureSetKV = "featureSetBalancerKV"
+    max = "10000"
+    rate = "1.0"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/logger.RequestLogger"
+  name = "requestLogger"
+  [logics.config]
+    ApolloMode = "true"
+    LabApolloKey = "search_request_fileds"
+    kafkaProducer = "zplusLogKafka"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/logger.DeliverLogger"
+  name = "deliverLogger"
+  [logics.config]
+    ApolloMode = "true"
+    LabApolloKey = "search_deliver_fileds"
+    kafkaProducer = "zplusLogKafka"
+  [logics.depend]
+  [logics.control]

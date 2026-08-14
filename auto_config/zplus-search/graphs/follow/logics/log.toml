@@ -1,0 +1,48 @@
+stage = "log"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/logger.RequestLogger"
+  name = "requestLogger"
+  [logics.config]
+    ApolloMode = "true"
+    LabApolloKey = "search_request_fileds"
+    kafkaProducer = "zplusLogKafka"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/logger.DeliverLogger"
+  name = "deliverLogger"
+  [logics.config]
+    LabApolloKey = "search_deliver_fileds"
+    kafkaProducer = "zplusLogKafka"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/logger.RankLogger"
+  name = "bidLogger"
+  [logics.config]
+    LabApolloKey = "search_bid_fileds"
+    kafkaProducer = "zplusBidLogKafka"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/logger.RecallLogger"
+  name = "recallLogger"
+  [logics.config]
+    LabApolloKey = "search_recall_fileds"
+    kafkaProducer = "zplusRecallLogKafka"
+    ratio = "0.1"
+  [logics.depend]
+  [logics.control]
+
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/logger/simplerecalllog.SimpleRecallLog"
+  name = "simpleRecallLogger"
+  [logics.config]
+    TracingKV = "tracingKV_kafka_tracing"
+  [logics.depend]
+  [logics.control]

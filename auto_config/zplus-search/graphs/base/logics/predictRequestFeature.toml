@@ -1,0 +1,14 @@
+stage = "predictRequestFeature"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/userprocess/query_predict.QueryEmbeddingLogic"
+  name = "prerankRelevanceEmbeddingPredictV1"
+  [logics.config]
+    ModelNameVersion = "T4"
+    modelInput = "input_text"
+    modelName = "ensemble"
+    modelOutput = "embedding"
+    queryEmbeddingPredictService = "queryEmbeddingPredictService"
+    timeout = "45"
+  [logics.depend]
+  [logics.control]

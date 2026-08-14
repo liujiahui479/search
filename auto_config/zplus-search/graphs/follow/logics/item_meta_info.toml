@@ -1,0 +1,65 @@
+stage = "item_meta_info"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/userfeature.BuildUserThemeScoreMapLogic"
+  name = "build-user-theme-score-map"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/contentmeta.FeedFilterV2ContentMeta"
+  name = "feed-filter-v2-content-meta"
+  [logics.config]
+    contentProdBatchKV = "contentProdBatchKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/contentmeta.FeedFilterV2QuestionInfo"
+  name = "feed-filter-v2-question-info"
+  [logics.config]
+    contentProdBatchKV = "contentProdBatchKV"
+  [logics.depend]
+    preLogic = ["feed-filter-v2-content-meta"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/contentmeta.FeedFilterV2ContentTag"
+  name = "feed-filter-v2-content-tag"
+  [logics.config]
+    contentTagBatchKV = "contentTagBatchKV-service-tag"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/contentmeta.FeedFilterV2AuthorTag"
+  name = "feed-filter-v2-author-tag"
+  [logics.config]
+    tag-core = "tag-core"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/contentregulate.FeedFilterV2ContentRegulate"
+  name = "feed-filter-v2-content-regulate"
+  [logics.config]
+    contentRegulateCoreService = "contentRegulateCoreService"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/contentmeta.FeedFilterV2VideoMeta"
+  name = "feed-filter-v2-video-meta"
+  [logics.config]
+    videoBoardService = "videoBoardService"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/contentmeta.FeedFilterV2BlockAuthor"
+  name = "feed-filter-v2-block-author"
+  [logics.config]
+    memberRelationService = "memberRelationService"
+  [logics.depend]
+  [logics.control]

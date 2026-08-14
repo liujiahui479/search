@@ -1,0 +1,88 @@
+stage = "predict"
+
+# 按照计费类型进行拆分
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/predict.CostTypeSplitter"
+name = "viewAds"
+config = { CostTypeGroup = "view" }
+[logics.depend]
+input = ["abParams", "GenFeature"]
+output = ["viewAds"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/predict.CostTypeSplitter"
+name = "clickAds"
+config = { CostTypeGroup = "click" }
+[logics.depend]
+input = ["abParams", "GenFeature"]
+output = ["clickAds"]
+
+# 曝光计费 的模型，主要是 CPM、oCPM
+#[[logics]]
+#class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/maga/predict.PredictLogic"
+#name = "predict_ocpm"
+#config = {pageSize = "128", predictService = "effect-ad-ocpm-neg", modelName = "xcpm_game_emb2", target = '{"conversion8":"conversion8", "conversion30":"conversion30", "conversion105":"conversion105", "conversion_next":"conversion_next", "conversion542":"conversion542"}' }
+#[logics.depend]
+#input = ["viewAds"]
+#output = ["predict_ocpm"]
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/maga/predict.PredictLogic"
+name = "predict_ocpm"
+config = {pageSize = "128", predictService = "effect-ad-ocpm-neg", modelName = "mmoe_merge_v1", target = '{"ctrMerge":"ctrMerge", "cvrMerge":"cvrMerge", "ctcvrMerge":"ctcvrMerge"}' }
+[logics.depend]
+input = ["viewAds"]
+output = ["predict_ocpm"]
+
+#[[logics]]
+#class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/maga/predict.PredictLogic"
+#name = "predict_pay"
+#config = {pageSize = "128", predictService = "zpredictor-ad-ocpm-sample", modelName = "pay_mmoe", target = '{"activenorm":"activenorm", "paynorm":"paynorm", "payall":"payall"}' }
+#[logics.depend]
+#input = ["viewAds"]
+#output = ["predict_pay"]
+
+#ocpm注册已合并到激活打分模型，mmoe_merge_v1
+#[[logics]]
+#class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/maga/predict.PredictLogic"
+#name = "predict_reg"
+#config = {pageSize = "128", predictService = "effect-ad-ocpm-neg2", modelName = "mmoe_reg", target = '{"conversionReg":"conversionReg"}' }
+#[logics.depend]
+#input = ["viewAds"]
+#output = ["predict_reg"]
+
+
+# 点击计费 的模型，主要是CPC、OCPC
+#[[logics]]
+#class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/maga/predict.PredictLogic"
+#name = "predict_ocpm_ctr"
+#config = {pageSize = "128", predictService = "zpredictor-ad-xcpm-grpc", modelName = "biasESMM", target = '{"ctr":"pCTR", "cvr":"pCVR"}' }
+#[logics.depend]
+#input = ["clickAds"]
+#output = ["predict_ocpm_ctr"]
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/maga/predict.PredictLogic"
+name = "predict_ocpm_ctr"
+config = {pageSize = "128", predictService = "effect-ad-ocpm-neg", modelName = "mmoe_merge_v1", target = '{"ctrMerge":"ctrMerge", "cvrMerge":"cvrMerge", "ctcvrMerge":"ctcvrMerge"}' }
+[logics.depend]
+input = ["clickAds"]
+output = ["predict_ocpm_ctr"]
+
+
+# ecpc模型
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/maga/predict.PredictLogic"
+name = "predict_ecpc"
+config = {pageSize = "128", predictService = "effect-ad-ocpm-fea2", modelName = "mmoe_merge_v2", target = '{"payMerge":"payMerge"}' }
+[logics.depend]
+input = ["clickAds"]
+output = ["predict_ecpc_ocpc"]
+
+# 合并不同计费类型
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/predict.FlatMerger"
+name = "predict_scores"
+config = {}
+[logics.depend]
+input = ["predict_ocpm", "predict_ocpm_ctr", "predict_ecpc_ocpc","get_ecpc_factor"]
+output = ["predict_scores"]
+

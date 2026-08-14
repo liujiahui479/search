@@ -1,0 +1,14 @@
+baseDir = "logics"
+iterativeDir = ""
+
+[graph]
+  business = "ad_slot_check"
+  name = "ad_slot_check"
+  version = "0.1"
+
+[[stages]]
+  name = "user"
+
+[[stages]]
+  name = "check"
+  preStages = ["user"]

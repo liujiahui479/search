@@ -1,0 +1,94 @@
+stage = "retention"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/retention/recall.Recall"
+  name = "retention_recall"
+  [logics.config]
+    redis = "plutus-darwin-rf"
+    xg_config = "xg_config"
+  [logics.depend]
+    preLogic = ["retention_user_mark"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/retention/fill.CreativeFill"
+  name = "retention_creative_fill"
+  [logics.config]
+    creativeKV = "creativeCacheKV"
+  [logics.depend]
+    preLogic = ["retention_recall"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/retention/fill.AdFill"
+  name = "retention_ad_fill"
+  [logics.config]
+    adKV = "adCacheKV"
+  [logics.depend]
+    preLogic = ["retention_creative_fill"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/retention/filter/infocheck.InfoCheckFilter"
+  name = "retention_info_check"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["retention_ad_fill"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/fill/video.FillVideoLogic"
+  name = "retention_video_fill"
+  [logics.config]
+    pageSize = "300"
+    videoKV = "videoRedisKV"
+    videoPrefetchKV = "videoPrefetchCacheKV"
+  [logics.depend]
+    preLogic = ["next_retain_ratio"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/interactivefilter.InteractiveFilter"
+  name = "interactive_filter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["retention_video_fill", "retention_app_fill2"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/fill/app.FillAppLogic"
+  name = "retention_app_fill2"
+  [logics.config]
+    androidAppKV = "androidAppCacheKV"
+    iOSAppKV = "iOSAppCacheKV"
+    pageSize = "300"
+  [logics.depend]
+    preLogic = ["next_retain_ratio"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/retention/mark.RetentionUser"
+  name = "retention_user_mark"
+  [logics.config]
+    retention_budget = "retention_budget"
+    xg_config = "xg_config"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/retention/filter/pick.RetentionPick"
+  name = "retention_pick"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["interactive_filter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/retention/filter/ratio.RetentionRatioFilter"
+  name = "next_retain_ratio"
+  [logics.config]
+    deliverUserDataKV = "deliverUserDataKV"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["retention_info_check"]
+  [logics.control]

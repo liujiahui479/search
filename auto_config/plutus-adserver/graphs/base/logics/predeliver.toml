@@ -1,0 +1,96 @@
+stage = "predeliver"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/deliver/checkrequest.CheckRequest"
+  name = "deliver_check_request"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/deliver/creative.Creative"
+  name = "deliver_creative_filter"
+  [logics.config]
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["deliver_uuid_click_filter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/deliver/clickfilter.ClickFilter"
+  name = "deliver_uuid_click_filter"
+  [logics.config]
+    interval_hour = "24"
+  [logics.depend]
+    preLogic = ["deliver_user_hour_click"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/deliver/applist.AppListFilter"
+  name = "deliver_app_list_filter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["deliver_crowd"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/hourclick.HourClickFilter"
+  name = "deliver_user_hour_click"
+  [logics.config]
+    globalClickDB = "globalClickKV_db"
+    scene = "attr"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["deliver_check_request"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/deliver/applist.AppListUpdate"
+  name = "deliver_last_app_list_update"
+  [logics.config]
+    redis = "last_install_app_redis"
+  [logics.depend]
+    preLogic = ["deliver_user_hour_click"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/deliver/savepredeliver.SavePredeliver"
+  name = "deliver_result_save"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["deliver_app_list_filter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/deliver/applistnew.AppListNewFilter"
+  name = "deliver_new_app_list"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["deliver_creative_filter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/deliver/send.SendNewAppList"
+  name = "deliver_new_app_list_save"
+  [logics.config]
+    kafkaProducer = "deliverNewAPPList"
+  [logics.depend]
+    preLogic = ["deliver_user_hour_click"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/deliver/channelfilter.ChannelFilter"
+  name = "deliver_channel_package"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["deliver_new_app_list"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/crowd.CrowdFilter"
+  name = "deliver_crowd"
+  [logics.config]
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["deliver_channel_package"]
+  [logics.control]

@@ -1,0 +1,184 @@
+stage = "mix"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/rankfilter.RankFilter"
+  name = "rankFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["ChannelPosAdidCostFilterV2"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/interactivefilter.InteractiveFilter"
+  name = "interactiveFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["hour_click_filter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/rtafilter.RtaFilter"
+  name = "rtaFilter"
+  [logics.config]
+    mb_threshold = "0"
+    rtaKV = "rtaKV"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["interactiveFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/similarfilter.NegativeSimilarFilter"
+  name = "negativeSimilarFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["rtaFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/relationfilter.RelationFilter"
+  name = "relationFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["negativeSimilarFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/ecpmfilter.EcpmFilter"
+  name = "ecpmFilter"
+  [logics.config]
+    tokenKV = "tokenKV"
+    user_ecpm_threshold = "{\"30\":120,\"31\":150,\"105\":180,\"542\":200,\"777\":200,\"1620\":70}"
+  [logics.depend]
+    preLogic = ["relationFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/duplicatesfilter.DuplicatesFilter"
+  name = "duplicatesFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["ecpmFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/pricefilter.PriceFilter"
+  name = "priceFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["auctionPrice"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/mix/ecpmcompute.ECPMCompute"
+  name = "ecpmCompute"
+  [logics.config]
+    bid_coeff_db = "bid_coefficient_db"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["launchScoreFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/bidcarousel.BidCarousel"
+  name = "bidCarousel"
+  [logics.config]
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["sortByEcpm"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/bidtruncate.BidTruncate"
+  name = "bidTruncation"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["priceFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/mix/auctionprice.AuctionPrices"
+  name = "auctionPrice"
+  [logics.config]
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["bidCarousel"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/hourclick.HourClickFilter"
+  name = "hour_click_filter"
+  [logics.config]
+    globalClickDB = "globalClickKV_db"
+    scene = "normal"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["pctcvr_threshold"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/ecpmsort.ECPMSort"
+  name = "sortByEcpm"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["ecpmLimit"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/ecpmlimit.ECPMLimit"
+  name = "ecpmLimit"
+  [logics.config]
+    "zhimeng_bu_client_offsite_all_domain.exps" = "fe_ecpmlimit"
+  [logics.depend]
+    preLogic = ["ecpmCompute"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/reduce/reducedeliver.ReduceDeliver"
+  name = "reduce_deliver2"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/channelposadidcost.ChannelPosAdidCostFilter"
+  name = "ChannelPosAdidCostFilterV2"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["reduce_deliver2"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/retention.RetentionFilter"
+  name = "retention_filter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["duplicatesFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/launchscorefilter.LaunchScoreFilter"
+  name = "launchScoreFilter"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["retention_filter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/filter/pctcvr.PctcvrFilter"
+  name = "pctcvr_threshold"
+  [logics.config]
+    threshold = "0.000003"
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["rankFilter"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/posprice.PosPrice"
+  name = "pos_price"
+  [logics.config]
+    tokenKV = "tokenKV"
+  [logics.depend]
+    preLogic = ["bidTruncation"]
+  [logics.control]

@@ -1,0 +1,24 @@
+stage = "reduce"
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/reduce/reducebottom.ReduceItem2BottomLogic"
+  name = "merge_bottom"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/mapping/rank/sort.SortEcpmLogic"
+  name = "sort_ecpm"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["merge_bottom"]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/plutus/split/splitdeliver.SplitItem2Deliver"
+  name = "split_deliver"
+  [logics.config]
+  [logics.depend]
+    preLogic = ["sort_ecpm"]
+  [logics.control]

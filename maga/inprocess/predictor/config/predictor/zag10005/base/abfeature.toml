@@ -1,0 +1,15 @@
+stage = "abfeature"
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/maga/ab.AbPrepareLogic"
+name = "ab"
+config = { abKV = "abKV" }
+[logics.depend]
+output = ["ab_old"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/maga/ab.Holdout"
+name = "abHoldout"
+[logics.depend]
+input = ["ab_old"]
+output = ["abParams"]

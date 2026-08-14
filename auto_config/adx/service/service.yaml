@@ -1,0 +1,699 @@
+name: adx-deliver
+driver: ad-engine/tower/maga/service/adx.AdAssignerService
+loglevel: 3
+service:
+  name: AssignerService
+  target: ad-assigner
+  port:
+    grpc: 0
+    thrift: 55580
+    http: 8080
+    pprof: 6060
+  sentrypath: commercial/adx/deliver
+graphs:
+- scene: adx
+  path: auto_config/adx/graphs/adx/adx.toml
+  responselogic: tail
+  timeout: 600ms
+- scene: caid
+  path: auto_config/adx/graphs/caid/caid.toml
+  responselogic: caidTail
+  timeout: 500ms
+- scene: ad_slot_check
+  path: auto_config/adx/graphs/ad_slot_check/ad_slot_check.toml
+  responselogic: adSlotCheck
+  timeout: 50ms
+resource:
+  version: ""
+  commonresource:
+  - name: adRay_db
+    driver: ad-engine/tower/maga/resource/mysql.Mysql
+    Type: database
+    config:
+      discovery_app: ad-ray
+      discovery_name: ad_ray
+      use_master: "0"
+  - name: adxAdZoneKV_db
+    driver: ad-engine/tower/maga/resource/mysql.Mysql
+    Type: database
+    config:
+      discovery_app: ad-assigner
+      discovery_name: adassigner_db
+      use_master: "0"
+  - name: adxBlackUserKV_db
+    driver: ad-engine/tower/maga/resource/mysql.Mysql
+    Type: database
+    config:
+      discovery_app: ad-assigner
+      discovery_name: adassigner_db
+      use_master: "0"
+  - name: adxDspKV_db
+    driver: ad-engine/tower/maga/resource/mysql.Mysql
+    Type: database
+    config:
+      discovery_app: ad-assigner
+      discovery_name: adassigner_db
+      use_master: "0"
+  - name: adxOrderKV_db
+    driver: ad-engine/tower/maga/resource/mysql.Mysql
+    Type: database
+    config:
+      discovery_app: ad-assigner
+      discovery_name: adassigner_db
+      use_master: "0"
+  - name: adxTemplateRelationKV_db
+    driver: ad-engine/tower/maga/resource/mysql.Mysql
+    Type: database
+    config:
+      discovery_app: ad-assigner
+      discovery_name: adassigner_db
+      use_master: "0"
+  - name: adxThirdAdZoneKV_db
+    driver: ad-engine/tower/maga/resource/mysql.Mysql
+    Type: database
+    config:
+      discovery_app: ad-assigner
+      discovery_name: adassigner_db
+      use_master: "0"
+  - name: deviceTargetingKV_db
+    driver: ad-engine/tower/maga/resource/mysql.Mysql
+    Type: database
+    config:
+      discovery_app: ad-assigner
+      discovery_name: adassigner_db
+      use_master: "0"
+  - name: zhihuAdZoneKV_db
+    driver: ad-engine/tower/maga/resource/mysql.Mysql
+    Type: database
+    config:
+      discovery_app: ad-assigner
+      discovery_name: adassigner_db
+      use_master: "0"
+  - name: zhihuTemplateKV_db
+    driver: ad-engine/tower/maga/resource/mysql.Mysql
+    Type: database
+    config:
+      discovery_app: ad-assigner
+      discovery_name: adassigner_db
+      use_master: "0"
+  - name: httpClient
+    driver: ad-engine/tower/maga/resource/http.HTTPClient
+    Type: http
+    config:
+      timeout: 3s
+  - name: adAdxKafka
+    driver: ad-engine/tower/maga/resource/kafka/producer.KafkaProducer
+    Type: kafka_producer
+    config:
+      topic: data.plutus-adreaper.ad-adx-log
+  - name: adBid
+    driver: ad-engine/tower/maga/resource/kafka/producer.KafkaProducer
+    Type: kafka_producer
+    config:
+      topic: data.ad-assigner.bid
+  - name: adEngine
+    driver: ad-engine/tower/maga/resource/kafka/producer.KafkaProducer
+    Type: kafka_producer
+    config:
+      topic: data.ad-engine.ad
+  - name: adRealReq
+    driver: ad-engine/tower/maga/resource/kafka/producer.KafkaProducer
+    Type: kafka_producer
+    config:
+      topic: data.ad-assigner.real-req
+  - name: adxBidCache
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-assigner
+      discovery_name: adx-bid-cache
+      read_timeout: 80ms
+      write_timeout: 100ms
+  - name: adxCluster
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-assigner
+      discovery_name: adx-cluster
+      read_timeout: 20ms
+      write_timeout: 100ms
+  - name: adxCreativeStatsCluster
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: adx-creative
+      discovery_name: adx-cluster
+      read_timeout: 20ms
+      write_timeout: 20ms
+  - name: bingo
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: plutus-adreaper
+      discovery_name: bingo
+      read_timeout: 100ms
+      write_timeout: 100ms
+  - name: blackContentKV_redis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-assigner
+      discovery_name: reserved-user2
+      read_timeout: 100ms
+      write_timeout: 100ms
+  - name: brandQAKV_redis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-assigner
+      discovery_name: reserved-user2
+      read_timeout: 100ms
+      write_timeout: 100ms
+  - name: caid
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-assigner
+      discovery_name: caid
+      read_timeout: 10ms
+      write_timeout: 50ms
+  - name: contentDeliverCache
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: content-deliver
+      discovery_name: cache-from-data
+      read_timeout: 50ms
+      write_timeout: 50ms
+  - name: contentDeliverStorageRedis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: content-deliver
+      discovery_name: content-deliver-storage
+      read_timeout: "300"
+      write_timeout: "300"
+  - name: dataStats
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: adx-counter
+      discovery_name: adx-counter
+      read_timeout: 100ms
+      write_timeout: 100ms
+  - name: interactKV_redis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-stats
+      discovery_name: plutus
+      read_timeout: 100ms
+      write_timeout: 100ms
+  - name: reservedUser
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-assigner
+      discovery_name: reserved-user2
+      read_timeout: 100ms
+      write_timeout: 100ms
+  - name: reward
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-assigner
+      discovery_name: reward
+  - name: sensitiveContentKV_redis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-assigner
+      discovery_name: reserved-user2
+      read_timeout: 100ms
+      write_timeout: 100ms
+  - name: statsCluster
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: plutus-adreaper
+      discovery_name: stats-cluster
+      read_timeout: 100ms
+      write_timeout: 100ms
+  - name: userBrushCount
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: ad-assigner
+      discovery_name: user-brush-count2
+      read_timeout: 100ms
+      write_timeout: 100ms
+  - name: userPackKV_redis
+    driver: ad-engine/tower/maga/resource/redis/redisclient.Redis
+    Type: redis
+    config:
+      discovery_app: adx-counter
+      discovery_name: adx-counter
+      read_timeout: 100ms
+      write_timeout: 100ms
+  - name: albert
+    driver: ad-engine/tower/maga/resource/rpc/grpc/albert.Albert
+    Type: rpc_grpc
+    config:
+      service: AlbertService
+      target: dream-albert-grpc
+      timeout: 500ms
+  - name: appAB
+    driver: ad-engine/tower/maga/resource/rpc/grpc/appab.APPAB
+    Type: rpc_grpc
+    config:
+      service: ZlabDistributer
+      target: param-server
+      timeout: 50ms
+  - name: tagCoreService
+    driver: ad-engine/tower/maga/resource/rpc/grpc/tagcore.TagCore
+    Type: rpc_grpc
+    config:
+      service: TagService
+      target: tag-core-grpc-service
+      timeout: 40ms
+  - name: userCrowdKV_grpc
+    driver: ad-engine/tower/maga/resource/rpc/grpc/dmpprod.DmpProd
+    Type: rpc_grpc
+    config:
+      service: DmpProdService
+      target: dmp-prod-grpc
+      timeout: 20ms
+  - name: zplusEngineFollow
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zplus.ZPlus
+    Type: rpc_grpc
+    config:
+      service: zplus-engine
+      target: follow
+      timeout: 550ms
+  - name: zplusEngineSearch
+    driver: ad-engine/tower/maga/resource/rpc/grpc/zplus.ZPlus
+    Type: rpc_grpc
+    config:
+      service: zplus-engine
+      target: deliver-search
+      timeout: 550ms
+  - name: adRay
+    driver: ad-engine/tower/maga/resource/rpc/thrift/adray.AdRay
+    Type: rpc_thrift
+    config:
+      service: AdRayService
+      target: ad-ray-thrift
+      timeout: 500ms
+  - name: adxAuditSafeKV_rpc
+    driver: ad-engine/tower/maga/resource/rpc/thrift/martaudit.ISmartAudit
+    Type: rpc_thrift
+    config:
+      service: ISmartAuditService
+      target: smartaudit-service
+      timeout: 200ms
+  - name: adxCreative
+    driver: ad-engine/tower/maga/resource/rpc/thrift/adxcreative.AdxCreative
+    Type: rpc_thrift
+    config:
+      service: AdxDSPService
+      target: adx-dsp-rpc
+      timeout: 50ms
+  - name: adxCreativeKV_rpc
+    driver: ad-engine/tower/maga/resource/rpc/thrift/adxcreative.AdxCreative
+    Type: rpc_thrift
+    config:
+      service: AdxDSPService
+      target: adx-dsp-rpc
+      timeout: 50ms
+  - name: answerKV_rpc
+    driver: ad-engine/tower/maga/resource/rpc/thrift/answer.Answer
+    Type: rpc_thrift
+    config:
+      service: AnswerService
+      target: qa-go-rpc
+      timeout: 100ms
+  - name: articleService
+    driver: ad-engine/tower/maga/resource/rpc/thrift/article.Article
+    Type: rpc_thrift
+    config:
+      service: ArticleService
+      target: zhuanlan-service-go
+      timeout: 100ms
+  - name: blackContentKV_rpc
+    driver: ad-engine/tower/maga/resource/rpc/thrift/zticket.Zticket
+    Type: rpc_thrift
+    config:
+      service: WarehouseService
+      target: zticket-warehouse-rpc
+      timeout: 1000ms
+  - name: contentRegulateCoreService
+    driver: ad-engine/tower/maga/resource/rpc/thrift/contentregulatecore.ContentRegulateCore
+    Type: rpc_thrift
+    config:
+      service: ContentRegulateCoreService
+      target: content-regulate-core-rpc
+      timeout: 50ms
+  - name: gloryFeed
+    driver: ad-engine/tower/maga/resource/rpc/thrift/adengine.AdEngine
+    Type: rpc_thrift
+    config:
+      service: AdServerServiceV3
+      target: glory-adserver-v3
+      timeout: 350ms
+  - name: gloryV3
+    driver: ad-engine/tower/maga/resource/rpc/thrift/adengine.AdEngine
+    Type: rpc_thrift
+    config:
+      service: AdServerServiceV3
+      target: glory-adserver-v3
+      timeout: 250ms
+  - name: guardians
+    driver: ad-engine/tower/maga/resource/rpc/thrift/guardians.Guardians
+    Type: rpc_thrift
+    config:
+      service: EventReceiver
+      target: guardians-go-service
+      timeout: 200ms
+  - name: guardians_rtb
+    driver: ad-engine/tower/maga/resource/rpc/thrift/guardians.Guardians
+    Type: rpc_thrift
+    config:
+      service: EventReceiver
+      target: rtb-guard-service
+      timeout: 200ms
+  - name: memberService
+    driver: ad-engine/tower/maga/resource/rpc/thrift/member.Member
+    Type: rpc_thrift
+    config:
+      service: MemberService
+      target: member
+      timeout: 100ms
+  - name: oneIDClient
+    driver: ad-engine/tower/maga/resource/rpc/thrift/oneuserid.OneUserID
+    Type: rpc_thrift
+    config:
+      service: OneUserIDService
+      target: user-prod-thrift-rpc-stress
+      timeout: 50ms
+  - name: paidAnswer
+    driver: ad-engine/tower/maga/resource/rpc/thrift/paidanswer.PaidAnswer
+    Type: rpc_thrift
+    config:
+      service: PaidAnswerService
+      target: qa-go-rpc
+      timeout: 100ms
+  - name: paidKV_rpc
+    driver: ad-engine/tower/maga/resource/rpc/thrift/paidanswer.PaidAnswer
+    Type: rpc_thrift
+    config:
+      service: PaidAnswerService
+      target: qa-go-rpc
+      timeout: 100ms
+  - name: plutus
+    driver: ad-engine/tower/maga/resource/rpc/thrift/adengine.AdEngine
+    Type: rpc_thrift
+    config:
+      service: AssignerPlutusService
+      target: plutus-adserver-service
+      timeout: 600ms
+  - name: plutusDeliver
+    driver: ad-engine/tower/maga/resource/rpc/thrift/adengine.AdEngine
+    Type: rpc_thrift
+    config:
+      service: AssignerPlutusService
+      target: plutus-adserver-deliver
+      timeout: 600ms
+  - name: plutusSSP
+    driver: ad-engine/tower/maga/resource/rpc/thrift/adengine.AdEngine
+    Type: rpc_thrift
+    config:
+      service: AssignerPlutusService
+      target: plutus-adserver-ssp
+      timeout: 600ms
+  - name: questionKV_rpc
+    driver: ad-engine/tower/maga/resource/rpc/thrift/question.Question
+    Type: rpc_thrift
+    config:
+      service: QuestionService
+      target: qa-go-rpc
+      timeout: 100ms
+  - name: userPrivacySettingsService
+    driver: ad-engine/tower/maga/resource/rpc/thrift/userprivacysettings.UserPrivacySettings
+    Type: rpc_thrift
+    config:
+      service: UserPrivacySettingsService
+      target: user-core-rpc
+      timeout: 50ms
+  - name: userService
+    driver: ad-engine/tower/maga/resource/rpc/thrift/usercore.UserCore
+    Type: rpc_thrift
+    config:
+      service: UserService
+      target: user-core-rpc
+      timeout: 50ms
+  - name: videoBoardKV_rpc
+    driver: ad-engine/tower/maga/resource/rpc/thrift/videoboard.VideoBoard
+    Type: rpc_thrift
+    config:
+      service: VideoBoardService
+      target: video-board-service
+      timeout: 50ms
+  - name: zplusFeed
+    driver: ad-engine/tower/maga/resource/rpc/thrift/zplusnext.ZplusNext
+    Type: rpc_thrift
+    config:
+      service: PromotionDeliverService
+      target: content-deliver-9999v2-rpc
+      timeout: "650"
+  - name: zplusNextAnswer
+    driver: ad-engine/tower/maga/resource/rpc/thrift/zplusnext.ZplusNext
+    Type: rpc_thrift
+    config:
+      service: ZPlusNextService
+      target: zplus-next-answer
+      timeout: 420ms
+  - name: zplusNextArticle
+    driver: ad-engine/tower/maga/resource/rpc/thrift/zplusnext.ZplusNext
+    Type: rpc_thrift
+    config:
+      service: ZPlusNextService
+      target: zplus-next-article
+      timeout: 420ms
+  - name: zplusPcAnswerFeed
+    driver: ad-engine/tower/maga/resource/rpc/thrift/zplusnext.ZplusNext
+    Type: rpc_thrift
+    config:
+      service: ZPlusNextService
+      target: zplus-pc-answer-feed
+      timeout: 420ms
+  - name: zplusPcArticleBottom
+    driver: ad-engine/tower/maga/resource/rpc/thrift/zplusnext.ZplusNext
+    Type: rpc_thrift
+    config:
+      service: ZPlusNextService
+      target: zplus-pc-article-bottom
+      timeout: 420ms
+  kvresource:
+  - name: ZPlusBlackListDB
+    driver: ad-engine/tower/maga/adx/db/zplusblackuser.BlacklistKV
+    BizConfig:
+      redis: contentDeliverStorageRedis
+  - name: adxAdZoneKV
+    driver: ad-engine/tower/maga/adx/db/adxadzonedb.MysqlKV
+    BizConfig:
+      db: adxAdZoneKV_db
+  - name: adxBlackUserKV
+    driver: ad-engine/tower/maga/adx/db/adxblackuserdb.MysqlKV
+    BizConfig:
+      db: adxBlackUserKV_db
+  - name: adxCreativeKV
+    driver: ad-engine/tower/maga/adx/db/adxcreativedb.RPCKV
+    BizConfig:
+      cache: |
+        {"name":"adxCreativeKV","capacity":102400,"ttl":1200,"smooth": true,"policy":"lru"}
+      rpc: adxCreativeKV_rpc
+  - name: adxDspKV
+    driver: ad-engine/tower/maga/adx/db/adxdspdb.MysqlKV
+    BizConfig:
+      db: adxDspKV_db
+  - name: adxOrderKV
+    driver: ad-engine/tower/maga/adx/db/adxorderdb.MysqlKV
+    BizConfig:
+      db: adxOrderKV_db
+  - name: adxPackageNameTargetKV
+    driver: ad-engine/tower/maga/adx/db/adxpackagetargetdb.MysqlKV
+    BizConfig:
+      db: adxAdZoneKV_db
+  - name: adxPreviewDB
+    driver: ad-engine/tower/maga/adx/db/adxpreviewdb.RedisDB
+    BizConfig:
+      redis: adxCluster
+  - name: adxSpecialDaySecurityDB
+    driver: ad-engine/tower/maga/adx/db/adxspecialdaysecuritydb.MysqlDB
+    BizConfig:
+      db: adRay_db
+  - name: adxTemplateRelationKV
+    driver: ad-engine/tower/maga/adx/db/adxtemplaterelation.MysqlKV
+    BizConfig:
+      db: adxTemplateRelationKV_db
+  - name: adxThirdAdZoneKV
+    driver: ad-engine/tower/maga/adx/db/adxthirdadzonedb.MysqlKV
+    BizConfig:
+      db: adxThirdAdZoneKV_db
+  - name: adxThirdDB
+    driver: ad-engine/tower/maga/adx/db/adxthirddb.AdxThird
+    BizConfig:
+      adx_creative_kv: adxCreativeKV
+      adx_dsp_kv: adxDspKV
+      adx_order_kv: adxOrderKV
+      adx_package_target_kv: adxPackageNameTargetKV
+      adx_template_relation_kv: adxTemplateRelationKV
+      bid_loss_cache_kv: bidLossCacheKV
+      ctrAdjRuleKV: ctrAdjRuleKV
+      device_targeting_kv: deviceTargetingKV
+      grpc_albert: albert
+      guardians_service: guardians_rtb
+      interact_kv: interactKV
+      launch_dynamics: '[{"platform":1,"template":1,"ui_skip_button":{"position":"right_top","edges":"15,16,15,53","bg_edges":"10,5,10,5","corner_radius":13,"text":"跳过","font_size":13,"font_color":"#FFFFFF"},"ui_ad_tag":{"position":"right_top","edges":"20,54,80,60","font_size":10,"font_color":"#BFFFFFFF","shadow_radius":3,"shadow_color":"#BF000000"},"ui_click_button":{"height":50,"margin":40,"border_width":0,"edges":"0,80,0,0","color":"#66000000","border_color":"#66FFFFFF","font_size":18,"font_color":"#FFFFFF","icon_url":"https://pic2.zhimg.com/v2-8fad3499743a3661a28bdd31a682f310.png"}},{"platform":1,"template":2,"ui_skip_button":{"position":"right_top","edges":"15,16,15,53","bg_edges":"10,5,10,5","corner_radius":13,"text":"跳过","font_size":13,"font_color":"#FFFFFF"},"ui_ad_tag":{"position":"right_bottom","edges":"20,34,20,41","font_size":10,"font_color":"#BFFFFFFF","shadow_radius":3,"shadow_color":"#BF000000"},"ui_click_button":{"height":50,"margin":40,"border_width":0,"edges":"0,60,0,0","color":"#66000000","border_color":"#66FFFFFF","font_size":18,"font_color":"#FFFFFF","icon_url":"https://pic2.zhimg.com/v2-8fad3499743a3661a28bdd31a682f310.png"}},{"platform":2,"template":1,"ui_skip_button":{"position":"right_top","edges":"15,41,5,41","bg_edges":"10,4,10,4","corner_radius":60,"text":"跳过","font_size":13,"font_color":"#FFFFFF"},"ui_ad_tag":{"position":"right_top","edges":"20,54,80,44","font_size":13,"font_color":"#BFFFFFFF","shadow_radius":2,"shadow_color":"#BF000000"},"ui_click_button":{"height":50,"margin":40,"border_width":0,"edges":"0,80,0,0","color":"#66000000","border_color":"#66FFFFFF","font_size":16,"font_color":"#FFFFFF","icon_url":"https://pic2.zhimg.com/v2-8fad3499743a3661a28bdd31a682f310.png"}},{"platform":2,"template":2,"ui_skip_button":{"position":"right_top","edges":"15,41,5,41","bg_edges":"10,4,10,4","corner_radius":60,"text":"跳过","font_size":13,"font_color":"#FFFFFF"},"ui_ad_tag":{"position":"right_top","edges":"20,150,80,44","font_size":13,"font_color":"#BFFFFFFF","shadow_radius":2,"shadow_color":"#BF000000"},"ui_click_button":{"height":50,"margin":40,"border_width":0,"edges":"0,176,0,0","color":"#66000000","border_color":"#66FFFFFF","font_size":16,"font_color":"#FFFFFF","icon_url":"https://pic2.zhimg.com/v2-8fad3499743a3661a28bdd31a682f310.png"}}]'
+      prefetch_kv: prefetchKV
+      preview_cache: adxPreviewDB
+      redis_adx_cluster: adxCluster
+      redis_adx_creative_cluster: adxCreativeStatsCluster
+      redis_data_stats: dataStats
+      rightSlideConfigKV: rightSlideConfigKV
+      third_encryptor_kv: thirdEncryptKV
+      traffic_control: trafficControlDB
+      user_crowd_kv: userCrowdKV
+      video_board_kv: videoBoardKV
+      zhihu_template_kv: zhihuTemplateKV
+  - name: answerKV
+    driver: ad-engine/tower/maga/adx/db/answerdb.RPCKV
+    BizConfig:
+      cache: |
+        {"name":"answerKV","capacity":10000,"ttl":3600,"smooth": true,"policy":"lru"}
+      rpc: answerKV_rpc
+  - name: articleKV
+    driver: ad-engine/tower/maga/adx/db/articledb.ArticleKV
+    BizConfig:
+      cache: '{"name":"articleKV","capacity":10000,"ttl":3600,"smooth": true,"policy":"lru"}'
+      service: articleService
+  - name: bidLossCacheKV
+    driver: ad-engine/tower/maga/adx/db/bidlosscachedb.RedisKV
+    BizConfig:
+      rdb: adxBidCache
+  - name: blackContentKV
+    driver: ad-engine/tower/maga/adx/db/blackcontentdb.RedisKV
+    BizConfig:
+      redis: blackContentKV_redis
+      rpc: blackContentKV_rpc
+  - name: brandLaunchShakeKV
+    driver: ad-engine/tower/maga/db/launchshakedb.KV
+    BizConfig:
+      launchPersonalKV: launchSensitivityKV
+      launchVersionKV: launchVersionKV
+  - name: brandQAKV
+    driver: ad-engine/tower/maga/adx/db/brandqadb.RedisKV
+    BizConfig:
+      redis: brandQAKV_redis
+  - name: ctrAdjRuleKV
+    driver: ad-engine/tower/maga/db/adxctradjdb.MysqlKV
+    BizConfig:
+      db: adxAdZoneKV_db
+  - name: deviceTargetingKV
+    driver: ad-engine/tower/maga/adx/db/devicetargetingdb.MysqlKV
+    BizConfig:
+      db: deviceTargetingKV_db
+  - name: installedAPPList
+    driver: ad-engine/tower/maga/db/userinstalledapplist.RedisKV
+    BizConfig:
+      cache: '{"name":"userInstalledAPPListKV","capacity":10000,"ttl":7200,"smooth":
+        true,"policy":"lru"}'
+      redis: adxCluster
+  - name: interactKV
+    driver: ad-engine/tower/maga/adx/db/interactdb.RedisKV
+    BizConfig:
+      cache: |
+        {"name":"interactKV","capacity":10000,"ttl":7200,"smooth": true,"policy":"lru"}
+      redis: interactKV_redis
+  - name: launchCtrAdjustKV
+    driver: ad-engine/tower/maga/db/adxctradjdb.MysqlKV
+    BizConfig:
+      db: adxAdZoneKV_db
+  - name: launchSensitivityKV
+    driver: ad-engine/tower/maga/db/launchsensitivity.KV
+    BizConfig:
+      db: adRay_db
+      launchVersionKV: launchVersionKV
+  - name: launchShakeKV
+    driver: ad-engine/tower/maga/db/launchshakedb.KV
+    BizConfig:
+      launchPersonalKV: launchCtrAdjustKV
+      launchVersionKV: launchVersionKV
+  - name: launchVersionKV
+    driver: ad-engine/tower/maga/db/launchversion.KV
+    BizConfig:
+      redis: adxCluster
+  - name: paidKV
+    driver: ad-engine/tower/maga/adx/db/paiddb.RPCKV
+    BizConfig:
+      cache: |
+        {"name":"paidKV","capacity":1048576,"ttl":3600,"smooth": true,"policy":"lru"}
+      rpc: paidKV_rpc
+  - name: prefetchKV
+    driver: ad-engine/tower/maga/adx/db/prefetchdb.PrefetchKV
+  - name: questionKV
+    driver: ad-engine/tower/maga/adx/db/questiondb.RPCKV
+    BizConfig:
+      cache: |
+        {"name":"questionKV","capacity":10000,"ttl":3600,"smooth": true,"policy":"lru"}
+      rpc: questionKV_rpc
+  - name: rightSlideConfigKV
+    driver: ad-engine/tower/maga/db/rightslideconfig.KV
+    BizConfig:
+      launchVersionKV: launchVersionKV
+  - name: sensitiveContentKV
+    driver: ad-engine/tower/maga/adx/db/sensitivecontentdb.RedisKV
+    BizConfig:
+      cache: |
+        {"name":"sensitiveContentKV","capacity":1048576,"ttl":300,"smooth": true,"policy":"lru"}
+      redis: sensitiveContentKV_redis
+  - name: thirdEncryptKV
+    driver: ad-engine/tower/maga/adx/db/thirdencryptdb.EncryptKV
+    BizConfig:
+      db: adxDspKV_db
+      third_key: '{"102":{"e_key":"MTliMWMwZGExMjM1NGNkZWE5Y2RlZmY2ODFjNzFjOTk=","i_key":"NjgyZWU5MWZjY2I1NGQyZGEwNWM4NWJkYTEwNjdlNDY="},"1027":{"e_key":"1c3c324024e3457b8573fdf26d31a903","i_key":"40ef1bdcbd7b410e1407ebdd0ed49574"},"1031":{"pub_key":"96b68856d49c87c1"},"1032":{"pub_key":"t01vhtp7bjyl2ulb"},"1035":{"pub_key":"-----BEGIN
+        PUBLIC KEY-----\nMFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBALjMT+wA6DuUbhfoa6y048s5MXW+8F6n\nq6LsoaZ1cCuRt08KSFhgy0bjwujKVLKymgQRQQaFRHEjavi3Wwo/PocCAwEAAQ==\n-----END
+        PUBLIC KEY-----"},"1036":{"pub_key":"ey3ds714hwkljjlq6ms0w89vomdy2gbc"},"1045":{"pub_key":"0097b2205f424627"}}'
+  - name: trafficControlDB
+    driver: ad-engine/tower/maga/adx/db/adxtrafficcontroldb.TrafficControl
+  - name: userCrowdKV
+    driver: ad-engine/tower/maga/adx/db/usercrowddb.RPCKV
+    BizConfig:
+      cache: |
+        {"name":"paidKV","capacity":1048576,"ttl":300,"smooth": true,"policy":"lru"}
+      grpc: userCrowdKV_grpc
+  - name: userPackKV
+    driver: ad-engine/tower/maga/adx/db/userpackdb.RedisKV
+    BizConfig:
+      redis: userPackKV_redis
+  - name: userTagFrequency
+    driver: ad-engine/tower/maga/db/usertagdb.UserTagFeatureKV
+    BizConfig:
+      appGroupCode: commercial_rfdcm_frequency
+      cache: '{"name":"userTagFrequency","capacity":10000,"ttl":300,"smooth": true,"policy":"lru"}'
+      sceneCode: commercial_engineering
+      service: tagCoreService
+  - name: videoBoardKV
+    driver: ad-engine/tower/maga/adx/db/videoboarddb.RPCKV
+    BizConfig:
+      cache: |
+        {"name":"videoBoardKV","capacity":10000,"ttl":300,"smooth": true,"policy":"lru"}
+      rpc: videoBoardKV_rpc
+  - name: zhihuAdZoneKV
+    driver: ad-engine/tower/maga/adx/db/zhihuadzone.MysqlKV
+    BizConfig:
+      db: zhihuAdZoneKV_db
+  - name: zhihuTemplateKV
+    driver: ad-engine/tower/maga/adx/db/zhuhutemplatedb.MysqlKV
+    BizConfig:
+      db: zhihuTemplateKV_db

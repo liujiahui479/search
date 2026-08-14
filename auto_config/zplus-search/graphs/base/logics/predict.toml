@@ -1,0 +1,63 @@
+stage = "predict"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/predict.PredictLogic"
+  name = "PredictWithDvrClue"
+  [logics.config]
+    map = "{\"deep_cvr\":\"pCVR2\"}"
+    modelName = "ecpc_consult"
+    pageSize = "64"
+    predictService = "zplusSearchRankConsultService"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/predict.PredictLogic"
+  name = "PredictWithDvrOrder"
+  [logics.config]
+    map = "{\"order_cvr\":\"outputs\"}"
+    modelName = "model_ecpc_order_xueguoqing_1897"
+    pageSize = "64"
+    predictService = "zplusSearchEcpcOrder2Service"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/predict.PredictLogic"
+  name = "PredictWithBase"
+  [logics.config]
+    map = "{\"ctr\":\"pCTR\",\"cvr\":\"pCVR\", \"ocpx_ctr\":\"pCTR\", \"ocpx_cvr\":\"pCVR\"}"
+    modelName = "semwx1"
+    pageSize = "64"
+    predictService = "zplusSearchRankWxService"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/keywordmatch.KeywordMatcher"
+  name = "keywordMatcher"
+  [logics.config]
+    keywordMatchService = "keywordMatchService"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/ordercvr.OrderCvrLogic"
+  name = "OrderCvrLogic"
+  [logics.config]
+    ecpcOrderCvrKV = "ecpcOrderCvrRedisKV"
+    windowSize = "2000"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/deepcvrpredict.DeepCvrPredictLogic"
+  name = "DeepCvrPredictLogic"
+  [logics.config]
+    redis = "cache-from-data"
+  [logics.depend]
+    preLogic = ["PredictWithDvrClue"]
+  [logics.control]
+    [logics.control.enableAb]
+      domain = "ad_algorithm_member"
+      expParam = "ve_ad_zhijia_ecpc=1"

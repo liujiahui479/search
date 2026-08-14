@@ -1,0 +1,83 @@
+stage = "predictItemsFeature"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/ocpcuniversal.Logic"
+  name = "ocpcUniversal"
+  [logics.config]
+    creativeOcpcCostKV = "creativeOcpcCostKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/itemtag.ItemTagLogic"
+  name = "itemTag"
+  [logics.config]
+    contentTagBatchKV = "contentTagBatchKV-service-tag"
+    pageSize = "64"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/itemfeature.ItemFeatureLogic"
+  name = "itemFeature"
+  [logics.config]
+    contentFeatureBatchKV = "contentFeatureCacheKV"
+    pageSize = "64"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/embeddingfeature.Fetcher"
+  name = "embeddingFeature"
+  [logics.config]
+    pageSize = "64"
+    zplusSearchItemKV = "zplusSearchItemCacheBatchKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/relationscorecacheonly.RelationScoreCacheOnly"
+  name = "relationScoreCacheOnly"
+  [logics.config]
+    relationScoreKV = "relationOnlyCacheKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/native.NativeLogic"
+  name = "nativeLogic"
+  [logics.config]
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/wildcardtitlematch.WildcardTitleMatcher"
+  name = "wildcardTitleMatchV2"
+  [logics.config]
+    areaCodeCityKV = "areaCodeCityKV"
+    creativeWildcardTitleKV = "creativeWildcardTitleKV"
+  [logics.depend]
+  [logics.control]
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/itemstatisticsfeature.ItemStatisticsFeatureLogic"
+  name = "ItemStatisticsFeatureLogic"
+  [logics.config]
+    itemStatisticsFeatureKV = "ItemStatisticsKV"
+  [logics.depend]
+  [logics.control]
+    [logics.control.enableAb]
+      domain = "ad_algorithm_member"
+      expParam = "ve_imagese=1"
+
+[[logics]]
+  class = "ad-engine/tower/maga/zplus/mapping/dynamicabstract.Logic"
+  name = "dynamicAbstractLogic"
+  [logics.config]
+    contentProdBatchKV = "contentProdBatchKV"
+    dynamicAbstractRPCClient = "dynamicAbstractRPCClient"
+  [logics.depend]
+  [logics.control]
+    [logics.control.enableAb]
+      domain = "search_biz_domain"
+      expParam = "sb_zhi_rel=1|2|3"

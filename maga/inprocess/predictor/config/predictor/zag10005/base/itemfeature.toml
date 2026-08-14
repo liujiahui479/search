@@ -1,0 +1,203 @@
+stage = "itemfeature"
+
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/maga/itemfeature.ItemZfeatureLogic"
+name = "contentFeature"
+config = {pageSize = "99", contentFeatureBatchKV = "contentFeatureBatchCacheKV" }
+[logics.depend]
+input = ["items"]
+output = ["contentFeature"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ConceptWord"
+name = "creativeConceptWord"
+config = {}
+[logics.depend]
+input = ["items"]
+output = ["creativeConceptWord"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/maga/itemtagfeature.ItemTagFeatureLogic"
+name = "contentTag"
+config = {pageSize = "99", contentTagBatchKV = "contentTagBatchCacheKV" }
+[logics.depend]
+input = ["items"]
+output = ["contentTag"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemAvgScore"
+name = "ItemAvgScore_ctr"
+config = { redis = "cat-zv", actionType="ItemAvgScore_ctr" }
+[logics.depend]
+input = ["items"]
+output = ["ItemAvgScore_ctr"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemAvgScore"
+name = "ItemAvgScore_pay"
+config = { redis = "cat-zv", actionType="ItemAvgScore_pay" }
+[logics.depend]
+input = ["items"]
+output = ["ItemAvgScore_pay"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "PeAction"
+config = { redis = "peRedis", actionType="PeAction" }
+[logics.depend]
+input = ["items"]
+output = ["PeAction"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "creative_view"
+config = { redis = "next-item2item", actionType="creative_view" }
+[logics.depend]
+input = ["items"]
+output = ["creative_view"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/userredisfeature.UeFeed"
+name = "UeFeed"
+config = { redis = "nsw" }
+[logics.depend]
+input = ["items"]
+output = ["UeFeed"]
+
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/setredis.SetRedis"
+name = "set_product_name"
+config = { redis = "zplus-user-data" }
+[logics.depend]
+input = ["items"]
+output = ["set_product_name"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "AdConvInfo"
+config = { redis = "creativeMetaRedis", actionType="ad-tcbr" }
+[logics.depend]
+input = ["items"]
+output = ["AdConvInfo"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "CreativeText"
+config = { redis = "creative-text", actionType="ct_" }
+[logics.depend]
+input = ["items"]
+output = ["CreativeText"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "creative_video_stats"
+config = { redis = "ocpmStatisticCreativeRedis", actionType="cre-w" }
+[logics.depend]
+input = ["items"]
+output = ["creative_video_stats"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "ad_pcoc"
+config = { redis = "ctcvrPcocRedis", actionType="ocpmpcoc:ad" }
+[logics.depend]
+input = ["items"]
+output = ["ad_pcoc"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "cust_pcoc"
+config = { redis = "ctcvrPcocRedis", actionType="ocpmpcoc:cust" }
+[logics.depend]
+input = ["items"]
+output = ["cust_pcoc"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "zone_pcoc"
+config = { redis = "ctcvrPcocRedis", actionType="ocpmpcoc:zone" }
+[logics.depend]
+input = ["items"]
+output = ["zone_pcoc"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "AdActionsToday"
+config = { redis = "adActionStatisticsRedis", actionType="AdActionsToday" }
+[logics.depend]
+input = ["items"]
+output = ["AdActionsToday"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "AdActionsLastNHour"
+config = { redis = "adActionStatisticsRedis", actionType="AdActionsLastNHour" }
+[logics.depend]
+input = ["items"]
+output = ["AdActionsLastNHour"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "AdActionsYesterday"
+config = { redis = "adActionStatisticsRedis", actionType="AdActionsYesterday" }
+[logics.depend]
+input = ["items"]
+output = ["AdActionsYesterday"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "AdActionsMonth"
+config = { redis = "adActionStatisticsRedis", actionType="AdActionsMonth" }
+[logics.depend]
+input = ["items"]
+output = ["AdActionsMonth"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "AdActionsMonthTotal"
+config = { redis = "adActionStatisticsRedis", actionType="AdActionsMonthTotal" }
+[logics.depend]
+input = ["items"]
+output = ["AdActionsMonthTotal"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "AdActionsDBYesterday"
+config = { redis = "adActionStatisticsRedis", actionType="AdActionsDBYesterday" }
+[logics.depend]
+input = ["items"]
+output = ["AdActionsDBYesterday"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "TextEmb"
+config = { redis = "creative-text", actionType="text_emb" }
+[logics.depend]
+input = ["items"]
+output = ["TextEmb"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/itemredisfeature.ItemRedisFeature"
+name = "ImageEmb"
+config = { redis = "creative-text", actionType="image_emb" }
+[logics.depend]
+input = ["items"]
+output = ["ImageEmb"]
+
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/coldstartzero.ColdStartZeroGetter"
+name = "cold_start_zero_getter"
+config = { redis = "effect-pid" }
+[logics.depend]
+input = ["items"]
+output = ["cold_start_zero_getter"]
+
+[[logics]]
+class = "ad-engine/tower/maga/inprocess/predictor/pkg/logics/empty.Empty"
+name = "itemFeatureEmpty"
+[logics.depend]
+input = ["contentFeature", "creativeConceptWord", "contentTag", "ItemAvgScore_ctr", "ItemAvgScore_pay", "PeAction", "creative_view", "UeFeed", "AdConvInfo", "CreativeText", "creative_video_stats", "ad_pcoc", "cust_pcoc", "zone_pcoc", "AdActionsToday", "AdActionsLastNHour", "AdActionsYesterday", "AdActionsMonth", "AdActionsMonthTotal", "AdActionsDBYesterday", "TextEmb", "ImageEmb", "cold_start_zero_getter", "set_product_name"]
+output = ["itemFeatureEmpty"]
